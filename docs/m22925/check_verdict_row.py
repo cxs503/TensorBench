@@ -93,16 +93,27 @@ def check_criteria(product: dict) -> dict:
     commit = product["acceptance_evidence"]["reviewed_commit"]
     criteria_path = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_v1.md"
     freeze_path = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_freeze.json"
-    digest = hashlib.sha256(blob(commit, criteria_path)).hexdigest()
-    freeze = json.loads(blob(commit, freeze_path))
-    ok = digest == product["acceptance_evidence"]["criteria_sha256"] == freeze["criteria_sha256"]
-    return {
+    result = {
         "check": "criteria_sha256",
-        "state": "passed" if ok else "failed",
-        "recomputed": digest,
+        "state": "failed",
+        "reviewed_commit": commit,
+        "recomputed": None,
         "status_declared": product["acceptance_evidence"]["criteria_sha256"],
-        "freeze_declared": freeze["criteria_sha256"],
+        "freeze_declared": None,
     }
+    if git("merge-base", "--is-ancestor", commit, "origin/main").returncode != 0:
+        return {**result, "note": "reviewed commit not verified on origin/main"}
+    try:
+        result["recomputed"] = hashlib.sha256(blob(commit, criteria_path)).hexdigest()
+        freeze = json.loads(blob(commit, freeze_path))
+    except (SystemExit, ValueError) as exc:
+        return {**result, "note": str(exc)}
+    if not isinstance(freeze, dict) or freeze.get("criteria_ref") != criteria_path:
+        return {**result, "note": "invalid freeze object or criteria_ref"}
+    result["freeze_declared"] = freeze.get("criteria_sha256")
+    if result["recomputed"] == result["status_declared"] == result["freeze_declared"]:
+        result["state"] = "passed"
+    return result
 
 
 def check_receipt(product: dict) -> dict:
