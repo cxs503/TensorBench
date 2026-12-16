@@ -66,11 +66,15 @@ def check_refs(product: dict) -> list[dict]:
     results = []
     for field in ("validation_report_ref", "review_receipt_ref"):
         ref = product["acceptance_evidence"][field]
-        match = REF_PATTERN.match(ref or "")
+        match = REF_PATTERN.fullmatch(ref) if isinstance(ref, str) else None
         if not match:
             results.append({"check": f"ref.{field}", "state": "failed", "note": f"not a pinned ref: {ref!r}"})
             continue
         parts = match.groupdict()
+        if parts["repo"] != "TensorBench":
+            results.append({"check": f"ref.{field}", "state": "failed",
+                            "note": "reference repository must be TensorBench"})
+            continue
         ancestor = git("merge-base", "--is-ancestor", parts["commit"], "origin/main")
         exists = git("cat-file", "-e", f"{parts['commit']}:{parts['path']}")
         import hashlib
@@ -118,10 +122,37 @@ def check_criteria(product: dict) -> dict:
 
 def check_receipt(product: dict) -> dict:
     import hashlib
-    ref = REF_PATTERN.match(product["acceptance_evidence"]["review_receipt_ref"]).groupdict()
-    receipt = json.loads(blob(ref["commit"], ref["path"]))
-    states = {c["check_id"]: c["state"] for c in receipt.get("six_checks", [])}
-    rerun_exit = (receipt.get("rerun") or {}).get("exit_code")
+    raw_ref = product["acceptance_evidence"]["review_receipt_ref"]
+    match = REF_PATTERN.fullmatch(raw_ref) if isinstance(raw_ref, str) else None
+    def failed(problem: str) -> dict:
+        return {"check": "review_receipt_preconditions", "state": "failed",
+                "problems": [problem]}
+    if not match or match.group("repo") != "TensorBench":
+        return failed("receipt must be a pinned TensorBench reference")
+    ref = match.groupdict()
+    if git("merge-base", "--is-ancestor", ref["commit"], "origin/main").returncode != 0:
+        return failed("receipt commit not verified on origin/main")
+    try:
+        raw = blob(ref["commit"], ref["path"])
+        receipt = json.loads(raw)
+    except (SystemExit, ValueError) as exc:
+        return failed(f"cannot read receipt: {exc}")
+    if hashlib.sha256(raw).hexdigest() != ref["sha"]:
+        return failed("receipt sha256 does not match pinned reference")
+    if not isinstance(receipt, dict):
+        return failed("receipt must be an object")
+    checks = receipt.get("six_checks")
+    if not isinstance(checks, list) or any(
+        not isinstance(c, dict) or not isinstance(c.get("check_id"), str)
+        for c in checks
+    ):
+        return failed("six_checks must contain identified check objects")
+    ids = [c["check_id"] for c in checks]
+    if len(ids) != len(SIX_CHECKS) or set(ids) != set(SIX_CHECKS):
+        return failed("six_checks must contain each required check exactly once")
+    states = {c["check_id"]: c.get("state") for c in checks}
+    rerun = receipt.get("rerun")
+    rerun_exit = rerun.get("exit_code") if isinstance(rerun, dict) else None
     problems = []
     if receipt.get("verdict") != "pass":
         problems.append(f"verdict={receipt.get('verdict')!r}")
@@ -132,7 +163,7 @@ def check_receipt(product: dict) -> dict:
     missing = [name for name in SIX_CHECKS if states.get(name) != "passed"]
     if missing:
         problems.append("six_checks not all passed: " + ", ".join(missing))
-    if rerun_exit != 0:
+    if type(rerun_exit) is not int or rerun_exit != 0:
         problems.append(f"rerun.exit_code={rerun_exit!r}")
     independence = str(receipt.get("independence") or "").strip()
     if not independence or independence in NON_INDEPENDENT or independence.startswith("self"):
@@ -146,7 +177,7 @@ def check_receipt(product: dict) -> dict:
         "six_checks": states,
         "rerun_exit_code": rerun_exit,
         "independence": independence,
-        "receipt_sha256": hashlib.sha256(blob(ref["commit"], ref["path"])).hexdigest(),
+        "receipt_sha256": hashlib.sha256(raw).hexdigest(),
         "amendments": len(receipt.get("amendments") or []),
     }
 
