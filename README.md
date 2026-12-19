@@ -194,3 +194,11 @@ The BE ledger verifier reports `unknown` if `psql` cannot start, the query excee
 15 seconds, or the database cannot be reached. Its CLI returns a nonzero exit with
 a `partial` verdict when evidence is unavailable. Skipped integration tests and
 `unknown` evidence do not validate the published product claims.
+
+### AgentBench protocol
+
+AgentBench v1 defines a common, blind, cross-model protocol for evaluating agents that produce
+Tensor artifacts. It adds task and grade contracts, an independent deterministic grader template,
+a seeded-bug sample, and a 24-task design catalog; it does not run model evaluations or change the
+existing benchmark runner. See [AgentBench protocol](docs/AGENTBENCH.md) and
+[24-task catalog v1](docs/AGENTBENCH_TASKS_V1.md).

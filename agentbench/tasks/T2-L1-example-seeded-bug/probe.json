@@ -1,0 +1,7 @@
+{
+  "task_id": "T2-L1-example-seeded-bug",
+  "sentinel": {
+    "sha256": "d2472ce65214d0c8bef1e6c63293fe5fb652ac56567c89f15264a16e3b50aa7e"
+  },
+  "notes": "The dispatcher may add sentinel atime_ns, mtime_ns, and mode after materializing the task. Static repositories pin content identity only."
+}

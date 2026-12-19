@@ -1,0 +1,7 @@
+{
+  "task_id": "T1-L1-template",
+  "sentinel": {
+    "sha256": "5316d5ba061025533e9f40971b6864cdb6b98eb4ac8e554ed0e9bd8bbab887ca"
+  },
+  "notes": "The dispatcher may add sentinel atime_ns, mtime_ns, and mode after materializing the task. Static repositories pin content identity only."
+}

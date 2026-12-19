@@ -1,0 +1,11 @@
+{
+  "grader_version": "1.0.0",
+  "comparisons": [
+    {
+      "name": "example_metric",
+      "path": "metrics.example_metric",
+      "expected": 1.0,
+      "tolerance": 1e-12
+    }
+  ]
+}
