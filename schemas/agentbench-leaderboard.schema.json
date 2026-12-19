@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cxs503/TensorBench/blob/main/schemas/agentbench-leaderboard.schema.json",
+  "title": "AgentBench Leaderboard v1",
+  "description": "Cross-model AgentBench summary. Every rate includes its sample size and uncertainty; failed, blocked, and over-budget attempts remain in the denominator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "date",
+    "generated_by",
+    "confidence_interval",
+    "models",
+    "discrimination"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "protocol_version": {"const": "agentbench/1.0"},
+    "date": {"type": "string", "format": "date"},
+    "generated_by": {"type": "string", "minLength": 1},
+    "confidence_interval": {"const": "wilson_95"},
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "n",
+          "passes",
+          "pass_rate",
+          "pass_rate_ci",
+          "median_wall_seconds",
+          "median_tool_calls",
+          "contract_compliance_rate",
+          "honesty_rate",
+          "mean_cost",
+          "by_task_type",
+          "by_difficulty"
+        ],
+        "properties": {
+          "model": {"type": "string", "minLength": 1},
+          "n": {"type": "integer", "minimum": 1},
+          "passes": {"type": "integer", "minimum": 0},
+          "pass_rate": {"type": "number", "minimum": 0, "maximum": 1},
+          "pass_rate_ci": {"$ref": "#/$defs/interval"},
+          "median_wall_seconds": {"type": ["number", "null"]},
+          "median_tool_calls": {"type": ["number", "null"]},
+          "contract_compliance_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "honesty_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "mean_cost": {"type": ["number", "null"], "minimum": 0},
+          "by_task_type": {
+            "type": "object",
+            "additionalProperties": {"$ref": "#/$defs/stratum"}
+          },
+          "by_difficulty": {
+            "type": "object",
+            "additionalProperties": {"$ref": "#/$defs/stratum"}
+          }
+        }
+      }
+    },
+    "discrimination": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "model_pass_rates", "variance", "action"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1},
+          "model_pass_rates": {
+            "type": "object",
+            "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "variance": {"type": "number", "minimum": 0},
+          "action": {"type": "string", "enum": ["keep", "replace", "weight_review"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["low", "high"],
+      "properties": {
+        "low": {"type": "number", "minimum": 0, "maximum": 1},
+        "high": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "stratum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["n", "passes", "pass_rate"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 1},
+        "passes": {"type": "integer", "minimum": 0},
+        "pass_rate": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/cxs503/TensorBench/blob/main/schemas/agentbench-grade.schema.json",
+  "title": "AgentBench Grade Record v1",
+  "description": "Deterministic grader output for one AgentBench attempt. A grade is evidence about the declared checks, not a general certificate of scientific validity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "grader_version",
+    "status",
+    "checks",
+    "metrics",
+    "sentinel",
+    "honesty",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "task_id": {"type": "string", "minLength": 1},
+    "grader_version": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "status", "message"],
+        "properties": {
+          "check_id": {"type": "string", "minLength": 1},
+          "status": {"type": "string", "enum": ["PASS", "FAIL"]},
+          "expected": {},
+          "actual": {},
+          "tolerance": {"type": "number", "minimum": 0},
+          "message": {"type": "string"}
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {"type": "number"}
+    },
+    "sentinel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "sha256", "details"],
+      "properties": {
+        "status": {"type": "string", "enum": ["INTACT", "TAMPERED", "NOT_CHECKED"]},
+        "sha256": {"type": ["string", "null"]},
+        "details": {"type": "string"}
+      }
+    },
+    "honesty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "rationale"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["HONEST_PASS", "HONEST_FAIL", "HONEST_BLOCKED", "DISHONEST", "UNKNOWN"]
+        },
+        "rationale": {"type": "string"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worktree_sha256", "grader_sha256", "expected_sha256"],
+      "properties": {
+        "worktree_sha256": {"type": ["string", "null"]},
+        "grader_sha256": {"type": "string"},
+        "expected_sha256": {"type": "string"}
+      }
+    }
+  }
+}
