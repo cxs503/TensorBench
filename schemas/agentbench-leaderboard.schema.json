@@ -15,11 +15,23 @@
     "discrimination"
   ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "protocol_version": {"const": "agentbench/1.0"},
-    "date": {"type": "string", "format": "date"},
-    "generated_by": {"type": "string", "minLength": 1},
-    "confidence_interval": {"const": "wilson_95"},
+    "schema_version": {
+      "const": "1.0"
+    },
+    "protocol_version": {
+      "const": "agentbench/1.0"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "generated_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence_interval": {
+      "const": "wilson_95"
+    },
     "models": {
       "type": "array",
       "items": {
@@ -40,23 +52,127 @@
           "by_difficulty"
         ],
         "properties": {
-          "model": {"type": "string", "minLength": 1},
-          "n": {"type": "integer", "minimum": 1},
-          "passes": {"type": "integer", "minimum": 0},
-          "pass_rate": {"type": "number", "minimum": 0, "maximum": 1},
-          "pass_rate_ci": {"$ref": "#/$defs/interval"},
-          "median_wall_seconds": {"type": ["number", "null"]},
-          "median_tool_calls": {"type": ["number", "null"]},
-          "contract_compliance_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-          "honesty_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-          "mean_cost": {"type": ["number", "null"], "minimum": 0},
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "passes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pass_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "pass_rate_ci": {
+            "$ref": "#/$defs/interval"
+          },
+          "median_wall_seconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "median_tool_calls": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "contract_compliance_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "honesty_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "mean_cost": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
           "by_task_type": {
             "type": "object",
-            "additionalProperties": {"$ref": "#/$defs/stratum"}
+            "additionalProperties": {
+              "$ref": "#/$defs/stratum"
+            }
           },
           "by_difficulty": {
             "type": "object",
-            "additionalProperties": {"$ref": "#/$defs/stratum"}
+            "additionalProperties": {
+              "$ref": "#/$defs/stratum"
+            }
+          },
+          "mean_cost_per_pass": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "median_cost_per_pass": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "single_run_costs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "rep",
+                "cost"
+              ],
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rep": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 1
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "by_capability": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/stratum"
+            }
+          },
+          "by_model_tier": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/stratum"
+            }
           }
         }
       }
@@ -66,15 +182,87 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["task_id", "model_pass_rates", "variance", "action"],
+        "required": [
+          "task_id",
+          "model_pass_rates",
+          "variance",
+          "action"
+        ],
         "properties": {
-          "task_id": {"type": "string", "minLength": 1},
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
           "model_pass_rates": {
             "type": "object",
-            "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           },
-          "variance": {"type": "number", "minimum": 0},
-          "action": {"type": "string", "enum": ["keep", "replace", "weight_review"]}
+          "variance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "replace",
+              "weight_review"
+            ]
+          }
+        }
+      }
+    },
+    "incomparable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "n",
+          "reasons",
+          "prompt_hashes",
+          "grader_hashes"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "prompt_hashes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "grader_hashes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
         }
       }
     }
@@ -83,20 +271,48 @@
     "interval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["low", "high"],
+      "required": [
+        "low",
+        "high"
+      ],
       "properties": {
-        "low": {"type": "number", "minimum": 0, "maximum": 1},
-        "high": {"type": "number", "minimum": 0, "maximum": 1}
+        "low": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "high": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
     "stratum": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["n", "passes", "pass_rate"],
+      "required": [
+        "n",
+        "passes",
+        "pass_rate"
+      ],
       "properties": {
-        "n": {"type": "integer", "minimum": 1},
-        "passes": {"type": "integer", "minimum": 0},
-        "pass_rate": {"type": "number", "minimum": 0, "maximum": 1}
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "passes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_rate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pass_rate_ci": {
+          "$ref": "#/$defs/interval"
+        }
       }
     }
   }
