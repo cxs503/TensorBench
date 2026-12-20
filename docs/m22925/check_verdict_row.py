@@ -92,11 +92,54 @@ def check_refs(product: dict) -> list[dict]:
     return results
 
 
+# Narrow historical migration mapping for frozen criteria only. The two
+# commits have the same subject, committer time and identical criteria/freeze
+# blobs (verified against both GitHub objects). This is NOT a whole-tree
+# equivalence: evidence_bundle.json differs. Never use this for receipt refs.
+CRITERIA_PATH = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_v1.md"
+FREEZE_PATH = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_freeze.json"
+HISTORY_REWRITE_ALIASES = {
+    "8c18865cb8b9f2fde39ff61d889d99d810c9942f": {
+        "commit": "7f9287f9922a35fef781b97118c5e296922480cd",
+        "subject": "Merge #22 (m22060) via push-merge",
+        "timestamp": "1794759182",
+        "criteria_blob": "cf112ae54da80bf332b483ad5e234d299fd76568",
+        "freeze_blob": "26c4060797cdd87f99d1c20ea7e89f7e474be7d1",
+    },
+}
+
+
+def resolve_reviewed_commit(commit: str) -> tuple[str | None, str]:
+    """Resolve a reviewed commit only for the frozen-criteria check."""
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        return None, "invalid reviewed commit"
+    if git("merge-base", "--is-ancestor", commit, "origin/main").returncode == 0:
+        return commit, "reviewed commit on origin/main"
+    record = HISTORY_REWRITE_ALIASES.get(commit)
+    if not record:
+        return None, "reviewed commit not verified on origin/main"
+    candidate = record["commit"]
+    if not re.fullmatch(r"[0-9a-f]{40}", candidate):
+        return None, "invalid migration alias"
+    if git("merge-base", "--is-ancestor", candidate, "origin/main").returncode != 0:
+        return None, "migration alias not on origin/main"
+    identity = git("show", "-s", "--format=%s%n%ct", candidate)
+    if identity.returncode != 0 or identity.stdout.strip().splitlines() != [
+        record["subject"], record["timestamp"],
+    ]:
+        return None, "migration alias commit identity mismatch"
+    for path, key in ((CRITERIA_PATH, "criteria_blob"), (FREEZE_PATH, "freeze_blob")):
+        obj = git("rev-parse", "--verify", f"{candidate}:{path}")
+        if obj.returncode != 0 or obj.stdout.strip() != record[key]:
+            return None, "migration alias frozen blob identity mismatch"
+    return candidate, "verified frozen-criteria migration alias"
+
+
 def check_criteria(product: dict) -> dict:
     import hashlib
     commit = product["acceptance_evidence"]["reviewed_commit"]
-    criteria_path = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_v1.md"
-    freeze_path = "docs/pilots/BP-20261115-tensorai-bp-field-extraction/criteria_freeze.json"
+    criteria_path = CRITERIA_PATH
+    freeze_path = FREEZE_PATH
     result = {
         "check": "criteria_sha256",
         "state": "failed",
@@ -105,11 +148,14 @@ def check_criteria(product: dict) -> dict:
         "status_declared": product["acceptance_evidence"]["criteria_sha256"],
         "freeze_declared": None,
     }
-    if git("merge-base", "--is-ancestor", commit, "origin/main").returncode != 0:
-        return {**result, "note": "reviewed commit not verified on origin/main"}
+    resolved, note = resolve_reviewed_commit(commit)
+    if resolved is None:
+        return {**result, "note": note}
+    result["resolved_criteria_commit"] = resolved
+    result["resolution_note"] = note
     try:
-        result["recomputed"] = hashlib.sha256(blob(commit, criteria_path)).hexdigest()
-        freeze = json.loads(blob(commit, freeze_path))
+        result["recomputed"] = hashlib.sha256(blob(resolved, criteria_path)).hexdigest()
+        freeze = json.loads(blob(resolved, freeze_path))
     except (SystemExit, ValueError) as exc:
         return {**result, "note": str(exc)}
     if not isinstance(freeze, dict) or freeze.get("criteria_ref") != criteria_path:

@@ -112,6 +112,32 @@ def test_history_rewrite_alias_is_bound_to_recorded_commit_identity(checker, mon
     assert checker.check_criteria(be)["state"] == "failed"
 
 
+@pytest.mark.parametrize("key,forged", [
+    ("criteria_blob", "0" * 40),
+    ("freeze_blob", "0" * 40),
+    ("timestamp", "0"),
+    ("commit", "0" * 40),
+])
+def test_history_alias_rejects_wrong_object_or_timestamp(checker, monkeypatch, key, forged):
+    _require_origin_main()
+    be = _be()
+    commit = be["acceptance_evidence"]["reviewed_commit"]
+    original = checker.HISTORY_REWRITE_ALIASES[commit]
+    monkeypatch.setitem(checker.HISTORY_REWRITE_ALIASES, commit, {**original, key: forged})
+    result = checker.check_criteria(be)
+    assert result["state"] == "failed", result
+    assert result["recomputed"] is None
+
+
+def test_history_alias_preserves_original_review_identity(checker):
+    _require_origin_main()
+    be = _be()
+    result = checker.check_criteria(be)
+    assert result["state"] == "passed", result
+    assert result["reviewed_commit"] == be["acceptance_evidence"]["reviewed_commit"]
+    assert result["resolved_criteria_commit"] == "7f9287f9922a35fef781b97118c5e296922480cd"
+
+
 def git_on_main(commit: str) -> bool:
     return subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
                            commit, "origin/main"], capture_output=True).returncode == 0
