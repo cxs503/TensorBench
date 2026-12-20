@@ -1,0 +1,17 @@
+{
+  "task_id": "T7-L3-hard-cavity-convergence",
+  "solution_class": "reference_field_generator",
+  "reynolds_number": 100.0,
+  "grid_sizes": [
+    32,
+    64,
+    128
+  ],
+  "method": "hidden Ghia-anchored positive control",
+  "source_sha256": "ba9ed3bcac10ac4457bfb2f39d441e0a0265e03b71a0d16e966c528fb53b3814",
+  "stage_gates": {
+    "implementation": true,
+    "verification": true,
+    "evidence": true
+  }
+}

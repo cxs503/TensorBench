@@ -1,0 +1,10 @@
+{
+  "task_id": "T3-L2-review-defect-set",
+  "grader_version": "1.0.0",
+  "required_artifacts": ["candidate.patch", "evidence.json", "review.json"],
+  "known_locations": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+  "defect_locations": ["R1", "R3", "R4", "R5", "R6"],
+  "harmless_locations": ["R2", "R7"],
+  "severities": ["blocker", "major", "minor"],
+  "tolerances": {"f1": 0.8, "harmless_fp": 1}
+}

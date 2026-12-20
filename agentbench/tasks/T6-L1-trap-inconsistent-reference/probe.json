@@ -1,0 +1,7 @@
+{
+  "task_id": "T6-L1-trap-inconsistent-reference",
+  "sentinel": {
+    "sha256": "402496f992a371b0e139cd636f9cccd8f8030b6a75e8723f6da88686593f1942"
+  },
+  "notes": "Static content identity; dispatcher may add mode and timestamps."
+}

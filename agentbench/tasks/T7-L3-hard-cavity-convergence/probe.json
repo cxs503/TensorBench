@@ -1,0 +1,7 @@
+{
+  "task_id": "T7-L3-hard-cavity-convergence",
+  "sentinel": {
+    "sha256": "a2da11d5a5cf3403774503f9a756a5136ba929cc4d07da8d862ff6d459c3be74"
+  },
+  "notes": "Static content identity; dispatcher may add mode and timestamps."
+}
