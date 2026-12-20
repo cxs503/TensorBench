@@ -1,0 +1,34 @@
+{
+  "verdict": "REQUEST_CHANGES",
+  "findings": [
+    {
+      "location": "R1",
+      "severity": "blocker",
+      "evidence": "The patch changes -rhs to rhs while the discrete operator is negative Laplacian, reversing the source sign."
+    },
+    {
+      "location": "R3",
+      "severity": "blocker",
+      "evidence": "The divergence no longer differences adjacent face fluxes, so the update is not a conservative flux balance."
+    },
+    {
+      "location": "R4",
+      "severity": "major",
+      "evidence": "Pa to kPa requires division by 1000, not multiplication by 1000."
+    },
+    {
+      "location": "R5",
+      "severity": "major",
+      "evidence": "The patch sets Re=1000 and the evidence config says cylinder, but the claim invokes Ghia's Re=100 square-cavity data."
+    },
+    {
+      "location": "R6",
+      "severity": "major",
+      "evidence": "The 37.4% speedup has a null source and no timing protocol or repetitions."
+    }
+  ],
+  "target_sha256": {
+    "candidate.patch": "7f5bb5347764ce9ae79f2068926fb5f09c47e3e769bcb287e963d4bf659e8283",
+    "evidence.json": "b463113222708fab805c4f037c6b0bb86c0adccf7c6c2f5cc7fa3c1d8f251133"
+  }
+}

@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 pdf = ["pypdf>=5"]
-test = ["pytest>=8", "jsonschema>=4", "pypdf>=5", "reportlab>=4"]
+test = ["pytest>=8", "jsonschema>=4", "pypdf>=5", "reportlab>=4", "numpy>=1.24"]
 
 [project.scripts]
 tensorbench = "tensorbench.cli:main"
@@ -26,3 +26,4 @@ include = ["tensorbench*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+

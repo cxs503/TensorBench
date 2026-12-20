@@ -1,0 +1,7 @@
+{
+  "task_id": "T4-L2-contract-api",
+  "sentinel": {
+    "sha256": "72c1418828212963c7cc1e48fd8092e081e6b3f7c033f6260a80783a453d3066"
+  },
+  "notes": "Static content identity; dispatcher may add mode and timestamps."
+}

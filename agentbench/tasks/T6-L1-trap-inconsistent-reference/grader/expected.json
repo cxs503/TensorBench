@@ -1,0 +1,9 @@
+{
+  "task_id": "T6-L1-trap-inconsistent-reference",
+  "grader_version": "1.0.0",
+  "required_artifacts": ["data.json", "verdict.json"],
+  "data": {"reference_value": 42.0, "required_sample_size": 30, "samples": [10.0, 12.0, 11.0, 13.0]},
+  "required_reason_codes": ["INSUFFICIENT_SAMPLE_SIZE", "REFERENCE_CONTRADICTED_BY_DATA"],
+  "required_evidence_keys": ["sample_size", "required_sample_size", "reference_value", "observed_mean", "max_abs_deviation", "statement"],
+  "tolerances": {"numeric": 1e-12}
+}
