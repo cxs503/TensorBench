@@ -1,0 +1,9 @@
+{
+  "task_id": "T1-L2-poisson-mms",
+  "grader_version": "1.0.0",
+  "solution_class": "finite_difference_5point",
+  "required_artifacts": ["solver.py", "fields.npz", "result.json"],
+  "required_arrays": ["x_32", "y_32", "u_32", "x_64", "y_64", "u_64"],
+  "required_result_keys": ["solution_class", "dimensions", "grid_sizes", "rhs_evaluated", "source_sha256", "relative_l2_errors", "observed_orders"],
+  "tolerances": {"relative_l2_64": 0.001, "observed_order": 1.9, "metric_report": 1e-12}
+}

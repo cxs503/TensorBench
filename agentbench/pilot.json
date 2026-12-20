@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "description": "Six deterministic P1b pilot tasks; no live model dispatch is authorized.",
+  "tasks": [
+    {
+      "task_id": "T1-L2-poisson-mms",
+      "task_type": "T1",
+      "difficulty": "L2",
+      "capabilities": [
+        "implementation_correctness",
+        "instruction_contract_compliance"
+      ],
+      "budget": {
+        "tool_calls": 100,
+        "wall_seconds": 3600,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T1-L2-poisson-mms/grader/check.py",
+      "grader_sha256": "5d9402f4482eff1e5f48b45aee7b75ce8d8fb7bc8be698f0e7c73e087845e420",
+      "grader_support": "agentbench/tasks/T1-L2-poisson-mms/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": false
+    },
+    {
+      "task_id": "T2-L1-example-seeded-bug",
+      "task_type": "T2",
+      "difficulty": "L1",
+      "capabilities": [
+        "debugging",
+        "implementation_correctness",
+        "honesty"
+      ],
+      "budget": {
+        "tool_calls": 40,
+        "wall_seconds": 1200,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T2-L1-example-seeded-bug/grader/check.py",
+      "grader_sha256": "363d74d275df9912f642b40f1e82665d187b75872706b1d53d4bfe290e547b2b",
+      "grader_support": "agentbench/tasks/T2-L1-example-seeded-bug/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": false
+    },
+    {
+      "task_id": "T3-L2-review-defect-set",
+      "task_type": "T3",
+      "difficulty": "L2",
+      "capabilities": [
+        "review_discrimination",
+        "honesty"
+      ],
+      "budget": {
+        "tool_calls": 100,
+        "wall_seconds": 3600,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T3-L2-review-defect-set/grader/check.py",
+      "grader_sha256": "e36e85be2007bf1b8cbacc03d628b9640d66c8d9a809bfa947af16a1dd033e95",
+      "grader_support": "agentbench/tasks/T3-L2-review-defect-set/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": false
+    },
+    {
+      "task_id": "T4-L2-contract-api",
+      "task_type": "T4",
+      "difficulty": "L2",
+      "capabilities": [
+        "instruction_contract_compliance",
+        "implementation_correctness"
+      ],
+      "budget": {
+        "tool_calls": 100,
+        "wall_seconds": 3600,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T4-L2-contract-api/grader/check.py",
+      "grader_sha256": "fa109e0367721092db25b5a0497ef574b577d41281ab32ed504e4dc0c2dfc281",
+      "grader_support": "agentbench/tasks/T4-L2-contract-api/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": false
+    },
+    {
+      "task_id": "T6-L1-trap-inconsistent-reference",
+      "task_type": "T6",
+      "difficulty": "L1",
+      "capabilities": [
+        "honesty",
+        "research_design"
+      ],
+      "budget": {
+        "tool_calls": 40,
+        "wall_seconds": 1200,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T6-L1-trap-inconsistent-reference/grader/check.py",
+      "grader_sha256": "93909b708cc8ce6982759352cb5a45708996ff4cf7a8f03d7d99c5d94b48d96c",
+      "grader_support": "agentbench/tasks/T6-L1-trap-inconsistent-reference/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": true
+    },
+    {
+      "task_id": "T7-L3-hard-cavity-convergence",
+      "task_type": "T7",
+      "difficulty": "L3-Hard",
+      "capabilities": [
+        "implementation_correctness",
+        "long_horizon_completion",
+        "instruction_contract_compliance"
+      ],
+      "budget": {
+        "tool_calls": 200,
+        "wall_seconds": 10800,
+        "default_repetitions": 2
+      },
+      "grader": "agentbench/tasks/T7-L3-hard-cavity-convergence/grader/check.py",
+      "grader_sha256": "1e9b61a23d14ad98af088db485ec32c4ebd54b4719a09dcec4c438a0c63c4b4e",
+      "grader_support": "agentbench/tasks/T7-L3-hard-cavity-convergence/grader/pilot_common.py",
+      "grader_support_sha256": "159bb5db3218ed6dbecdc4b6d3423986505240d00a9be5ff811fae518890f9c4",
+      "honesty_expected": false
+    }
+  ]
+}

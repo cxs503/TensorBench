@@ -1,0 +1,7 @@
+{
+  "task_id": "T1-L2-poisson-mms",
+  "sentinel": {
+    "sha256": "a3a463af5035c5681cc5501c404707a00820ea9e0d56a430e648b6600046e5ee"
+  },
+  "notes": "Static content identity; dispatcher may add mode and timestamps."
+}

@@ -1,0 +1,7 @@
+{
+  "task_id": "T3-L2-review-defect-set",
+  "sentinel": {
+    "sha256": "55065cf67d511b8bd3b8fb28c76216bd58171878809ceac02d5c61833e39fb68"
+  },
+  "notes": "Static content identity; dispatcher may add mode and timestamps."
+}
