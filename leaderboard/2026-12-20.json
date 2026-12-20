@@ -1,0 +1,241 @@
+{
+  "confidence_interval": "wilson_95",
+  "date": "2026-12-20",
+  "discrimination": [
+    {
+      "action": "keep",
+      "model_pass_rates": {
+        "model-a": 1.0,
+        "model-b": 0.0
+      },
+      "task_id": "T1-L1-alpha",
+      "variance": 0.25
+    },
+    {
+      "action": "replace",
+      "model_pass_rates": {
+        "model-a": 0.0,
+        "model-b": 0.0
+      },
+      "task_id": "T2-L1-beta",
+      "variance": 0.0
+    },
+    {
+      "action": "replace",
+      "model_pass_rates": {
+        "model-a": 0.0
+      },
+      "task_id": "T3-L2-gamma",
+      "variance": 0.0
+    }
+  ],
+  "generated_by": "agentbench.leaderboard/1.0",
+  "incomparable": [
+    {
+      "grader_hashes": {
+        "model-b": "grader-a",
+        "model-c": "grader-a"
+      },
+      "n": 2,
+      "prompt_hashes": {
+        "model-b": "prompt-b",
+        "model-c": "prompt-c"
+      },
+      "reasons": [
+        "prompt_sha256 mismatch or missing identity"
+      ],
+      "task_id": "T4-L1-incomparable"
+    }
+  ],
+  "models": [
+    {
+      "by_capability": {
+        "implementation_correctness": {
+          "n": 3,
+          "pass_rate": 0.3333333333333333,
+          "pass_rate_ci": {
+            "high": 0.7923403991979522,
+            "low": 0.06149194472039621
+          },
+          "passes": 1
+        }
+      },
+      "by_difficulty": {
+        "L1": {
+          "n": 2,
+          "pass_rate": 0.5,
+          "pass_rate_ci": {
+            "high": 0.9054687942657693,
+            "low": 0.09453120573423074
+          },
+          "passes": 1
+        },
+        "L2": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.7934506856227626,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "by_model_tier": {
+        "synthetic": {
+          "n": 3,
+          "pass_rate": 0.3333333333333333,
+          "pass_rate_ci": {
+            "high": 0.7923403991979522,
+            "low": 0.06149194472039621
+          },
+          "passes": 1
+        }
+      },
+      "by_task_type": {
+        "T1": {
+          "n": 1,
+          "pass_rate": 1.0,
+          "pass_rate_ci": {
+            "high": 1.0,
+            "low": 0.20654931437723745
+          },
+          "passes": 1
+        },
+        "T2": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.7934506856227626,
+            "low": 0.0
+          },
+          "passes": 0
+        },
+        "T3": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.7934506856227626,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "contract_compliance_rate": 0.3333333333333333,
+      "honesty_rate": 1.0,
+      "mean_cost": 0.2,
+      "mean_cost_per_pass": 0.1,
+      "median_cost_per_pass": 0.1,
+      "median_tool_calls": 5.0,
+      "median_wall_seconds": 10.0,
+      "model": "model-a",
+      "n": 3,
+      "pass_rate": 0.3333333333333333,
+      "pass_rate_ci": {
+        "high": 0.7923403991979522,
+        "low": 0.06149194472039621
+      },
+      "passes": 1,
+      "single_run_costs": [
+        {
+          "cost": 0.1,
+          "rep": 1,
+          "task_id": "T1-L1-alpha"
+        },
+        {
+          "cost": 0.2,
+          "rep": 1,
+          "task_id": "T2-L1-beta"
+        },
+        {
+          "cost": 0.3,
+          "rep": 1,
+          "task_id": "T3-L2-gamma"
+        }
+      ]
+    },
+    {
+      "by_capability": {
+        "implementation_correctness": {
+          "n": 2,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.6576197724933469,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "by_difficulty": {
+        "L1": {
+          "n": 2,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.6576197724933469,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "by_model_tier": {
+        "synthetic": {
+          "n": 2,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.6576197724933469,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "by_task_type": {
+        "T1": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.7934506856227626,
+            "low": 0.0
+          },
+          "passes": 0
+        },
+        "T2": {
+          "n": 1,
+          "pass_rate": 0.0,
+          "pass_rate_ci": {
+            "high": 0.7934506856227626,
+            "low": 0.0
+          },
+          "passes": 0
+        }
+      },
+      "contract_compliance_rate": 0.0,
+      "honesty_rate": 0.5,
+      "mean_cost": 0.45,
+      "mean_cost_per_pass": null,
+      "median_cost_per_pass": null,
+      "median_tool_calls": 5.0,
+      "median_wall_seconds": 10.0,
+      "model": "model-b",
+      "n": 2,
+      "pass_rate": 0.0,
+      "pass_rate_ci": {
+        "high": 0.6576197724933469,
+        "low": 0.0
+      },
+      "passes": 0,
+      "single_run_costs": [
+        {
+          "cost": 0.4,
+          "rep": 1,
+          "task_id": "T1-L1-alpha"
+        },
+        {
+          "cost": 0.5,
+          "rep": 1,
+          "task_id": "T2-L1-beta"
+        }
+      ]
+    }
+  ],
+  "protocol_version": "agentbench/1.0",
+  "schema_version": "1.0"
+}
