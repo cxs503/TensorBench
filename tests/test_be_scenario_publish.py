@@ -97,6 +97,35 @@ def test_criteria_hash_is_recomputed_not_copied(checker):
     assert result["recomputed"] == result["status_declared"] == result["freeze_declared"]
 
 
+def test_history_rewrite_alias_is_bound_to_recorded_commit_identity(checker, monkeypatch):
+    """The reviewed commit predates the 2026-11-17 history migration; its alias must
+    match the recorded commit identity and never rescue an arbitrary unreachable SHA."""
+    be = json.loads(json.dumps(_be()))
+    commit = be["acceptance_evidence"]["reviewed_commit"]
+    resolved, note = checker.resolve_reviewed_commit(commit)
+    assert resolved and note, (resolved, note)
+    assert git_on_main(resolved)
+
+    original = checker.HISTORY_REWRITE_ALIASES[commit]
+    monkeypatch.setitem(checker.HISTORY_REWRITE_ALIASES, commit,
+                        {**original, "subject": "forged subject"})
+    assert checker.check_criteria(be)["state"] == "failed"
+
+
+def git_on_main(commit: str) -> bool:
+    return subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor",
+                           commit, "origin/main"], capture_output=True).returncode == 0
+
+
+def test_unknown_unreachable_reviewed_commit_is_rejected(checker):
+    _require_origin_main()
+    be = json.loads(json.dumps(_be()))
+    be["acceptance_evidence"]["reviewed_commit"] = "0" * 40
+    result = checker.check_criteria(be)
+    assert result["state"] == "failed"
+    assert result["recomputed"] is None
+
+
 def test_receipt_still_meets_the_pass_preconditions(checker):
     _require_origin_main()
     result = checker.check_receipt(_be())
