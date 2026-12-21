@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-21T12:00:00Z",
+  "repo": "TensorBench",
+  "group": "LEDGER-PROD",
+  "entries": [
+    {
+      "slug": "PROD-AE",
+      "ledger_id": 535,
+      "verdict_level": "partial",
+      "clauses": [
+        {
+          "clause": "products/STATUS.json 的 AE scenario_validated 是否 true",
+          "status": "false",
+          "evidence": "products/STATUS.json (HEAD) shows AE scenario_validated=false"
+        },
+        {
+          "clause": "真实成就评测端到端单 + 独立评审回执是否存在",
+          "status": "partial",
+          "evidence": "m20135 (evidence) and m20192 (review) exist, but review verdict did not elevate scenario_validated to true"
+        },
+        {
+          "clause": "#20、#21 等合并提交在 main 上",
+          "status": "true",
+          "evidence": "adf6d02 (PR#20) is in main"
+        }
+      ],
+      "verdict": "partial",
+      "proposal": "continue",
+      "remaining_work": [
+        "Run a real achievement evaluation that passes the acceptance criteria and elevates scenario_validated to true"
+      ],
+      "compute_needed": "None (code audit only)",
+      "notes": "m20192 review passed six checks but did not validate the scenario. The ledger claims 'verdict L3 落表', which may refer to a maturity level, not scenario_validated."
+    },
+    {
+      "slug": "PROD-BE",
+      "ledger_id": 536,
+      "verdict_level": "met",
+      "clauses": [
+        {
+          "clause": "STATUS.json BE scenario_validated=true",
+          "status": "true",
+          "evidence": "products/STATUS.json (HEAD) shows BE scenario_validated=true"
+        },
+        {
+          "clause": "证据绑定（TensorBench@8c18865 等）可解析到 main 上的文件",
+          "status": "true",
+          "evidence": "8c18865 exists in main; validation_report.json and review_receipt_amended.json (7ce0376) exist"
+        },
+        {
+          "clause": "六维价值文档",
+          "status": "true",
+          "evidence": "docs/m22925/DEMO.md exists"
+        },
+        {
+          "clause": "真实 PDF 端到端摄取证据",
+          "status": "true",
+          "evidence": "pilot_report.json shows 9/10 fields extracted, 22/22 locators"
+        }
+      ],
+      "verdict": "met",
+      "proposal": "close",
+      "remaining_work": [],
+      "compute_needed": "None",
+      "notes": "All evidence verified. BE is scenario-validated."
+    },
+    {
+      "slug": "PROD-PV",
+      "ledger_id": 538,
+      "verdict_level": "met",
+      "clauses": [
+        {
+          "clause": "TensorData physics-dataset-validator 1.0.0 发布面",
+          "status": "true",
+          "evidence": "TensorData@8ec9063 'feat(pv): ship Physics Dataset Validator 1.0.0 product surface' exists"
+        },
+        {
+          "clause": "STATUS.json PV 状态",
+          "status": "true",
+          "evidence": "products/STATUS.json (HEAD) shows PV scenario_validated=true"
+        },
+        {
+          "clause": "真实数据集端到端验证单 + 独立评审回执",
+          "status": "true",
+          "evidence": "TensorData@857a189 contains pilot_report.json and review_receipt.json; 1855903 is ancestor of 8ec9063"
+        }
+      ],
+      "verdict": "met",
+      "proposal": "close",
+      "remaining_work": [],
+      "compute_needed": "None",
+      "notes": "All evidence verified. PV is scenario-validated."
+    }
+  ]
+}
