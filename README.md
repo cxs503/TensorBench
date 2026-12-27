@@ -1,5 +1,7 @@
 # TensorBench
 
+**Tensor Vision 2.0 alignment:** [Canonical ecosystem vision and boundaries](https://github.com/cxs503/TensorPlatform/blob/main/docs/architecture/TENSOR_ECOSYSTEM_AI_ERA_VISION.md). TensorBench supports reproducible comparisons of predictive masks, event grouping, transfer/forgetting and scientific feedback via existing evidence contracts. A reproduced run is distinct from independent scientific validation and application acceptance; no new benchmark is declared by this link.
+
 **Reproducible benchmarking and evidence infrastructure for the Tensor ecosystem.**
 
 TensorBench defines, executes, records, compares, and publishes reproducible benchmarks for scientific-computing software, AI/data systems, and agent-built applications in the Tensor ecosystem.
