@@ -2,12 +2,44 @@
   "schema_version": "1.0.0",
   "generator": "benchmarks/cases/build_index.py",
   "cases_dir": "cases",
-  "case_count": 4,
+  "case_count": 11,
   "status_counts": {
-    "experimental": 3,
-    "pending": 1
+    "experimental": 6,
+    "pending": 5
   },
   "cases": [
+    {
+      "id": "adnum_wave1",
+      "directory": "adnum_wave1",
+      "benchmark_id": "tensorbench.adnum_wave1.diffusion_ad_jvp",
+      "name": "ADNUM wave-1 differentiable reference: diffusion n=127 alpha=10 equal-accuracy time-to-solution",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "rms_residual",
+        "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+        "median_wall_ms_ad_jvp",
+        "median_wall_ms_reference_ad_jvp",
+        "median_wall_ms_fd_jvp_normalized",
+        "median_wall_ms_analytic_jvp",
+        "ratio_reference_ad_jvp_over_normalized_fd_jvp",
+        "ratio_reference_ad_jvp_over_normalized_fd_jvp_relative_deviation_vs_readme",
+        "ratio_reference_ad_jvp_over_analytic_jvp",
+        "ratio_ad_jvp_over_analytic_jvp",
+        "manufactured_relative_l2_ad_jvp",
+        "manufactured_relative_l2_reference_ad_jvp",
+        "manufactured_relative_l2_fd_jvp_normalized",
+        "manufactured_relative_l2_analytic_jvp",
+        "manufactured_error_relative_deviation_vs_reference",
+        "newton_iterations_ad_jvp",
+        "krylov_steps_fd_jvp_normalized",
+        "jvp_relative_difference_vs_reference_ad_jvp",
+        "jvp_elementwise_max_relative_difference_vs_reference_ad_jvp",
+        "median_wall_ms_ad_local_tangent_sparse_lu"
+      ],
+      "spec": "cases/adnum_wave1/spec.json"
+    },
     {
       "id": "dtmb5415_fr028",
       "directory": "dtmb5415",
@@ -43,6 +75,28 @@
       "spec": "cases/kvlcc2/spec.json"
     },
     {
+      "id": "stencil2d5pt",
+      "directory": "stencil2d5pt",
+      "benchmark_id": "tensorbench.stencil2d5pt.dual-record",
+      "name": "2-D five-point FTCS stencil: equal-accuracy CPU/accelerator dual record",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "max_rel_error",
+        "l2_rel_error",
+        "conservation_drift",
+        "throughput_mlups",
+        "step_seconds",
+        "sweep_seconds",
+        "field_sum",
+        "diffusion_number",
+        "total_time",
+        "backend_cuda"
+      ],
+      "spec": "cases/stencil2d5pt/spec.json"
+    },
+    {
       "id": "suboff_fr02",
       "directory": "suboff",
       "benchmark_id": "tensorbench.resistance.suboff",
@@ -58,6 +112,50 @@
         "Fn"
       ],
       "spec": "cases/suboff/spec.json"
+    },
+    {
+      "id": "TP-AD-SUBOFF-CT-GEOM-GRAD",
+      "directory": "tp_ad_suboff_ct_geom_grad",
+      "benchmark_id": "tensorbench.ad.tp_ad_suboff_ct_geom_grad",
+      "name": "SUBOFF shape-parameter AD gradient gate: end-to-end differentiable drag through the LBM/FEM/FVM solver ladder",
+      "anchor": {
+        "anchor_id": "W1P-AG-02S",
+        "agenda_item": "AG-02",
+        "case_id": "TP-AD-SUBOFF-CT-GEOM-GRAD",
+        "target_repo": "TensorPhysics"
+      },
+      "status": "pending",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "grad_rel_error_fp64_vs_centred_fd",
+        "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "grad_rel_diff_fp32_vs_fp64_same_run",
+        "forward_field_rel_diff",
+        "geometry_gate_pass"
+      ],
+      "spec": "cases/tp_ad_suboff_ct_geom_grad/spec.json"
+    },
+    {
+      "id": "TP-AMR-SPHERE-RE100-CD",
+      "directory": "tp_amr_sphere_re100_cd",
+      "benchmark_id": "tensorbench.amr.tp_amr_sphere_re100_cd",
+      "name": "Shell-AMR sphere drag accuracy-memory contract: Re=100 sphere drag under 3-level nested body-fitted shell AMR with a machine-checkable conservation contract",
+      "anchor": {
+        "anchor_id": "W1P-AG-04S",
+        "agenda_item": "AG-04",
+        "case_id": "TP-AMR-SPHERE-RE100-CD",
+        "target_repo": "TensorLBM"
+      },
+      "status": "pending",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "cd_rel_error_vs_schiller_naumann_1.0917",
+        "memory_ratio_vs_uniform_r16",
+        "checkpoint_resume_bit_identical",
+        "conservation_checks_per_interface",
+        "withheld_metadata_refused"
+      ],
+      "spec": "cases/tp_amr_sphere_re100_cd/spec.json"
     },
     {
       "id": "TP-CI-ARCH-MATRIX",
@@ -79,6 +177,74 @@
         "repositories_green"
       ],
       "spec": "cases/tp_ci_arch_matrix/spec.json"
+    },
+    {
+      "id": "tp_gemm_d3q19_step_ad",
+      "directory": "tp_gemm_d3q19_step_ad",
+      "benchmark_id": "tensorbench.gemm.tp_gemm_d3q19_step_ad",
+      "name": "Shared GEMM/VJP step case: TensorLBM / TensorDG / TensorFVM products routed through one device-agnostic module",
+      "anchor": null,
+      "status": "pending",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "forward_rel_diff_fp64",
+        "grad_rel_l2_vs_centred_fd",
+        "step_wallclock_ratio_module_vs_native"
+      ],
+      "spec": "cases/tp_gemm_d3q19_step_ad/spec.json"
+    },
+    {
+      "id": "TP-MIXED-VJP-GATE-L40L60",
+      "directory": "tp_mixed_vjp_gate_l40l60",
+      "benchmark_id": "tensorbench.mixed_vjp.tp_mixed_vjp_gate_l40l60",
+      "name": "Mixed-precision VJP admission gate: bf16/fp32 backward admitted only when the FP64 forward is unchanged and the gradient meets tolerance",
+      "anchor": {
+        "anchor_id": "W1P-AG-03S",
+        "agenda_item": "AG-03",
+        "case_id": "TP-MIXED-VJP-GATE-L40L60",
+        "target_repo": "TensorPhysics"
+      },
+      "status": "pending",
+      "status_source": "spec.status",
+      "metrics": [
+        "grad_rel_error_bf16_vs_centred_fd",
+        "grad_rel_error_fp32_vs_centred_fd",
+        "fp64_forward_diff",
+        "negative_control_rejected"
+      ],
+      "spec": "cases/tp_mixed_vjp_gate_l40l60/spec.json"
+    },
+    {
+      "id": "wigley3_wave_resistance",
+      "directory": "wigley3_wave_resistance",
+      "benchmark_id": "tensorbench.bem.wigley3_wave_resistance",
+      "name": "Wigley III wave resistance against Michell thin-ship theory",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "geometry_gate_max_rel_error",
+        "kochin_vs_reference_max_rel_error",
+        "panels_finest_vs_reference_max_rel_error",
+        "panels_800_vs_reference_max_rel_error",
+        "reference_quadrature_gci",
+        "panels_gci",
+        "panels_finest_panel_count",
+        "sibling_wall_seconds",
+        "Cw_LT_Fr0.20",
+        "Cw_LT_Fr0.25",
+        "Cw_LT_Fr0.30",
+        "Cw_LT_Fr0.35",
+        "Cw_LT_Fr0.40",
+        "Cw_LT_Fr0.45",
+        "Cw_wetted_Fr0.20",
+        "Cw_wetted_Fr0.25",
+        "Cw_wetted_Fr0.30",
+        "Cw_wetted_Fr0.35",
+        "Cw_wetted_Fr0.40",
+        "Cw_wetted_Fr0.45"
+      ],
+      "spec": "cases/wigley3_wave_resistance/spec.json"
     }
   ]
 }
