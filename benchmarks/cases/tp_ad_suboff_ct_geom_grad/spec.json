@@ -1,0 +1,245 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.ad.tp_ad_suboff_ct_geom_grad",
+    "case_id": "TP-AD-SUBOFF-CT-GEOM-GRAD",
+    "name": "SUBOFF shape-parameter AD gradient gate: end-to-end differentiable drag through the LBM/FEM/FVM solver ladder",
+    "domain": "scientific",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-02 (2026-12), written per the independent review of that agenda (verdict FIX): the agenda's FP32 sub-criterion ('FP32 <= 1e-3') named no reference and was not machine-decidable; this spec fixes it with review option A, i.e. the FP32 gradient is compared against the centred finite difference computed in FP64, with the comparator and step sizes stated as machine-readable fields. Hypothesis under test: if TensorPhysics exposes one AD entry able to differentiate through each solver's own step function, then for the seven SUBOFF hull shape parameters (r_over_l, sail_scale, fin_scale, l_over_d_mult, nose_len_mult, stern_len_mult, sail_x_mult) (a) the FP64 drag gradient agrees with a centred finite difference within 1% relative at two step sizes, (b) the FP32 drag gradient agrees with the centred finite difference computed in FP64 within abs_rel_diff <= 1e-3 at the same two step sizes, (c) the forward field is unchanged at <= 1e-12 relative, and (d) every solver participating in the ladder (LBM, FEM, FVM) has at least one regression test that fails when the gradient is wrong. Falsified if any solver lacks a differentiable path, any parameter exceeds a bound, the comparison needs a loosened tolerance, or a test only executes code without asserting the gradient. Status is pending: the workload (the AD entry, the three solver workloads and the per-solver regression tests) is delivered by the TensorPhysics implementation ticket; no result.json exists for this case until then.",
+    "status": "pending"
+  },
+  "anchor": {
+    "anchor_id": "W1P-AG-02S",
+    "case_id": "TP-AD-SUBOFF-CT-GEOM-GRAD",
+    "agenda_item": "AG-02",
+    "target_repo": "TensorPhysics",
+    "agenda_hypothesis": "If TensorPhysics exposes one AD entry able to differentiate, through each solver's own step function, then for the seven SUBOFF hull shape parameters the FP64 drag gradient agrees with a centred finite difference within 1% relative and the FP32 gradient within 1e-3, and every solver participating in the ladder (LBM, FEM, FVM) has at least one regression test that fails when the gradient is wrong. Falsified if any solver lacks a differentiable path or the FP64 agreement exceeds 1%."
+  },
+  "workload": {
+    "workload_id": "tp_ad_suboff_ct_geom_grad",
+    "version": "1.0.0",
+    "cwd": ".",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "hull": "DARPA SUBOFF bare hull, mother geometry (no appendages)",
+      "shape_parameters": [
+        "r_over_l",
+        "sail_scale",
+        "fin_scale",
+        "l_over_d_mult",
+        "nose_len_mult",
+        "stern_len_mult",
+        "sail_x_mult"
+      ],
+      "shape_parameter_source": "the seven differentiable SuboffConfig axes (TensorLBM DiffParams / DIFF_PARAM_NAMES); defaults are the mother geometry",
+      "drag_functional": "total drag coefficient of the bare hull at the pinned operating point, differentiated through each solver's own step function via the TensorPhysics AD entry",
+      "finite_difference": "centred finite difference, one parameter perturbed at a time, relative step sizes [1e-2, 1e-3]; the same two step sizes are used by the FP64 and the FP32 criteria",
+      "precision_tracks": [
+        "fp64",
+        "fp32"
+      ],
+      "solvers": {
+        "lbm": "TensorLBM SUBOFF AD path (existing: suboff_ad / SuboffAdGeometry)",
+        "fem": "TensorFEM differentiable step function (delivered by the implementation ticket)",
+        "fvm": "TensorFVM differentiable step function (delivered by the implementation ticket)"
+      },
+      "geometry_gate": "precondition: Cb, L/B and volume of the voxelised hull must pass against the mother geometry before any differentiation (metric geometry_gate_pass); a gate failure invalidates the run",
+      "ci": "the check must run in CI on CPU"
+    },
+    "primary_metric": "grad_rel_error_fp64_vs_centred_fd"
+  },
+  "metrics": [
+    {
+      "name": "grad_rel_error_fp64_vs_centred_fd",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "lbm",
+        "fem",
+        "fvm"
+      ],
+      "reference": "0 (the centred finite difference of the drag functional computed in FP64 is the reference)",
+      "comparator": "abs_rel_diff<=",
+      "step_sizes": [
+        0.01,
+        0.001
+      ],
+      "description": "Per-parameter relative error of the FP64 AD gradient against a centred finite difference computed in FP64, at each of the two relative step sizes [1e-2, 1e-3]; per solver scope, the max over the seven shape parameters and both step sizes: max |g_ad - g_fd| / |g_fd|.",
+      "method": "FP64; one parameter perturbed at a time with relative steps 1e-2 and 1e-3; the AD entry differentiates the drag functional through the solver's own step function; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd_fp64",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "lbm",
+        "fem",
+        "fvm"
+      ],
+      "reference": "0 (the centred finite difference of the drag functional computed in FP64 is the reference; review option A: the FP32 gradient is compared against the FP64-computed centred finite difference, not against an FP32 finite difference)",
+      "comparator": "abs_rel_diff<=",
+      "step_sizes": [
+        0.01,
+        0.001
+      ],
+      "description": "Per-parameter relative error of the FP32 AD gradient against the centred finite difference computed in FP64, at the same two relative step sizes as the FP64 criterion [1e-2, 1e-3]; per solver scope, the max over the seven shape parameters and both step sizes: max |g_ad_fp32 - g_fd_fp64| / |g_fd_fp64|.",
+      "method": "FP32 AD gradient vs FP64-computed centred finite difference; same relative steps 1e-2 and 1e-3 as the FP64 criterion; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_diff_fp32_vs_fp64_same_run",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "lbm",
+        "fem",
+        "fvm"
+      ],
+      "criterion": "informational_only",
+      "description": "Informational cross-check, NOT an acceptance criterion: per-parameter relative difference between the FP32 AD gradient and the FP64 AD gradient of the same run, max over the seven shape parameters: max |g_ad_fp32 - g_ad_fp64| / |g_ad_fp64|. Records how far the FP32 track sits from the FP64 track independently of the finite-difference reference.",
+      "method": "both gradients from the same run; one value per solver scope"
+    },
+    {
+      "name": "forward_field_rel_diff",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "lbm",
+        "fem",
+        "fvm"
+      ],
+      "reference": "0 (the solver-native forward field is the reference)",
+      "description": "Maximum relative difference between the AD-path forward field (weight map and drag) and the solver-native forward field at the unperturbed mother geometry: max |f_ad - f_native| / |f_native|; per solver scope.",
+      "method": "FP64; unperturbed mother geometry; one value per solver scope"
+    },
+    {
+      "name": "geometry_gate_pass",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "higher",
+      "reference": "1 (the mother-geometry Cb, L/B and volume are the references)",
+      "description": "Precondition gate, evaluated before any differentiation: 1 if all three sub-checks of the voxelised hull pass against the mother geometry, 0 otherwise. Sub-checks: (i) Cb within 2% relative of the mother Cb (0.556); (ii) L/B within 2% relative of the mother L/B (4.356/0.508 = 8.5748); (iii) displaced volume within 2% relative of the mother volume. A gate failure invalidates the run: the gradient criteria are not evaluated and the case is an honest FAIL.",
+      "method": "voxelised hull at the pinned grid; three sub-checks against the mother geometry; boolean"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_lbm",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (a): FP64 drag gradient within 1% relative of the FP64-computed centred finite difference for all seven shape parameters at both step sizes, TensorLBM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_fem",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (a): FP64 drag gradient within 1% relative of the FP64-computed centred finite difference for all seven shape parameters at both step sizes, TensorFEM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_fvm",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (a): FP64 drag gradient within 1% relative of the FP64-computed centred finite difference for all seven shape parameters at both step sizes, TensorFVM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_lbm",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (b) with the review fix (option A): FP32 drag gradient within abs_rel_diff <= 1e-3 of the centred finite difference computed in FP64, same step sizes as the FP64 criterion, TensorLBM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_fem",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (b) with the review fix (option A): FP32 drag gradient within abs_rel_diff <= 1e-3 of the centred finite difference computed in FP64, same step sizes as the FP64 criterion, TensorFEM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_fvm",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "rationale": "AG-02 hypothesis (b) with the review fix (option A): FP32 drag gradient within abs_rel_diff <= 1e-3 of the centred finite difference computed in FP64, same step sizes as the FP64 criterion, TensorFVM scope."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_lbm",
+        "metric": "forward_field_rel_diff",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-02 acceptance: the forward field is unchanged at <= 1e-12 relative against the solver-native forward field, TensorLBM scope."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_fem",
+        "metric": "forward_field_rel_diff",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-02 acceptance: the forward field is unchanged at <= 1e-12 relative against the solver-native forward field, TensorFEM scope."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_fvm",
+        "metric": "forward_field_rel_diff",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-02 acceptance: the forward field is unchanged at <= 1e-12 relative against the solver-native forward field, TensorFVM scope."
+      },
+      {
+        "criterion_id": "geometry_gate_pass",
+        "metric": "geometry_gate_pass",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "dimensionless",
+        "rationale": "Precondition: the geometry gate (Cb, L/B, volume of the voxelised hull against the mother geometry) must pass before any differentiation; a gate failure invalidates the run."
+      }
+    ],
+    "reference": {
+      "grad_rel_error_fp64_vs_centred_fd": "0 (the centred finite difference of the drag functional computed in FP64 is the reference; tolerance 0.01 per TensorPhysics HPC agenda AG-02, 2026-12)",
+      "grad_rel_error_fp32_vs_centred_fd_fp64": "0 (the centred finite difference of the drag functional computed in FP64 is the reference; review option A per the independent review of the AG-02 agenda (verdict FIX); tolerance 1e-3, same step sizes as the FP64 criterion)",
+      "forward_field_rel_diff": "0 (the solver-native forward field is the reference; tolerance 1e-12 per the AG-02 acceptance text)",
+      "geometry_gate_pass": "1 (the mother-geometry Cb, L/B and volume are the references; the gate must pass before differentiation)"
+    },
+    "falsification": "Falsified if any solver lacks a differentiable path, any of the seven parameters exceeds a bound, the comparison needs a loosened tolerance, or a regression test only executes code without asserting the gradient (TensorPhysics HPC agenda AG-02, 2026-12). A gradient gate that passes without asserting the gradient is an honest FAIL, not a pass."
+  },
+  "execution": {
+    "timeout_seconds": 1800,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0,
+    "notes": "deterministic correctness gate: one run per solver scope, no timing; the check must run in CI on CPU; the per-solver regression tests that fail when the gradient is wrong are part of the implementation ticket's deliverable and are referenced by this case, not re-run by the benchmark runner"
+  }
+}
