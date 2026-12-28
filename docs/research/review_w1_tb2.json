@@ -1,0 +1,139 @@
+{
+  "review_id": "RV-W1-TB2",
+  "title": "cross-model review of the wave-1 TensorBench contract PRs #48 and #51 and the red main test suite",
+  "reviewed_commits": {
+    "pr48_merge": "c73d3b453bdf0620ad1fb9394fd376d037b870c0",
+    "pr48_commit": "1938371fe0a395c016dc2adb5fe0f20f63904cbd",
+    "pr50_merge": "464b81600809525d618432c035338d43f532c63c",
+    "pr51_merge": "0e00d27ccd5f79f8e49657ddbb3b983f68f270ab",
+    "pr51_commit": "65933a4111f3a0612dfae4503e65342870499099",
+    "reviewed_base": "origin/main (0e00d27)"
+  },
+  "verdict_legend": {
+    "PASS": "independent recomputation agrees",
+    "FIX": "direction right but a defect needs fixing",
+    "FAIL": "claim does not hold",
+    "UNVERIFIABLE": "cannot be independently recomputed"
+  },
+  "items": [
+    {
+      "id": "B1",
+      "pr": 48,
+      "claim": "PR #48 (AG-10S) tp_ci_arch_matrix: spec validates (status=pending, no result.json in dir), contract schema is a backward-compatible minimal extension, and the case index is script-generated and reproducible (running the generator in a clean worktree leaves git status --porcelain empty / byte-identical).",
+      "recomputed": {
+        "spec_validate": "validate_spec OK; _validate_spec OK (benchmark.status=proposed, top-level status=pending)",
+        "result_json_in_dir": "absent",
+        "ci_evidence_in_dir": "absent",
+        "index_fresh_build": "8 cases (experimental:6, pending:2)",
+        "index_committed": "4 cases (experimental:3, pending:1)",
+        "build_index_check_exit": "1 (index is stale: index.json differs from a fresh build)",
+        "git_status_after_generator": "M benchmarks/cases/index.json (not empty)"
+      },
+      "verdict": "FIX",
+      "evidence": [
+        "validate_spec and _validate_spec both accept the tp_ci_arch_matrix spec",
+        "the case directory contains no result.json and no ci_evidence.json",
+        "build_index.py --check exits 1: the committed index.json (4 cases) differs from a fresh build (8 cases)",
+        "running the generator rewrites index.json, so git status --porcelain is not empty",
+        "PR #48 changed no schema file; the 'contract schema' sub-claim has no schema diff to verify (UNVERIFIABLE)"
+      ]
+    },
+    {
+      "id": "B2",
+      "pr": 48,
+      "claim": "The 2 failing tests on clean main (test_tp_ci_arch_matrix_case.py) are reproduced; the red cause is to be classified (real defect vs environment) with a minimal fix suggestion.",
+      "recomputed": {
+        "pytest_command": "python3 -m pytest -q -p no:cacheprovider tests/test_tp_ci_arch_matrix_case.py",
+        "result": "2 failed, 17 passed",
+        "failed_tests": [
+          "test_valid_two_arch_evidence_passes_all_criteria (assert metrics['case_index_complete'] == 1.0 -> 0.0)",
+          "test_committed_index_matches_fresh_build_and_covers_every_case (case_count 4 != 8)"
+        ],
+        "root_cause": "committed benchmarks/cases/index.json is stale (generated with 4 cases; 4 more cases landed without regeneration); workload.py::_case_index_status reports complete=False"
+      },
+      "verdict": "FIX",
+      "evidence": [
+        "both failures reproduced on the clean main tree",
+        "root cause is a real defect in a generated artifact, not missing git metadata / directory layout / dependency version",
+        "minimal fix: regenerate index.json with the committed generator (python3 benchmarks/cases/build_index.py); no runner/schema/test change needed",
+        "GitHub Actions log not fetchable (REST API blocked); failing names taken from local reproduction"
+      ]
+    },
+    {
+      "id": "B3",
+      "pr": 51,
+      "claim": "PR #51 (AG-01S) tp_gemm_d3q19_step_ad: every pinned sibling commit SHA really exists in the corresponding repo's main history; spec validates, status=pending, no result.json; the schema extension is backward-compatible (old case result.json files all pass).",
+      "recomputed": {
+        "pinned_commits": {
+          "TensorPhysics": {"sha": "87f491a290334dfdb10d929d20831ce7a886a42f", "exists": true, "ancestor_of_main": true, "date": "2026-12-28"},
+          "TensorLBM": {"sha": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d", "exists": true, "ancestor_of_main": true, "date": "2026-12-28"},
+          "TensorDG": {"sha": "523d3d55c0a61da73c102ae067900a3392fac30b", "exists": true, "ancestor_of_main": true, "date": "2026-12-28"},
+          "TensorFVM": {"sha": "ddb2b022976d261ac6d4b398c2e8565269513f91", "exists": true, "ancestor_of_main": true, "date": "2026-11-25"}
+        },
+        "spec_validate": "validate_spec OK; _validate_spec rejects (pending, as designed)",
+        "result_json_in_dir": "absent",
+        "schema_backward_compat": "2 existing case result.json files (schema_version 1.1.0) both validate with 0 errors against the current schema"
+      },
+      "verdict": "PASS",
+      "evidence": [
+        "all 4 pinned SHAs verified as real commits on their repos' main history via read-only local checkouts (git cat-file -t, git merge-base --is-ancestor, git show -s)",
+        "spec validates and is genuinely pending; no result.json in the case directory",
+        "schema extension (optional scope fields + 1.2.0 enum) is backward-compatible: both existing result.json files pass with 0 errors",
+        "caveat: the '>=10 existing cases' sample cannot be met (only 2 case result.json files exist); REST API verification was not possible (network policy)"
+      ]
+    },
+    {
+      "id": "B4",
+      "pr": 51,
+      "claim": "runner.py after the rebase keeps both sides' behaviour: (i) #50 device/precision fields still written; (ii) #51 pending-reject, _validate_criteria and scoped-metric parsing present with test coverage; (iii) each function defined once and py_compile passes; (iv) git log -p 464b816..main shows only expected additions (no #50 line deleted).",
+      "recomputed": {
+        "probe_device_called": "run_benchmark environment dict calls _probe_device() and _detect_precision_mode(workload) (lines ~550-551)",
+        "pending_reject": "_validate_spec raises ValueError for benchmark.status=pending; _validate_command(required=status != 'pending')",
+        "criteria_validation": "_validate_criteria called from validate_spec; scoped metric parsing via split_metric_key in run_benchmark",
+        "test_coverage": "tests/test_scoped_metrics.py (scoped keys, pending validation) and tests/test_runner_environment.py (probe, precision) both present",
+        "duplicate_defs": "none in tensorbench/runner.py",
+        "py_compile": "OK",
+        "diff_464b816_to_head": "117 insertions / 14 deletions; all 78 non-empty #50-added lines still present; the 14 deleted lines are all pre-#50"
+      },
+      "verdict": "PASS",
+      "evidence": [
+        "line-level check: 0 of the 78 non-empty lines added by #50 are missing from the current runner.py",
+        "the 14 deleted lines in the #51 diff are the pre-#50 _validate_spec command/timeout checks, refactored into _validate_command / validate_spec",
+        "no duplicate function definition; python3 -m py_compile tensorbench/runner.py succeeds",
+        "note: the local 'main' ref is stale (at 464b816); the range check used 464b816..HEAD (= origin/main)"
+      ]
+    },
+    {
+      "id": "B5",
+      "pr": "main",
+      "claim": "Full-suite account on clean main: give passed/failed/skipped/error counts and failing names; confirm 'no new failures'; list the minimal change set to make main green (not applied).",
+      "recomputed": {
+        "pytest_command": "python3 -m pytest -q -p no:cacheprovider --continue-on-collection-errors tests/",
+        "result": "2 failed, 346 passed, 5 skipped, 1 warning (RC=1)",
+        "ci_style_result": "2 failed, 346 passed, 5 skipped, 1 warning (RC=1)",
+        "failed_tests": [
+          "tests/test_tp_ci_arch_matrix_case.py::test_valid_two_arch_evidence_passes_all_criteria",
+          "tests/test_tp_ci_arch_matrix_case.py::test_committed_index_matches_fresh_build_and_covers_every_case"
+        ],
+        "no_new_failures_from_pr51": "confirmed (the only failures are the two #48-era stale-index tests)",
+        "minimal_change_set": ["regenerate benchmarks/cases/index.json (python3 benchmarks/cases/build_index.py)"],
+        "adnum_wave1_collection_error": "not reproduced (5/5 pass in this environment)"
+      },
+      "verdict": "FIX",
+      "evidence": [
+        "reviewer's own full-suite run: 2 failed / 346 passed / 5 skipped",
+        "the 2 failures share the single stale-index root cause; regenerating index.json makes main green",
+        "the reported test_adnum_wave1_case.py collection error (torch device-backend import) did not occur here; left UNVERIFIABLE",
+        "coordinator's absolute counts (327 vs 346) differ and are not fully reconcilable without the exact baseline commit/environment; the relative 'no new failures' claim holds"
+      ]
+    }
+  ],
+  "site_information_scan_hits": 0,
+  "reviewed_files_modified": 0,
+  "notes": [
+    "No reviewed file was modified; the only writes are the three review artifacts under docs/research/.",
+    "GitHub REST API and Actions logs were unreachable from this environment (network policy); pinned-commit verification used read-only local sibling checkouts instead.",
+    "The local 'main' ref is stale (at the #50 merge); all range checks used 464b816..HEAD (= origin/main).",
+    "Hardware is described only generically (CPU-only runner); no site, node, account, scheduler, vendor or container-path identifiers appear in this file."
+  ]
+}
