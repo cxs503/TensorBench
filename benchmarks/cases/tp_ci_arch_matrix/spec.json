@@ -1,0 +1,182 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.developability.tp_ci_arch_matrix",
+    "name": "TP-CI-ARCH-MATRIX: two-architecture CI matrix with kernel-path assertions",
+    "domain": "scientific_computing_infrastructure",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Developability gate for the Tensor solver family: core test suites of three sibling repositories must be green on the same per-repository commit under at least two instruction-set architectures, and a compile-time probe must assert that the intended vectorised or hand-written kernel path is actually taken on each architecture instead of a silent scalar fallback. This case validates the CI evidence contract; the evidence itself is produced by the sibling CI-matrix implementation mission and is not fabricated here.",
+    "status": "proposed"
+  },
+  "status": "pending",
+  "status_reason": "pending: the CI evidence file (ci_evidence.json) is produced by the sibling TensorPhysics CI-matrix implementation mission; until it lands, workload.py exits NOT-RUNNABLE and writes no metrics or result.",
+  "anchor": {
+    "anchor_id": "W1P-AG-10S",
+    "case_id": "TP-CI-ARCH-MATRIX",
+    "agenda_item": "AG-10",
+    "target_repo": "TensorPhysics",
+    "agenda_hypothesis": "If the three core repositories run their core test suites on a single commit under at least two instruction-set architectures and assert that a vectorised or hand-written kernel path is actually taken on the target ISA (not a silent scalar fallback), then a compile-time regression on the non-x86 path is caught by CI rather than by a timing anomaly."
+  },
+  "workload": {
+    "workload_id": "ci_arch_matrix_evidence_check",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/cases/tp_ci_arch_matrix/workload.py",
+      "--spec",
+      "benchmarks/cases/tp_ci_arch_matrix/spec.json",
+      "--evidence",
+      "benchmarks/cases/tp_ci_arch_matrix/ci_evidence.json",
+      "--metrics",
+      "metrics.json",
+      "--result",
+      "result.json"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "case_id": "TP-CI-ARCH-MATRIX",
+      "primary_metric": "architectures_green",
+      "required_repositories": [
+        "TensorPhysics",
+        "TensorLBM",
+        "TensorFEM"
+      ],
+      "min_architectures": 2,
+      "evidence_file": "ci_evidence.json",
+      "allowed_labels": [
+        "run",
+        "compile-only"
+      ],
+      "fallback_path_tokens": [
+        "scalar",
+        "fallback",
+        "generic",
+        "portable",
+        "unvectorised",
+        "unvectorized"
+      ],
+      "cases_dir": "benchmarks/cases",
+      "index_file": "benchmarks/cases/index.json",
+      "note": "Evidence contract: ci_evidence.json holds a top-level records array; each record is one (repository, instruction-set architecture) CI leg with repo, commit, arch, tests_green, label and a kernel_path_probe mapping kernel name to the path actually taken plus kernel_path_expected giving the path that must be taken on that architecture. Hardware is named by instruction-set family only (x86-64, arm64); no site, vendor or device model identifiers are recorded."
+    }
+  },
+  "evidence_contract": {
+    "file": "ci_evidence.json",
+    "schema_version": "1.0.0",
+    "record_fields": {
+      "repo": "string, repository name as listed in workload.configuration.required_repositories",
+      "commit": "string, hexadecimal revision of that repository, identical for every architecture leg of the same repository",
+      "arch": "string, instruction-set family (for example x86-64 or arm64)",
+      "tests_green": "boolean, true only when the repository core test suite actually ran and passed",
+      "label": "string, one of run (tests executed) or compile-only (build/emulation leg that proves compilation only)",
+      "kernel_path_probe": "object mapping kernel name to non-empty string naming the kernel path actually taken at run time",
+      "kernel_path_expected": "object with the same kernel names giving the non-empty string path that must be taken on this architecture",
+      "workflow": "optional string, CI workflow file that produced the leg"
+    },
+    "rules": [
+      "A record with label compile-only never counts towards architectures_green or repositories_green; it must be labelled honestly.",
+      "kernel_path_probe[k] must equal kernel_path_expected[k] for every kernel k, and neither value may contain a fallback path token, otherwise kernel_path_asserted is 0.",
+      "Each repository carries exactly one pinned commit value; a repository whose legs report more than one commit contributes no green leg."
+    ]
+  },
+  "metrics": [
+    {
+      "name": "architectures_green",
+      "agenda_metric": "instruction_set_architectures_with_green_core_ci",
+      "unit": "count",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "Number of distinct instruction-set architectures on which every required repository has a record with tests_green=true, label=run, a passing kernel-path probe, and the single commit pinned for that repository."
+    },
+    {
+      "name": "kernel_path_asserted",
+      "unit": "bool_as_1_or_0",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "1.0 when every evidence record carries at least one kernel probe and every probed path equals its expected path without a fallback token; 0.0 otherwise."
+    },
+    {
+      "name": "case_index_complete",
+      "unit": "bool_as_1_or_0",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "1.0 when benchmarks/cases/index.json, regenerated from benchmarks/cases/*/spec.json by build_index.py, covers every case directory and equals the committed index; 0.0 otherwise."
+    },
+    {
+      "name": "repositories_green",
+      "unit": "count",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "Number of required repositories that have a green run record on at least min_architectures distinct architectures at one pinned commit with passing kernel-path probes."
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "two_architectures_green",
+        "metric": "architectures_green",
+        "comparator": ">=",
+        "threshold": 2,
+        "unit": "count",
+        "rationale": "Agenda AG-10 reference value: at least two instruction-set architectures with green core tests on the same commit; baseline is one architecture (all CI jobs run on x86-64 software runners)."
+      },
+      {
+        "criterion_id": "kernel_path_asserted_on_target",
+        "metric": "kernel_path_asserted",
+        "comparator": ">=",
+        "threshold": 1,
+        "unit": "bool_as_1_or_0",
+        "rationale": "Every probed kernel path must equal the expected path on its architecture and must not be a scalar or fallback path; the agenda is falsified if the assertion can be satisfied by the fallback."
+      },
+      {
+        "criterion_id": "three_repositories_green",
+        "metric": "repositories_green",
+        "comparator": ">=",
+        "threshold": 3,
+        "unit": "count",
+        "rationale": "Agenda pass condition requires the core tests of at least three repositories to be green on the same commit under at least two architectures."
+      },
+      {
+        "criterion_id": "case_index_complete",
+        "metric": "case_index_complete",
+        "comparator": ">=",
+        "threshold": 1,
+        "unit": "bool_as_1_or_0",
+        "rationale": "Agenda pass condition: the case index lists every anchor case with its status."
+      }
+    ],
+    "agenda_pass": "Core tests of at least three repositories green on the same commit under >= 2 architectures, a compile-time probe asserts the intended kernel path per architecture, and the case index lists every anchor case with its status",
+    "agenda_fail": "Only compilation is checked (no execution), the kernel-path assertion passes on the fallback, or CI stays single-architecture",
+    "reference": {
+      "source": "TensorPhysics docs/research/hpc_agenda_2026-12.json item AG-10 benchmark_anchor.source: census on 2026-12-28 of TensorPhysics/.github/workflows/ — 12 workflows, all runs-on entries are ubuntu-latest, python matrix 3.10/3.11/3.12 (tests.yml); plus TensorPhysics/docs/infra751.md (pinned sibling revisions and a digest check of the loaded solver modules)",
+      "agenda_item": "AG-10",
+      "reference_value": 2,
+      "comparator": ">=",
+      "tolerance_pct": 0,
+      "baseline": "1 architecture (x86-64 hosted runners) across 12 workflows"
+    }
+  },
+  "environment": {
+    "architectures": [
+      "x86-64",
+      "arm64"
+    ],
+    "note": "Instruction-set family names only; no site, vendor, node or device model identifiers are recorded. Architecture-specific runtime versions are carried by each evidence record in the sibling repository workflow logs.",
+    "precision_mode": "unknown"
+  },
+  "execution": {
+    "timeout_seconds": 60,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}
