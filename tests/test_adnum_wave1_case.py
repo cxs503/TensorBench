@@ -7,7 +7,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import torch
+import pytest
+
+# torch and scipy are optional: they are not part of the ``.[test]`` extra, so
+# the CI unit-test job (which installs only ``.[test]``) cannot import them.
+# Skip this module at collection time per repo convention rather than failing
+# collection for the whole suite.
+torch = pytest.importorskip("torch", reason="adnum_wave1 case needs torch (optional dependency)")
+pytest.importorskip("scipy.sparse", reason="adnum_wave1 case needs scipy (optional dependency)")
 
 os.environ.setdefault("PYTORCH_JIT", "0")
 
