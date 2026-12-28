@@ -1,0 +1,263 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.adnum_wave1.diffusion_ad_jvp",
+    "name": "ADNUM wave-1 differentiable reference: diffusion n=127 alpha=10 equal-accuracy time-to-solution",
+    "domain": "scientific_computing",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Promotes the independent adnum_wave1 reference benchmark (diffusion problem, n=127, alpha=10) to a case-level benchmark with pre-registered acceptance criteria. Evaluates the equal-accuracy wall-clock time-to-solution ratio of a differentiable Newton solver path (AD-based Jacobian-vector action) against a direction-normalized finite-difference JVP path under the same convergence gate (RMS residual < 1e-8) and the same frozen-coefficient sparse LU preconditioner protocol.",
+    "status": "experimental"
+  },
+  "workload": {
+    "workload_id": "adnum_wave1_diffusion_ad_jvp",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "run_case.py",
+      "--ad-path",
+      "local_ad_tangent_sparse_lu",
+      "--output",
+      "metrics.json",
+      "--detail",
+      "detail.json"
+    ],
+    "cwd": "benchmarks/cases/adnum_wave1",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "problem": "diffusion",
+      "n": 127,
+      "alpha": 10.0,
+      "fd_step_h": 1e-05,
+      "warmup": 1,
+      "measured_repeats": 5,
+      "aggregation": "median",
+      "threads": 1,
+      "dtype": "float64",
+      "ad_path": "local_ad_tangent_sparse_lu",
+      "reference_case": "benchmarks/reference/adnum_wave1",
+      "note": "Each backend is warmed up once and timed five times in the same process with single-threaded execution; the workload emits medians and the full sample list in detail.json. The pre-registered acceptance criteria are unchanged from spec_baseline.json; only the designated AD path implementation changed from the reference matrix-free torch.func.jvp path to the element-local AD tangent path with sparse LU factorization reuse."
+    },
+    "precision": "float64",
+    "primary_metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp"
+  },
+  "metrics": [
+    {
+      "name": "rms_residual",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Worst RMS residual norm/sqrt(n) over all measured samples of every backend in the run; convergence gate is < 1e-8."
+    },
+    {
+      "name": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median wall-time ratio of the designated AD path (workload.configuration.ad_path) to the direction-normalized FD-JVP path (h=1e-5) at equal accuracy."
+    },
+    {
+      "name": "median_wall_ms_ad_jvp",
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median solve-phase wall time of the designated AD path over 5 repeats after 1 warm-up."
+    },
+    {
+      "name": "median_wall_ms_reference_ad_jvp",
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median solve-phase wall time of the reference matrix-free torch.func.jvp path over 5 repeats after 1 warm-up."
+    },
+    {
+      "name": "median_wall_ms_fd_jvp_normalized",
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median solve-phase wall time of the direction-normalized FD-JVP path (h=1e-5) over 5 repeats after 1 warm-up."
+    },
+    {
+      "name": "median_wall_ms_analytic_jvp",
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median solve-phase wall time of the explicit analytic sparse JVP reference path over 5 repeats after 1 warm-up."
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_normalized_fd_jvp",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median wall-time ratio of the reference matrix-free torch.func.jvp path to the normalized FD-JVP path."
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_normalized_fd_jvp_relative_deviation_vs_readme",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative deviation of ratio_reference_ad_jvp_over_normalized_fd_jvp from the README record 5.257."
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_analytic_jvp",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median wall-time ratio of the reference matrix-free torch.func.jvp path to the explicit analytic sparse JVP path."
+    },
+    {
+      "name": "ratio_ad_jvp_over_analytic_jvp",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median wall-time ratio of the designated AD path to the explicit analytic sparse JVP path."
+    },
+    {
+      "name": "manufactured_relative_l2_ad_jvp",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Manufactured-solution relative L2 error of the designated AD path; README reference value is 7.36306e-05."
+    },
+    {
+      "name": "manufactured_relative_l2_reference_ad_jvp",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Manufactured-solution relative L2 error of the reference matrix-free torch.func.jvp path."
+    },
+    {
+      "name": "manufactured_relative_l2_fd_jvp_normalized",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Manufactured-solution relative L2 error of the direction-normalized FD-JVP path."
+    },
+    {
+      "name": "manufactured_relative_l2_analytic_jvp",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Manufactured-solution relative L2 error of the explicit analytic sparse JVP path."
+    },
+    {
+      "name": "manufactured_error_relative_deviation_vs_reference",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative deviation of the designated AD path manufactured-solution error from the README record 7.36306e-05."
+    },
+    {
+      "name": "newton_iterations_ad_jvp",
+      "unit": "count",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "description": "Outer Newton iterations of the designated AD path (last measured sample)."
+    },
+    {
+      "name": "krylov_steps_fd_jvp_normalized",
+      "unit": "count",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "description": "GMRES Krylov steps of the normalized FD-JVP path (last measured sample)."
+    },
+    {
+      "name": "jvp_relative_difference_vs_reference_ad_jvp",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Worst relative L2 difference of the local-AD tangent action against the reference torch.func.jvp action over deterministic probe vectors (emitted when the local-AD path is measured)."
+    },
+    {
+      "name": "jvp_elementwise_max_relative_difference_vs_reference_ad_jvp",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Worst component-wise max |new - reference| / ||reference||_2 over deterministic probe vectors (emitted when the local-AD path is measured)."
+    },
+    {
+      "name": "median_wall_ms_ad_local_tangent_sparse_lu",
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Median solve-phase wall time of the element-local AD tangent path with sparse LU factorization reuse (emitted when measured)."
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "rms_residual_below_1e-8",
+        "metric": "rms_residual",
+        "comparator": "<",
+        "threshold": 1e-08,
+        "unit": "dimensionless",
+        "rationale": "Pre-registered accuracy criterion from the adnum_wave1 reference: every measured solve must reach RMS residual norm(r)/sqrt(n) < 1e-8. No relaxation is allowed."
+      },
+      {
+        "criterion_id": "equal_accuracy_ratio_le_2",
+        "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+        "comparator": "<=",
+        "threshold": 2.0,
+        "unit": "dimensionless",
+        "rationale": "Pre-registered wall-clock criterion: target equal-accuracy time-to-solution ratio <= 2.0 relative to the direction-normalized FD-JVP path. Equality reference is 1.0 (no wall-clock penalty) with 100% tolerance (1.0 + 1.0 = 2.0). Reference baseline measured in the adnum_wave1 README is 5.257."
+      }
+    ],
+    "reference": {
+      "source": "benchmarks/reference/adnum_wave1/README.md#Measured results (diffusion n=127 alpha=10) and #Reproduce",
+      "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+      "reference_value": 1.0,
+      "tolerance": 1.0,
+      "tolerance_pct": 100,
+      "threshold": 2.0,
+      "baseline_ratio_ad_jvp_over_normalized_fd_jvp": 5.257,
+      "baseline_ratio_ad_jvp_over_analytic_jvp": 9.729,
+      "baseline_median_ms": {
+        "ad_jvp": 81.053,
+        "normalized_fd_jvp_h_1e-5": 15.418,
+        "analytic_jvp": 8.331
+      },
+      "manufactured_relative_l2_error": 7.36306e-05,
+      "configuration": {
+        "problem": "diffusion",
+        "n": 127,
+        "alpha": 10.0,
+        "fd_step_h": 1e-05
+      },
+      "protocol": "warm-up 1, five repeats, median; single thread; float64"
+    }
+  },
+  "execution": {
+    "timeout_seconds": 180,
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "PYTORCH_JIT": "0"
+    },
+    "result_filename": "result.json"
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0,
+    "timing_protocol": "The workload performs one warm-up and five timed repeats per backend inside one process; the runner invokes the workload once."
+  }
+}

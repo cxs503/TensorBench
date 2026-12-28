@@ -1,0 +1,22 @@
+{
+  "jvp_elementwise_max_relative_difference_vs_reference_ad_jvp": 2.4772520831838556e-16,
+  "jvp_relative_difference_vs_reference_ad_jvp": 1.1054858378562998e-15,
+  "krylov_steps_fd_jvp_normalized": 58.0,
+  "manufactured_error_relative_deviation_vs_reference": 5.622970470956307e-07,
+  "manufactured_relative_l2_ad_jvp": 7.363064140226896e-05,
+  "manufactured_relative_l2_analytic_jvp": 7.363064140232658e-05,
+  "manufactured_relative_l2_fd_jvp_normalized": 7.36306414023238e-05,
+  "manufactured_relative_l2_reference_ad_jvp": 7.363064140232937e-05,
+  "median_wall_ms_ad_jvp": 17.338812351226807,
+  "median_wall_ms_ad_local_tangent_sparse_lu": 17.338812351226807,
+  "median_wall_ms_analytic_jvp": 24.579517543315887,
+  "median_wall_ms_fd_jvp_normalized": 52.14377120137215,
+  "median_wall_ms_reference_ad_jvp": 204.24285903573036,
+  "newton_iterations_ad_jvp": 7.0,
+  "ratio_ad_jvp_over_analytic_jvp": 0.7054171149076071,
+  "ratio_reference_ad_jvp_over_analytic_jvp": 8.309473881079974,
+  "ratio_reference_ad_jvp_over_normalized_fd_jvp": 3.916917674538196,
+  "ratio_reference_ad_jvp_over_normalized_fd_jvp_relative_deviation_vs_readme": 0.25491389109031837,
+  "rms_residual": 1.00376652023337e-11,
+  "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp": 0.33251933935247363
+}

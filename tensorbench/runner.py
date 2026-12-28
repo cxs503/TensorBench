@@ -98,6 +98,13 @@ def _validate_spec(spec: dict[str, Any]) -> None:
     timeout = spec.get("execution", {}).get("timeout_seconds", 300)
     if not isinstance(timeout, (int, float)) or timeout <= 0:
         raise ValueError("spec.execution.timeout_seconds must be positive")
+    result_filename = spec.get("execution", {}).get("result_filename")
+    if result_filename is not None and (
+        not isinstance(result_filename, str)
+        or not result_filename
+        or Path(result_filename).name != result_filename
+    ):
+        raise ValueError("spec.execution.result_filename must be a plain file name")
 
     protocol = spec.get("protocol") or {}
     if not isinstance(protocol, dict):
@@ -396,8 +403,11 @@ def run_benchmark(
     if dirty is not None:
         result["implementation"]["dirty"] = dirty
 
-    result_path.write_text(
-        json.dumps(result, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    result_text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+    result_path.write_text(result_text, encoding="utf-8")
+    result_filename = execution_config.get("result_filename")
+    if result_filename:
+        alias_path = output / result_filename
+        if alias_path.resolve() != result_path.resolve():
+            alias_path.write_text(result_text, encoding="utf-8")
     return result

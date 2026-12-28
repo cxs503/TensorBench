@@ -69,3 +69,25 @@ def test_invalid_shell_string_command_is_rejected(tmp_path):
         assert "string array" in str(exc)
     else:
         raise AssertionError("string command must be rejected")
+
+
+def test_declared_result_filename_writes_alias(tmp_path):
+    spec = make_spec([sys.executable, "-c", "print('hello tensorbench')"])
+    spec["execution"]["result_filename"] = "result.json"
+    result = run_benchmark(spec, tmp_path)
+
+    canonical = tmp_path / f"{result['run_id']}.result.json"
+    alias = tmp_path / "result.json"
+    assert alias.exists()
+    assert alias.read_text(encoding="utf-8") == canonical.read_text(encoding="utf-8")
+
+
+def test_result_filename_must_be_plain_name(tmp_path):
+    spec = make_spec([sys.executable, "-c", "print('hello tensorbench')"])
+    spec["execution"]["result_filename"] = "nested/result.json"
+    try:
+        run_benchmark(spec, tmp_path)
+    except ValueError as exc:
+        assert "plain file name" in str(exc)
+    else:
+        raise AssertionError("path-valued result_filename must be rejected")
