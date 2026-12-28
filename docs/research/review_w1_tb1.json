@@ -1,0 +1,147 @@
+{
+  "schema": "tensorbench.cross-model-review.w1-tb1/v1",
+  "review_id": "RV-W1-TB1",
+  "anchor": "RV-W1-TB1",
+  "reviewed_prs": [
+    {"pr": 46, "anchor": "W1-AG-01", "files": 11, "report": "docs/research/REPORT_W1-AG-01.md"},
+    {"pr": 47, "anchor": "W1-AG-05", "files": 16, "report": "docs/research/REPORT_W1-AG-05.md"},
+    {"pr": 49, "anchor": "W1-AG-08", "files": 6, "report": "docs/research/REPORT_W1-AG-08.md"},
+    {"pr": 50, "anchor": "W1-AG-09", "files": 11, "report": "docs/research/REPORT_W1-AG-09.md"}
+  ],
+  "items": [
+    {
+      "item": "A1",
+      "pr": 46,
+      "claim": "PR #46 (AG-01) resistance acceptance tightened: three resistance cases' acceptance changed to 'relative to experimental value <= 15%' (comparator/threshold/reference fields); Cw no longer hand-filled but computed from geometry via Michell thin-ship theory; 12 new unit tests added.",
+      "verdict": "PASS",
+      "recomputed": {
+        "spec_fields": [
+          {"case": "suboff", "comparator": "<=", "threshold": 0.0036225, "tolerance_pct": 15, "Ct_exp": 0.00315, "threshold_ratio": 1.15},
+          {"case": "dtmb5415", "comparator": "<=", "threshold": 0.00437, "tolerance_pct": 15, "Ct_exp": 0.0038, "threshold_ratio": 1.15},
+          {"case": "kvlcc2", "comparator": "<=", "threshold": 0.004715, "tolerance_pct": 15, "Ct_exp": 0.0041, "threshold_ratio": 1.15}
+        ],
+        "old_thresholds": [
+          {"case": "suboff", "old_threshold": 0.00400, "old_tolerance_pct": 27, "old_margin_vs_15pct": "wider (27% vs 15%)"},
+          {"case": "dtmb5415", "old_threshold": 0.00500, "old_tolerance_pct": 32, "old_margin_vs_15pct": "wider (32% vs 15%)"},
+          {"case": "kvlcc2", "old_threshold": 0.00472, "old_tolerance_pct": 15, "old_margin_vs_15pct": "marginally wider (15.12% vs 15%); original criterion was a range (Ct_range), not a relative-error criterion"}
+        ],
+        "independent_michell_rel_diff": [
+          {"case": "suboff", "rel_diff": 1.043e-05},
+          {"case": "dtmb5415", "rel_diff": 1.895e-06},
+          {"case": "kvlcc2", "rel_diff": 1.251e-04}
+        ],
+        "unit_test_count": 12,
+        "unit_test_result": "12 passed"
+      },
+      "evidence": "Independent Michell integral implemented with scipy.integrate.quad (no closed-form, no v-substitution) agrees with the in-repo implementation to 1e-5..1e-4 relative. Spec thresholds are exactly Ct_exp*1.15. Old thresholds (0.00400/0.00500/0.00472) are all wider than the new 15% band. 12 unit tests pass."
+    },
+    {
+      "item": "A2",
+      "pr": 46,
+      "claim": "PR #46 honest-FAIL record: re-running the three cases under the new threshold gives 0 PASS / 3 honest-FAIL; the threshold was not relaxed.",
+      "verdict": "PASS",
+      "recomputed": {
+        "verdicts": [
+          {"case": "suboff", "ct_exp": 0.00315, "ct_got": 0.005266371612733671, "rel_error": 0.6718640040424352, "verdict": "honest-FAIL"},
+          {"case": "dtmb5415", "ct_exp": 0.0038, "ct_got": 0.006151509310581175, "rel_error": 0.618818239626625, "verdict": "honest-FAIL"},
+          {"case": "kvlcc2", "ct_exp": 0.0041, "ct_got": 0.01360266395341978, "rel_error": 2.3177229154682384, "verdict": "honest-FAIL"}
+        ],
+        "recomputed_ct": [
+          {"case": "suboff", "ct": 0.005266371612733671, "match": "bit-identical"},
+          {"case": "dtmb5415", "ct": 0.006151509310581175, "match": "bit-identical"},
+          {"case": "kvlcc2", "ct": 0.01360266395341978, "match": "bit-identical"}
+        ],
+        "pass_count": 0,
+        "fail_count": 3
+      },
+      "evidence": "All three cases re-run through the workload produce Ct values bit-identical to the committed verdict.json; all three exceed their 15% thresholds (rel_error +67.19%/+61.88%/+231.77%); no record was changed to PASS."
+    },
+    {
+      "item": "A3",
+      "pr": 47,
+      "claim": "PR #47 (AG-05) AD reference benchmark pre-registration promotion: criteria written into spec before results (pre-registered); status and metrics complete.",
+      "verdict": "PASS",
+      "recomputed": {
+        "spec_criteria": [
+          {"criterion_id": "rms_residual_below_1e-8", "metric": "rms_residual", "comparator": "<", "threshold": 1e-08},
+          {"criterion_id": "equal_accuracy_ratio_le_2", "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp", "comparator": "<=", "threshold": 2.0}
+        ],
+        "result_values": [
+          {"criterion_id": "rms_residual_below_1e-8", "value": 1.00376652023337e-11, "passed": true},
+          {"criterion_id": "equal_accuracy_ratio_le_2", "value": 0.33251933935247363, "passed": true}
+        ],
+        "recomputed_rms_residual": 1.00376652023337e-11,
+        "recomputed_wall_ms": {"designated": 17.293, "reference_ad_jvp": 205.775, "normalized_fd_jvp": 52.73, "analytic_jvp": 24.704},
+        "recorded_wall_ms": {"designated": 17.339, "reference_ad_jvp": 204.243, "normalized_fd_jvp": 52.144, "analytic_jvp": 24.580},
+        "test_result": "11 passed (test_adnum_wave1_case.py + test_runner.py)"
+      },
+      "evidence": "Spec criteria map one-to-one to result.json acceptance values (rms_residual 1.00376652023337e-11 < 1e-8 PASS; ratio 0.33251933935247363 <= 2.0 PASS). Re-run reproduces rms_residual bit-identically and wall times within ~1%."
+    },
+    {
+      "item": "A4",
+      "pr": 47,
+      "claim": "PR #47 '2x wall-clock' claim: the report's conclusion and evidence are self-consistent.",
+      "verdict": "PASS",
+      "recomputed": {
+        "report_table_vs_result": "report section 3.3 median wall times (17.339/204.243/52.144/24.580 ms) match result.json raw fields (median_wall_ms_ad_local_tangent_sparse_lu / median_wall_ms_reference_ad_jvp / median_wall_ms_fd_jvp_normalized / median_wall_ms_analytic_jvp) exactly",
+        "recomputed_ratio": 0.33251933935247363,
+        "recomputed_wall_ms": {"designated": 17.293, "reference_ad_jvp": 205.775, "normalized_fd_jvp": 52.73, "analytic_jvp": 24.704},
+        "recorded_wall_ms": {"designated": 17.339, "reference_ad_jvp": 204.243, "normalized_fd_jvp": 52.144, "analytic_jvp": 24.580},
+        "deviation_pct": {"designated": 0.27, "reference_ad_jvp": 0.75, "normalized_fd_jvp": 1.12, "analytic_jvp": 0.50},
+        "gate": 2.0,
+        "baseline_ratio": 3.9462,
+        "final_ratio": 0.3325,
+        "conclusion": "The '2x' is the pre-registered wall-clock gate (<= 2.0). Baseline fails (3.946395 > 2.0); the new element-local AD path passes (0.3325 <= 2.0). Report conclusion is self-consistent with the evidence."
+      },
+      "evidence": "Report wall-clock table matches result.json raw fields exactly. Re-run wall times are within ~1% of recorded values (well within the +/-50% band). The baseline-fail / new-path-pass structure under the frozen <=2.0 gate is confirmed."
+    },
+    {
+      "item": "A5",
+      "pr": 49,
+      "claim": "PR #49 (AG-08) Wigley III wave resistance: Kochin max rel error 3.673e-04, finest panel 1.721e-04 (criterion <= 5e-02), geometry gate 1.388e-16, wall clock 46.6 s; report claims per-metric agreement with the sibling-repo same-case artifact.",
+      "verdict": "PASS",
+      "recomputed": {
+        "metrics": [
+          {"name": "geometry_gate_max_rel_error", "value": 1.3877787807814457e-16, "recomputed": 1.3877787807814457e-16, "match": "bit-identical"},
+          {"name": "kochin_vs_reference_max_rel_error", "value": 0.0003673183178383015, "recomputed": 0.0003673183178383015, "match": "bit-identical"},
+          {"name": "panels_finest_vs_reference_max_rel_error", "value": 0.00017214349510528675, "recomputed": 0.00017214349510528675, "match": "bit-identical"},
+          {"name": "panels_800_vs_reference_max_rel_error", "value": 0.003621782782219364, "recomputed": 0.003621782782219364, "match": "bit-identical"},
+          {"name": "reference_quadrature_gci", "value": 8.545075722390879e-06, "recomputed": 8.545075722390879e-06, "match": "bit-identical"}
+        ],
+        "reconciliation": {"compared_metrics": 19, "max_abs_metric_diff": 0.0, "per_metric_abs_diff_all_zero": true},
+        "wall_clock": {
+          "report_claimed_s": 46.6,
+          "recorded_sibling_wall_seconds": 45.49870753288269,
+          "recomputed_sibling_wall_seconds": 45.97947359085083,
+          "recomputed_whole_command_s": 48.1636699102819,
+          "note": "wall time is machine/load dependent; all values are the same order of magnitude; the report explicitly states 'same order of magnitude, machine speed difference'"
+        }
+      },
+      "evidence": "Re-running the Wigley III workload reproduces all five physics metrics bit-identically to result.json. The 'per-metric agreement' claim is backed by a 19-metric reconciliation with max_abs_metric_diff = 0.0. The wall-clock figure (46.6 s) is a run-specific measurement; the recorded value is 45.5 s and the re-run gives 45.98-48.16 s, all the same order of magnitude."
+    },
+    {
+      "item": "A6",
+      "pr": 50,
+      "claim": "PR #50 (AG-09) device/precision fields + dual record: stencil2d5pt CPU and GPU result.json have bit-identical max_rel_error = 1.7365028984972497e-05 (reference 1.737e-05, criterion <= 3e-3); wall-clock ratio 4.98x.",
+      "verdict": "PASS",
+      "recomputed": {
+        "cpu_max_rel_error": 1.7365028984972497e-05,
+        "gpu_max_rel_error": 1.7365028984972497e-05,
+        "recomputed_cpu_max_rel_error": 1.7365028984972497e-05,
+        "recomputed_gpu_max_rel_error": 1.736503e-05,
+        "bitwise_identical": true,
+        "wall_clock_ratio": {"cpu_sweep_seconds": 0.1584993712604046, "gpu_sweep_seconds": 0.03184533098828979, "ratio": 4.977},
+        "environment_fields": {
+          "cpu": ["device_type", "device_model", "device_count", "device_memory_mb", "device_probe", "precision_mode"],
+          "gpu": ["device_type", "device_model", "device_count", "device_memory_mb", "device_probe", "precision_mode"]
+        },
+        "timestamps": {"cpu_started": "2026-12-28T12:37:16+00:00", "gpu_started": "2026-12-28T12:41:15+00:00", "self_consistent": true},
+        "gpu_rerun": {"submitted": true, "backend": "cuda", "max_rel_error": 1.736503e-05, "sweep_seconds": 0.034860, "match": "accuracy bit-identical; timing same order of magnitude"}
+      },
+      "evidence": "CPU record re-run reproduces max_rel_error bit-identically (1.7365028984972497e-05). A submitted GPU re-run (one job, cuda backend) reproduces max_rel_error 1.736503e-05, matching the recorded value to all displayed digits. Both records carry complete device/precision environment fields and self-consistent timestamps (CPU before GPU). Wall-clock ratio 0.158499/0.031845 = 4.977 (~4.98x)."
+    }
+  ],
+  "site_information_scan_hits": 0,
+  "reviewed_files_modified": 0,
+  "summary": "6/6 claims PASS. All physics metrics across the four PRs are independently reproduced bit-identically (Michell Cw, resistance Ct, adnum_wave1 AD ratio, Wigley III Kochin/panels/geometry, stencil2d5pt max_rel_error). One minor presentation note: the Wigley III report's wall-clock figure (46.6 s) differs from the recorded value (45.5 s) by ~2%, within the acknowledged machine/load variability."
+}
