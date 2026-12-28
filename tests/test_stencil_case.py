@@ -22,6 +22,12 @@ REFERENCE_ERROR = 1.7365028985305564e-05  # benchmarks/reference/stencil2d5pt, n
 
 
 def _metrics(out: Path, *extra: str) -> dict:
+    # The workload imports torch at top level; torch is an optional
+    # dependency absent from the CI unit-test environment.
+    try:
+        import torch  # noqa: F401
+    except ImportError:
+        pytest.skip("stencil2d5pt workload needs torch (optional dependency)")
     subprocess.run(
         [sys.executable, str(WORKLOAD), "--backend", "cpu", "--warmup-sweeps", "2",
          "--out", str(out), *extra],
