@@ -20,7 +20,8 @@
       "type": "string",
       "enum": [
         "1.0.0",
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ]
     },
     "run_id": {
@@ -156,6 +157,30 @@
         },
         "precision": {
           "type": "string"
+        },
+        "precision_mode": {
+          "type": "string",
+          "description": "Precision mode the workload declares it runs in, or \"unknown\" when undeclared."
+        },
+        "device_type": {
+          "type": "string",
+          "description": "Device class the workload can use (\"cpu\" or \"gpu\"); never a vendor or model name."
+        },
+        "device_model": {
+          "type": "string",
+          "description": "Observed device model string, or \"unknown\" when the probe failed."
+        },
+        "device_count": {
+          "type": ["integer", "string"],
+          "description": "Number of devices of device_type, or \"unknown\"."
+        },
+        "device_memory_mb": {
+          "type": ["integer", "string"],
+          "description": "Device memory in MiB, or \"unknown\" when not observable."
+        },
+        "device_probe": {
+          "type": "string",
+          "description": "Which probe produced the device fields (torch_cuda, torch_cpu_only, torch_unavailable, torch_cuda_probe_failed, platform)."
         },
         "parallelism": {
           "type": "object"
