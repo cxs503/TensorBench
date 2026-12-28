@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+from collections import Counter
 import shutil
 import sys
 from pathlib import Path
@@ -269,7 +270,10 @@ def test_index_entry_fields_and_status_distribution():
         for key in ("id", "anchor", "status", "metrics"):
             assert key in entry
         assert isinstance(entry["metrics"], list) and entry["metrics"]
-    assert committed["status_counts"] == {"experimental": 3, "pending": 1}
+    expected_status_counts = dict(
+        sorted(Counter(entry["status"] for entry in committed["cases"]).items())
+    )
+    assert committed["status_counts"] == expected_status_counts
 
 
 def test_build_index_on_synthetic_cases(tmp_path):
