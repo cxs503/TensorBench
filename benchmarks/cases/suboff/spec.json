@@ -22,7 +22,6 @@
       "--V", "1.314",
       "--nu", "1.139e-6",
       "--form_factor", "1.050",
-      "--Cw", "0.00000",
       "--Ca", "0.0004",
       "--case_id", "suboff_fr02",
       "--output", "metrics.json"
@@ -38,7 +37,8 @@
       "Fr": 0.2,
       "V_ms": 1.314,
       "water": "fresh_15C",
-      "note": "Submarine at low Fr: negligible wave resistance, form factor near 1.0 for streamlined body"
+      "Cw_method": "computed from L, B, T, Cb and V by Michell thin-ship theory (benchmarks/workloads/resistance_ittc78.py:wave_resistance_coefficient); no constant --Cw passed; previous constant was 0.00000",
+      "note": "Submarine at low Fr: physically negligible wave resistance, form factor near 1.0 for streamlined body; the computed Cw of the thin-ship waterline model does not apply to a submerged hull and is reported as an upper bound"
     },
     "primary_metric": "Ct"
   },
@@ -83,12 +83,12 @@
   "acceptance": {
     "criteria": [
       {
-        "criterion_id": "Ct_range",
+        "criterion_id": "Ct_rel_error_15pct",
         "metric": "Ct",
         "comparator": "<=",
-        "threshold": 0.00400,
+        "threshold": 0.0036225,
         "unit": "dimensionless",
-        "rationale": "SUBOFF bare hull Ct at Fr=0.2: experimental ~3.15e-3 (Huang et al. DTRC-92/001). Threshold at 4.0e-3 allows 27% margin for empirical method uncertainty with physically realistic form factor."
+        "rationale": "SUBOFF bare hull Ct at Fr=0.2: experimental reference Ct_exp = 3.15e-3 (Huang et al., DTRC-92/001, 1992). Threshold = Ct_exp * (1 + 0.15) = 0.0036225, i.e. relative error (Ct - Ct_exp) / Ct_exp <= 0.15. The 15% limit is the platform precision standard, fixed forward from the reference value and not back-derived from the measured Ct."
       },
       {
         "criterion_id": "Fn_check",
@@ -111,7 +111,8 @@
       "source": "Huang, T.T. et al., DARPA SUBOFF Model Configurations, DTRC-92/001, 1992",
       "Ct_exp": 0.00315,
       "Fr": 0.2,
-      "tolerance_pct": 27
+      "tolerance_pct": 15,
+      "tolerance_rule": "relative error of Ct vs Ct_exp <= 0.15 (Ct <= Ct_exp * 1.15)"
     }
   },
   "execution": {

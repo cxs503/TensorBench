@@ -1,0 +1,14 @@
+{
+  "case": "dtmb5415",
+  "metric": "Ct",
+  "ct_exp": 0.0038,
+  "ct_got": 0.006151509310581175,
+  "rel_error": 0.618818239626625,
+  "tolerance": 0.15,
+  "tolerance_pct": 15,
+  "ct_threshold": 0.00437,
+  "verdict": "honest-FAIL",
+  "spec_status": "failed",
+  "source": "Olivieri, A. et al., Towing Tank Tests of the DTMB 5415 Model, INSEAN Report, 2001",
+  "generated_by": "bash benchmarks/cases/repro.sh"
+}
