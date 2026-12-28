@@ -1,0 +1,207 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.amr.tp_amr_sphere_re100_cd",
+    "case_id": "TP-AMR-SPHERE-RE100-CD",
+    "name": "Shell-AMR sphere drag accuracy-memory contract: Re=100 sphere drag under 3-level nested body-fitted shell AMR with a machine-checkable conservation contract",
+    "domain": "scientific",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-04 (2026-12). Hypothesis under test: if the nested shell AMR keeps <= 1% of the uniform-grid memory, then the Re=100 sphere drag error against the Schiller-Naumann correlation falls from the current 5.166% to <= 3%, checkpoint/resume stays bit-identical to an uninterrupted run, and the cellwise-adaptive route that failed at 636% on the device does not reappear. Falsified if accuracy below 3% needs more than 1% of uniform memory, or if any refinement path lacks conservation/interface evidence. Status is pending: the workload (the AMR run, the checkpoint/resume twin and the withheld-metadata contract probe) is delivered by the TensorLBM implementation ticket; no result.json exists for this case until then.",
+    "status": "pending"
+  },
+  "status_reason": "pending: the workload is delivered by the TensorLBM implementation ticket (AG-04 implementation half, opened after this spec lands); until it does, the runner refuses to execute this case and no result.json may be fabricated.",
+  "anchor": {
+    "anchor_id": "W1P-AG-04S",
+    "case_id": "TP-AMR-SPHERE-RE100-CD",
+    "agenda_item": "AG-04",
+    "target_repo": "TensorLBM",
+    "agenda_hypothesis": "If the nested shell AMR keeps <= 1% of the uniform-grid memory, then the Re=100 sphere drag error against the Schiller-Naumann correlation falls from the current 5.16% to <= 3%, checkpoint/resume stays bit-identical to an uninterrupted run, and the cellwise-adaptive route that failed at 636% on the device does not reappear."
+  },
+  "workload": {
+    "workload_id": "tp_amr_sphere_re100_cd",
+    "version": "1.0.0",
+    "cwd": ".",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "physics": "incompressible flow past a sphere at Re=100, D3Q19 cumulant, 3-level nested body-fitted shell AMR (L1 shell 16 cells thick), 8000 steps, same physical setup as the done baseline case LBM-SPHERE-DRAG-SN-RE100",
+      "reference": "Schiller-Naumann Cd(Re=100) = 24/100*(1+0.15*100^0.687) = 1.0917310910948732 (cited 1.0917, rel diff 2.8e-5; Schiller & Naumann 1933, cross-checked Clift-Gauvin 1.1092 and S-N exponent 0.681 1.0685 in the baseline case verdict)",
+      "memory_ceiling": "peak memory <= 1% of the uniform R16 (320x224x224) run",
+      "command_shape": "provided by the implementation ticket: one workload command that runs the 3-level shell AMR case for 8000 steps, the segmented checkpoint/resume twin of the same case, and the withheld-metadata contract probe, then emits metrics.json with the five flat keys declared in spec.metrics (boolean metrics encoded 1.0 = true / 0.0 = false)"
+    }
+  },
+  "metrics": [
+    {
+      "name": "cd_rel_error_vs_schiller_naumann_1.0917",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Relative error of the time-averaged sphere drag coefficient against the Schiller-Naumann reference Cd(Re=100) = 1.0917: |Cd - 1.0917| / 1.0917.",
+      "method": "Cd from the BFL per-link momentum ledger over the final time window of the 8000-step run; reference 1.0917 (full precision 1.0917310910948732) from the Schiller-Naumann correlation, as pinned in the done baseline case LBM-SPHERE-DRAG-SN-RE100"
+    },
+    {
+      "name": "memory_ratio_vs_uniform_r16",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "description": "Peak memory of the 3-level shell AMR run divided by the peak memory of the uniform R16 (320x224x224) run of the same case; the contract ceiling is 0.01 (1%).",
+      "method": "peak process memory of the AMR run over the peak process memory of the uniform R16 reference run (the uniform R16 peak is the denominator baseline recorded by the implementation ticket; baseline evidence: 0.6% of uniform memory, i.e. 99.4% saving, per TensorLBM/docs/amr-validation-2026-08.md)"
+    },
+    {
+      "name": "checkpoint_resume_bit_identical",
+      "unit": "boolean (1.0 = true, 0.0 = false)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "1.0 when the segmented checkpoint/resume run of the 8000-step case is bit-identical to the uninterrupted run (final Cd and full state hash equal), 0.0 otherwise.",
+      "method": "run the same 8000-step case once uninterrupted and once segmented with checkpoint save/resume in between; compare the final Cd and the state hash bit-for-bit (baseline evidence: bit-identical, Cd 1.1481 both, per TensorLBM/docs/amr-validation-2026-08.md)"
+    },
+    {
+      "name": "conservation_checks_per_interface",
+      "unit": "count (conservation checks per refinement interface)",
+      "kind": "measured",
+      "aggregation": "min",
+      "better": "higher",
+      "description": "Minimum, over all refinement interfaces of the 3-level shell, of the number of conservation checks (mass/momentum exchange balance) recorded for that interface; the contract requires at least one per interface.",
+      "method": "the AMR run records one conservation check per refinement interface (exchange balance across the coarse/fine boundary); the workload reports the per-interface counts and this metric is their minimum"
+    },
+    {
+      "name": "withheld_metadata_refused",
+      "unit": "boolean (1.0 = true, 0.0 = false)",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "higher",
+      "description": "1.0 when the AMR capability contract refuses to certify a frontend whose coupling metadata (subcycling, ratio, exchange_scheme, geometry_remesh_provenance, flux_inventory_ledger, refinement_decision_evidence) is withheld, 0.0 otherwise.",
+      "method": "probe the fail-closed contract (TensorLBM/src/tensorlbm/amr_capability_contract.py) with a frontend record missing the coupling evidence; the probe passes when the contract refuses certification"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "cd_rel_error_vs_schiller_naumann_1.0917_le_0.03",
+        "metric": "cd_rel_error_vs_schiller_naumann_1.0917",
+        "comparator": "<=",
+        "threshold": 0.03,
+        "unit": "dimensionless",
+        "rationale": "AG-04 hypothesis: the 3-level shell AMR drag error against the Schiller-Naumann reference must fall from the current 5.166% to <= 3% (stricter than the 15% platform standard)."
+      },
+      {
+        "criterion_id": "memory_ratio_vs_uniform_r16_le_0.01",
+        "metric": "memory_ratio_vs_uniform_r16",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-04 hypothesis: the nested shell AMR keeps <= 1% of the uniform R16 grid memory (baseline: 0.6%, i.e. 99.4% saving)."
+      },
+      {
+        "criterion_id": "checkpoint_resume_bit_identical_true",
+        "metric": "checkpoint_resume_bit_identical",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "boolean (1.0 = true, 0.0 = false)",
+        "rationale": "AG-04 acceptance: checkpoint/resume stays bit-identical to an uninterrupted run; a diverging checkpoint path is an honest FAIL."
+      },
+      {
+        "criterion_id": "conservation_checks_per_interface_ge_1",
+        "metric": "conservation_checks_per_interface",
+        "comparator": ">=",
+        "threshold": 1,
+        "unit": "count (conservation checks per refinement interface)",
+        "rationale": "AG-04 acceptance: one conservation check per refinement interface; any refinement path without conservation/interface evidence falsifies the contract."
+      },
+      {
+        "criterion_id": "withheld_metadata_refused_true",
+        "metric": "withheld_metadata_refused",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "boolean (1.0 = true, 0.0 = false)",
+        "rationale": "AG-04 acceptance: the withheld-metadata path still refuses to certify an unevidenced frontend (fail-closed contract)."
+      }
+    ],
+    "reference": {
+      "cd_rel_error_vs_schiller_naumann_1.0917": "0 (the Schiller-Naumann Cd(Re=100) = 1.0917 is the reference; tolerance 0.03 per the AG-04 agenda anchor; full precision 1.0917310910948732, Schiller & Naumann 1933)",
+      "memory_ratio_vs_uniform_r16": "0 (lower bound; the contract ceiling is 0.01 = 1% of the uniform R16 peak memory)",
+      "checkpoint_resume_bit_identical": "1.0 (true: segmented checkpoint/resume run bit-identical to the uninterrupted run)",
+      "conservation_checks_per_interface": "1 (at least one conservation check per refinement interface)",
+      "withheld_metadata_refused": "1.0 (true: the fail-closed contract refuses to certify a frontend without coupling evidence)"
+    },
+    "falsification": "Falsified if any of the five criteria fails: accuracy below 3% only at > 1% of the uniform R16 memory, the checkpoint path diverges from the uninterrupted run, any refinement interface lacks a conservation check, or the contract certifies a frontend that has no interface conservation evidence (TensorPhysics HPC agenda AG-04, 2026-12). The cellwise-adaptive route that failed at 636% must not reappear: a run that reproduces that failure mode is an honest FAIL, not a result."
+  },
+  "execution": {
+    "timeout_seconds": 28800,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0,
+    "notes": "one deterministic 8000-step run per metric family (no statistical repetitions: the physics run is deterministic and the contract is machine-decidable); the checkpoint/resume twin and the withheld-metadata probe are part of the same workload command; the same pinned sibling commits across runs (the implementation ticket records the pin next to the case)"
+  },
+  "related": {
+    "baseline_case": {
+      "case_id": "LBM-SPHERE-DRAG-SN-RE100",
+      "repo": "TensorLBM",
+      "location": "benchmarks/LBM-SPHERE-DRAG-SN-RE100 (case.json, run.py, verdict.json, REPORT.md)",
+      "ledger_status": "done (verdict PASS, mission 30330 round 3)",
+      "physics": "uniform-grid D3Q19 BGK + BFL interpolated smooth wall + wet-node Ladd MEM force estimate, sphere at Re=100",
+      "params": {
+        "Re": 100,
+        "tiers": "D=40 and D=60 (large verified domains 280x280x320 and 420x420x480 lattice units)",
+        "lattice": "D3Q19",
+        "collision": "BGK",
+        "wall": "BFL interpolated smooth wall"
+      },
+      "reference_value": 1.0917310910948732,
+      "measured": {
+        "D40": {"cd": 1.1219804015117896, "rel_error_pct": 2.7708},
+        "D60": {"cd": 1.119462001144486, "rel_error_pct": 2.5401}
+      }
+    },
+    "increment_over_baseline": "AMR stratification (3-level nested body-fitted shell replaces the uniform grid) + memory ceiling (<= 1% of the uniform R16 peak memory) + the machine-checkable conservation contract (checkpoint/resume bit-identity, one conservation check per refinement interface, fail-closed refusal of unevidenced frontends). The baseline physics (Re=100 sphere, Schiller-Naumann reference) is reused, not recomputed: this case does not re-run the uniform-grid baseline.",
+    "non_overlapping_ledger_entries": [
+      {
+        "case_id": "LBM-SPHERE-DRAG-RE100",
+        "repo": "TensorLBM",
+        "ledger_status": "parked",
+        "reason": "different case id and a parked phase; not the Schiller-Naumann-anchored done case; no case directory on the sibling main"
+      },
+      {
+        "case_id": "FVM-SPHERE-RE100-DRAG",
+        "repo": "TensorFVM",
+        "ledger_status": "parked",
+        "reason": "different solver family (finite volume, not LBM) and a parked phase"
+      }
+    ]
+  },
+  "baseline": {
+    "source": "TensorLBM/docs/amr-validation-2026-08.md (Results matrix, sphere Re=100, Schiller-Naumann Cd = 1.0917, 8000 steps)",
+    "cd_reference": 1.0917,
+    "cd_reference_full_precision": 1.0917310910948732,
+    "three_level_shell_d3q19": {
+      "cd": 1.1481,
+      "cd_rel_error_pct": 5.166,
+      "memory_saving_pct": 99.4,
+      "memory_ratio_vs_uniform_r16": 0.006
+    },
+    "uniform_r16": {
+      "grid": "320x224x224",
+      "cd": 1.1403,
+      "cd_rel_error_pct": 4.452,
+      "memory_saving_pct": 0.0
+    },
+    "l2_combo_shell_cumulant": {
+      "cd": 1.1576,
+      "cd_rel_error_pct": 6.03,
+      "memory_saving_pct": 97.0
+    },
+    "cellwise_adaptive": {
+      "cd": 8.03,
+      "cd_rel_error_pct": 636.0,
+      "note": "failed on the device; the contract must keep this failure mode from reappearing"
+    },
+    "checkpoint_resume": "bit-identical to an uninterrupted run (segmented 8000-step run == single run, Cd 1.1481 both)",
+    "expected_first_run": "red on cd_rel_error_vs_schiller_naumann_1.0917 (5.166% > 3%); the memory criterion is already met at baseline (0.6% <= 1%); the implementation ticket must drive the error to <= 3% without exceeding the 1% memory ceiling, and the red-to-green turn must be traceable in the result history"
+  }
+}
