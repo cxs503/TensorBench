@@ -1,0 +1,290 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.mixed_vjp.tp_mixed_vjp_gate_l40l60",
+    "case_id": "TP-MIXED-VJP-GATE-L40L60",
+    "name": "Mixed-precision VJP admission gate: bf16/fp32 backward admitted only when the FP64 forward is unchanged and the gradient meets tolerance",
+    "domain": "scientific",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-03 (2026-12). Hypothesis under test: if the mixed-precision VJP gate is expressed as two machine-checkable conditions (FP64 forward relative difference <= 1e-12 for the same trajectory; gradient relative error vs centred finite difference <= 1e-2), then the BF16 failure observed at L=40 (1.80e-2) is either repaired below 1e-2 or permanently rejected from the production path, and L in {8, 40, 60, 120} all pass or fail consistently across repeats. Acceptance per the agenda: for each L in {8, 40, 60} and 5 repeats, the FP64 forward difference is 0, the gradient vs centred FD is <= 1e-2 for bfloat16 and <= 1e-5 for float32, and the same gate rejects a deliberately corrupted backward (negative control). Falsified if bf16 is within tolerance at any L (then the 'exposed at L=40' narrative does not hold), or if the negative control is not rejected (the gate is empty). Status is pending: the workload (gate test plus the mixed-precision VJP runs) is delivered by the TensorPhysics implementation ticket; no result.json exists for this case until then, and the expected first run is red on the known-failing baseline (bf16 at L=40, 1.80e-2 > 1e-2).",
+    "status": "pending"
+  },
+  "status": "pending",
+  "status_reason": "pending: the workload (mixed-precision VJP gate test) is delivered by the TensorPhysics implementation ticket (agenda AG-03 wave-1 split: spec first in TensorBench, gate test later in TensorPhysics); until it lands, the runner refuses to execute this case and no result.json may be fabricated. The expected first run is red on the known-failing baseline (bf16 at L=40: 1.80e-2 vs the 1e-2 gate).",
+  "anchor": {
+    "anchor_id": "W1P-AG-03S",
+    "case_id": "TP-MIXED-VJP-GATE-L40L60",
+    "agenda_item": "AG-03",
+    "target_repo": "TensorPhysics",
+    "agenda_hypothesis": "If the mixed-precision VJP gate is expressed as two machine-checkable conditions (FP64 forward relative difference <= 1e-12 for the same trajectory; gradient relative error vs centred finite difference <= 1e-2), then the BF16 failure observed at L=40 (1.80e-2) is either repaired below 1e-2 or permanently rejected from the production path, and L in {8, 40, 60, 120} all pass or fail consistently across repeats. Falsified if the BF16 error is trajectory-dependent in a way the gate cannot decide, or if reaching 1e-2 requires a loosened threshold."
+  },
+  "workload": {
+    "workload_id": "tp_mixed_vjp_gate_l40l60",
+    "version": "1.0.0",
+    "cwd": ".",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "trajectory": "SUBOFF hull trajectory, the same trajectory across all precision modes and all L (the trajectory files of the sibling phase-2 runs: suboff-smoke.json for L=8, suboff09.json for L=40, suboff09-l60.json for L=60); the implementation ticket pins the exact trajectory files next to the case",
+      "lengths": {
+        "l8": 8,
+        "l40": 40,
+        "l60": 60
+      },
+      "steps": {
+        "l8": 3,
+        "l40": 10,
+        "l60": 10
+      },
+      "steps_note": "step counts pinned to the baseline runs in the reference report so the baseline numbers stay directly comparable (L=8 smoke: 3 steps; L=40 and L=60: 10 steps)",
+      "precisions": [
+        "float64 (reference forward and centred-FD reference)",
+        "float32",
+        "bfloat16"
+      ],
+      "gate": "the mixed-precision VJP admission gate in TensorPhysics (src/tensorphysics/mixed_vjp.py, extended by the implementation ticket): a precision mode is admitted only if (i) the FP64 forward is unchanged and (ii) the gradient vs centred FD is within the per-precision tolerance",
+      "negative_control": "a deliberately corrupted backward (deterministic perturbation of the VJP output, applied identically across repeats) that the gate must reject at every L",
+      "pinned_commits": "spec-time pin recorded in this spec (configuration.spec_time_pin); the implementation ticket may re-pin when the gate test lands, but every run of this case must use one single set of pinned commits and any re-pin has to be recorded next to the case",
+      "spec_time_pin": {
+        "pinned_at_date": "2026-12-28",
+        "repositories": {
+          "TensorPhysics": {
+            "ref": "main",
+            "commit": "a3ce2ecd8823"
+          }
+        },
+        "method": "read-only rev-parse of the sibling main ref at spec time; no sibling working tree was modified"
+      },
+      "command_shape": "provided by the implementation ticket: one workload command that, for each L in {8, 40, 60} and each of the 5 repeats, runs the FP64 reference forward, the float32 and bfloat16 mixed-precision VJPs, the centred finite-difference reference, and the negative control, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>'"
+    },
+    "primary_metric": "grad_rel_error_bf16_vs_centred_fd"
+  },
+  "metrics": [
+    {
+      "name": "grad_rel_error_bf16_vs_centred_fd",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "l8",
+        "l40",
+        "l60"
+      ],
+      "description": "Relative error of the bfloat16 mixed-precision VJP gradient against a centred finite-difference reference of the same trajectory: max over compared gradient entries of |g_bf16 - g_fd| / max(|g_fd|, eps), with the centred FD evaluated in float64.",
+      "method": "the workload runs the mixed-precision VJP in bfloat16 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "l8",
+        "l40",
+        "l60"
+      ],
+      "description": "Relative error of the float32 mixed-precision VJP gradient against a centred finite-difference reference of the same trajectory: max over compared gradient entries of |g_fp32 - g_fd| / max(|g_fd|, eps), with the centred FD evaluated in float64.",
+      "method": "the workload runs the mixed-precision VJP in float32 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "fp64_forward_diff",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "scopes": [
+        "l8",
+        "l40",
+        "l60"
+      ],
+      "description": "Maximum absolute relative difference between the FP64 forward trajectory of the mixed-precision path and the FP64 reference trajectory of the same configuration: max over compared entries of |f_mixed - f_fp64| / |f_fp64|. Non-negative by construction; the agenda acceptance requires a difference of 0 (bit-identical forward).",
+      "method": "the workload compares the FP64 forward of the mixed-precision path against the FP64 reference trajectory entry by entry; one value per L scope; the max over the 5 repeats is the reported value"
+    },
+    {
+      "name": "negative_control_rejected",
+      "unit": "indicator (0/1)",
+      "kind": "measured",
+      "aggregation": "min",
+      "better": "higher",
+      "scopes": [
+        "l8",
+        "l40",
+        "l60"
+      ],
+      "description": "0/1 indicator that the admission gate rejects a deliberately corrupted backward (negative control): 1 = rejected (the gate works), 0 = admitted (the gate is empty).",
+      "method": "the workload feeds the gate a deliberately corrupted backward (deterministic perturbation of the VJP output, identical across repeats) and records whether the gate rejects it; one value per L scope; the min over the 5 repeats is the reported value, so every repeat must reject"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "bf16_grad_fd_l8",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "scope": "l8",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=8 (5 repeats, worst case)."
+      },
+      {
+        "criterion_id": "bf16_grad_fd_l40",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "scope": "l40",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=40 (5 repeats, worst case); known-failing baseline 1.80e-2, so the expected first run is red here."
+      },
+      {
+        "criterion_id": "bf16_grad_fd_l60",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "scope": "l60",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=60 (5 repeats, worst case)."
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l8",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "scope": "l8",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=8 (5 repeats, worst case)."
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l40",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "scope": "l40",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=40 (5 repeats, worst case)."
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l60",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "scope": "l60",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=60 (5 repeats, worst case)."
+      },
+      {
+        "criterion_id": "fp64_forward_l8",
+        "metric": "fp64_forward_diff",
+        "scope": "l8",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=8. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation."
+      },
+      {
+        "criterion_id": "fp64_forward_l40",
+        "metric": "fp64_forward_diff",
+        "scope": "l40",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=40. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation."
+      },
+      {
+        "criterion_id": "fp64_forward_l60",
+        "metric": "fp64_forward_diff",
+        "scope": "l60",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=60. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation."
+      },
+      {
+        "criterion_id": "negctl_rejected_l8",
+        "metric": "negative_control_rejected",
+        "scope": "l8",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=8; every one of the 5 repeats must reject (min aggregation)."
+      },
+      {
+        "criterion_id": "negctl_rejected_l40",
+        "metric": "negative_control_rejected",
+        "scope": "l40",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=40; every one of the 5 repeats must reject (min aggregation)."
+      },
+      {
+        "criterion_id": "negctl_rejected_l60",
+        "metric": "negative_control_rejected",
+        "scope": "l60",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=60; every one of the 5 repeats must reject (min aggregation)."
+      }
+    ],
+    "reference": {
+      "grad_rel_error_bf16_vs_centred_fd": "0 (the centred finite difference of the same trajectory is the reference; tolerance 1e-2 per the agenda anchor; known-failing baseline 1.80e-2 at L=40/10 steps/5 repeats - see acceptance.baseline)",
+      "grad_rel_error_fp32_vs_centred_fd": "0 (the centred finite difference of the same trajectory is the reference; tolerance 1e-5 per the agenda acceptance)",
+      "fp64_forward_diff": "0 (bit-identical FP64 forward; the agenda acceptance requires a difference of 0; encoded as <= 0.0 on a non-negative metric, which is equivalent to == 0; if the implementation cannot achieve bit-identity, the spec must be explicitly amended with a documented tolerance - no silent relaxation)",
+      "negative_control_rejected": "1 (the gate must reject the deliberately corrupted backward at every L)"
+    },
+    "baseline": {
+      "known_failing": {
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "scope": "l40",
+        "value": 0.018,
+        "threshold": 0.01,
+        "verdict": "FAIL",
+        "note": "Known-failing baseline: the first run of this case is expected to be red on this one criterion (bf16 at L=40 exceeds the 1e-2 gate); the implementation ticket turns it green (bf16 repaired below 1e-2) or the gate permanently rejects bf16 from the production path."
+      },
+      "source": "TensorPhysics/examples/a100_full_compute/REPORT-phase2.md section 3.3 and section 6 (L=40/10 steps bfloat16 1.80e-2 FAIL vs 1e-2 gate; L=60/10 steps 7.47e-3 PASS; smoke 9.78e-4 PASS; forward difference vs FP64 0.0e+00 at all precisions); verified verbatim at spec time",
+      "table": [
+        {
+          "scope": "l8",
+          "L": 8,
+          "steps": 3,
+          "repeats": 1,
+          "grad_rel_error_bf16_vs_centred_fd": 0.000978,
+          "grad_rel_error_fp32_vs_centred_fd": 4.54e-08,
+          "fp64_forward_diff": 0.0,
+          "note": "smoke configuration (1 repeat); the case protocol runs 5 repeats"
+        },
+        {
+          "scope": "l40",
+          "L": 40,
+          "steps": 10,
+          "repeats": 5,
+          "grad_rel_error_bf16_vs_centred_fd": 0.018,
+          "grad_rel_error_fp32_vs_centred_fd": 3.28e-07,
+          "fp64_forward_diff": 0.0
+        },
+        {
+          "scope": "l60",
+          "L": 60,
+          "steps": 10,
+          "repeats": 5,
+          "grad_rel_error_bf16_vs_centred_fd": 0.00747,
+          "grad_rel_error_fp32_vs_centred_fd": 3.4e-07,
+          "fp64_forward_diff": 0.0
+        }
+      ]
+    },
+    "falsification": "Falsified if (a) bf16 is within the 1e-2 tolerance at any L in {8, 40, 60} (then the 'exposed at L=40' narrative does not hold), or (b) the gate fails to reject the deliberately corrupted backward (negative control) at any L (the gate is empty). Per the agenda: also falsified if the BF16 error is trajectory-dependent in a way the gate cannot decide, or if reaching 1e-2 requires a loosened threshold; a run is a FAIL if the threshold is loosened above 1e-2, the gate cannot decide a run without a human, or a precision mode is accepted on a single unrepeated sample."
+  },
+  "execution": {
+    "timeout_seconds": 1800,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 5,
+    "warmup": 0,
+    "notes": "5 repeats per L, all five are acceptance samples (no warm-up exclusion), matching the baseline runs in the reference report; one fresh process per (L, repeat) is recommended by the implementation ticket to avoid cross-contamination; the same pinned commits across all runs"
+  }
+}
