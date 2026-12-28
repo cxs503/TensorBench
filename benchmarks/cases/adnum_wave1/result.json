@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "tb-69334d8ffad14a61b4f3668937dd16c0",
+  "benchmark": {
+    "benchmark_id": "tensorbench.adnum_wave1.diffusion_ad_jvp",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "unknown",
+    "revision": "cc53728fea653b0fb6cb94f8bbb0e6b8cd6062b5",
+    "dirty": true
+  },
+  "workload": {
+    "workload_id": "adnum_wave1_diffusion_ad_jvp",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "problem": "diffusion",
+      "n": 127,
+      "alpha": 10.0,
+      "fd_step_h": 1e-05,
+      "warmup": 1,
+      "measured_repeats": 5,
+      "aggregation": "median",
+      "threads": 1,
+      "dtype": "float64",
+      "ad_path": "local_ad_tangent_sparse_lu",
+      "reference_case": "benchmarks/reference/adnum_wave1",
+      "note": "Each backend is warmed up once and timed five times in the same process with single-threaded execution; the workload emits medians and the full sample list in detail.json. The pre-registered acceptance criteria are unchanged from spec_baseline.json; only the designated AD path implementation changed from the reference matrix-free torch.func.jvp path to the element-local AD tangent path with sparse LU factorization reuse."
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "float64"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-28T12:27:21+00:00",
+    "ended_at": "2026-12-28T12:27:27+00:00",
+    "duration_seconds": 6.1177500411868095,
+    "exit_code": 0,
+    "command": "python3 run_case.py --ad-path local_ad_tangent_sparse_lu --output metrics.json --detail detail.json",
+    "timeout_seconds": 180.0,
+    "notes": ""
+  },
+  "metrics": [
+    {
+      "name": "wall_time",
+      "value": 6.1177500411868095,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        6.1177500411868095
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "jvp_elementwise_max_relative_difference_vs_reference_ad_jvp",
+      "value": 2.4772520831838556e-16,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        2.4772520831838556e-16
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "jvp_relative_difference_vs_reference_ad_jvp",
+      "value": 1.1054858378562998e-15,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        1.1054858378562998e-15
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "krylov_steps_fd_jvp_normalized",
+      "value": 58.0,
+      "unit": "count",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        58.0
+      ],
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "manufactured_error_relative_deviation_vs_reference",
+      "value": 5.622970470956307e-07,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        5.622970470956307e-07
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "manufactured_relative_l2_ad_jvp",
+      "value": 7.363064140226896e-05,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        7.363064140226896e-05
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "manufactured_relative_l2_analytic_jvp",
+      "value": 7.363064140232658e-05,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        7.363064140232658e-05
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "manufactured_relative_l2_fd_jvp_normalized",
+      "value": 7.36306414023238e-05,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        7.36306414023238e-05
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "manufactured_relative_l2_reference_ad_jvp",
+      "value": 7.363064140232937e-05,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        7.363064140232937e-05
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "median_wall_ms_ad_jvp",
+      "value": 17.338812351226807,
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        17.338812351226807
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "median_wall_ms_ad_local_tangent_sparse_lu",
+      "value": 17.338812351226807,
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        17.338812351226807
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "median_wall_ms_analytic_jvp",
+      "value": 24.579517543315887,
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        24.579517543315887
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "median_wall_ms_fd_jvp_normalized",
+      "value": 52.14377120137215,
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        52.14377120137215
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "median_wall_ms_reference_ad_jvp",
+      "value": 204.24285903573036,
+      "unit": "ms",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        204.24285903573036
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "newton_iterations_ad_jvp",
+      "value": 7.0,
+      "unit": "count",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        7.0
+      ],
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "ratio_ad_jvp_over_analytic_jvp",
+      "value": 0.7054171149076071,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.7054171149076071
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_analytic_jvp",
+      "value": 8.309473881079974,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        8.309473881079974
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_normalized_fd_jvp",
+      "value": 3.916917674538196,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        3.916917674538196
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "ratio_reference_ad_jvp_over_normalized_fd_jvp_relative_deviation_vs_readme",
+      "value": 0.25491389109031837,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.25491389109031837
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "rms_residual",
+      "value": 1.00376652023337e-11,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        1.00376652023337e-11
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    },
+    {
+      "name": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+      "value": 0.33251933935247363,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.33251933935247363
+      ],
+      "better": "lower",
+      "method": "workload-emitted metrics file"
+    }
+  ],
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "rms_residual_below_1e-8",
+        "metric": "rms_residual",
+        "comparator": "<",
+        "threshold": 1e-08,
+        "unit": "dimensionless",
+        "rationale": "Pre-registered accuracy criterion from the adnum_wave1 reference: every measured solve must reach RMS residual norm(r)/sqrt(n) < 1e-8. No relaxation is allowed.",
+        "value": 1.00376652023337e-11,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "equal_accuracy_ratio_le_2",
+        "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+        "comparator": "<=",
+        "threshold": 2.0,
+        "unit": "dimensionless",
+        "rationale": "Pre-registered wall-clock criterion: target equal-accuracy time-to-solution ratio <= 2.0 relative to the direction-normalized FD-JVP path. Equality reference is 1.0 (no wall-clock penalty) with 100% tolerance (1.0 + 1.0 = 2.0). Reference baseline measured in the adnum_wave1 README is 5.257.",
+        "value": 0.33251933935247363,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "reference": {
+      "source": "benchmarks/reference/adnum_wave1/README.md#Measured results (diffusion n=127 alpha=10) and #Reproduce",
+      "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+      "reference_value": 1.0,
+      "tolerance": 1.0,
+      "tolerance_pct": 100,
+      "threshold": 2.0,
+      "baseline_ratio_ad_jvp_over_normalized_fd_jvp": 5.257,
+      "baseline_ratio_ad_jvp_over_analytic_jvp": 9.729,
+      "baseline_median_ms": {
+        "ad_jvp": 81.053,
+        "normalized_fd_jvp_h_1e-5": 15.418,
+        "analytic_jvp": 8.331
+      },
+      "manufactured_relative_l2_error": 7.36306e-05,
+      "configuration": {
+        "problem": "diffusion",
+        "n": 127,
+        "alpha": 10.0,
+        "fd_step_h": 1e-05
+      },
+      "protocol": "warm-up 1, five repeats, median; single thread; float64"
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "primary_metric": {
+      "name": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+      "value": 0.33251933935247363,
+      "unit": "dimensionless",
+      "better": "lower"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction."
+  },
+  "artifacts": [
+    {
+      "name": "tb-69334d8ffad14a61b4f3668937dd16c0.stdout.log",
+      "uri": "tb-69334d8ffad14a61b4f3668937dd16c0.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b6c01fcb21ed525920f71351988f639792529e2208a28b118fa029093e108e35",
+      "size_bytes": 305
+    },
+    {
+      "name": "tb-69334d8ffad14a61b4f3668937dd16c0.stderr.log",
+      "uri": "tb-69334d8ffad14a61b4f3668937dd16c0.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "d6e765102ec039925b872451665384b5b220e0fbcdaad811e12aea393e8266bf",
+    "configuration_sha256": "68d5711fc6d087ceac16c56b52eb22030c7fb0dd2ddeec7e8dec7ffede1bf91d",
+    "criteria_sha256": "49d8c06cf72449b79156527686d9ad1a1568c0a5ec8241ae249957bc26b646fb",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 6.1177500411868095
+      }
+    ]
+  }
+}
