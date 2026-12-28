@@ -1,0 +1,176 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.gemm.tp_gemm_d3q19_step_ad",
+    "case_id": "TP-GEMM-D3Q19-STEP-AD",
+    "name": "Shared GEMM/VJP step case: TensorLBM / TensorDG / TensorFVM products routed through one device-agnostic module",
+    "domain": "scientific",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-01 (2026-12). Hypothesis under test: if the collision / axis-contraction / local-matrix products and their VJPs of TensorLBM, TensorDG and TensorFVM are routed through one device-agnostic module in TensorPhysics, then for each pinned solver configuration (a) the FP64 forward relative difference against the solver-native product is <= 1e-12, (b) the gradient relative L2 difference against a centred directional finite difference is <= 1e-5, and (c) the step-level wall clock is not worse than the native implementation by more than 5% (ratio <= 1.05). Falsified if any of (a)-(c) fails on any of the three solvers. Status is pending: the workload (shared module plus the three solver workloads) is delivered by the TensorPhysics implementation ticket; no result.json exists for this case until then.",
+    "status": "pending"
+  },
+  "workload": {
+    "workload_id": "tp_gemm_d3q19_step_ad",
+    "version": "1.0.0",
+    "cwd": ".",
+    "output": {
+      "metrics_file": "metrics.json"
+    },
+    "configuration": {
+      "precision": "fp64",
+      "solvers": {
+        "tensorlbm": "collision product (small-k GEMM, split form) as in TensorLBM/src/tensorlbm/gemm_step.py",
+        "tensordg": "axis-contraction product as in TensorDG/tensordg/gemm.py (_FlatAxisAD)",
+        "tensorfvm": "local matrix product (batched dense) as in TensorFVM/src/tensorfvm/local_linalg.py"
+      },
+      "pinned_commits": "pinned.json next to this spec (spec-time pin of the four sibling main commits; the implementation ticket may re-pin but must record the new pin next to the case)",
+      "process_policy": "one fresh process per case: each solver configuration runs in its own fresh process, and every runner repetition is itself a fresh process; the same pinned commits across all runs",
+      "command_shape": "provided by the implementation ticket: one workload command that, for each of the three pinned solver configurations, spawns a fresh process, measures the three metrics for the shared-module path against the solver-native path, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>' (scopes: tensorlbm, tensordg, tensorfvm)"
+    },
+    "primary_metric": "step_wallclock_ratio_module_vs_native"
+  },
+  "metrics": [
+    {
+      "name": "forward_rel_diff_fp64",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "better": "lower",
+      "scopes": [
+        "tensorlbm",
+        "tensordg",
+        "tensorfvm"
+      ],
+      "description": "Absolute FP64 forward relative difference between the shared-module product and the solver-native product for one pinned solver configuration: max over compared entries of |module - native| / |native|.",
+      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_l2_vs_centred_fd",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "better": "lower",
+      "scopes": [
+        "tensorlbm",
+        "tensordg",
+        "tensorfvm"
+      ],
+      "description": "Relative L2 difference between the shared-module VJP gradient and a centred directional finite difference of the same product, for one pinned solver configuration: ||g_vjp - g_fd||_2 / ||g_fd||_2.",
+      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
+    },
+    {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "median",
+      "better": "lower",
+      "scopes": [
+        "tensorlbm",
+        "tensordg",
+        "tensorfvm"
+      ],
+      "description": "Step-level wall-clock ratio of the shared-module path over the solver-native path for one pinned solver configuration; median of nine timed samples per stage.",
+      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensorlbm",
+        "metric": "forward_rel_diff_fp64",
+        "scope": "tensorlbm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorLBM pinned configuration (collision product, small-k GEMM split form)."
+      },
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensordg",
+        "metric": "forward_rel_diff_fp64",
+        "scope": "tensordg",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorDG pinned configuration (axis-contraction product)."
+      },
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensorfvm",
+        "metric": "forward_rel_diff_fp64",
+        "scope": "tensorfvm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorFVM pinned configuration (local matrix product, batched dense)."
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensorlbm",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "scope": "tensorlbm",
+        "comparator": "<=",
+        "threshold": 1e-5,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorLBM pinned configuration."
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensordg",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "scope": "tensordg",
+        "comparator": "<=",
+        "threshold": 1e-5,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorDG pinned configuration."
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensorfvm",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "scope": "tensorfvm",
+        "comparator": "<=",
+        "threshold": 1e-5,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorFVM pinned configuration."
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensorlbm",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "scope": "tensorlbm",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorLBM pinned configuration; current kernels already sit at 0.82x-0.98x of the default (TensorLBM/docs/small_k_gemm.md), so parity is reachable."
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensordg",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "scope": "tensordg",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorDG pinned configuration."
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensorfvm",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "scope": "tensorfvm",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorFVM pinned configuration."
+      }
+    ],
+    "reference": {
+      "forward_rel_diff_fp64": "0 (the solver-native product is the reference; tolerance 1e-12 per TensorPhysics/docs/infra751.md)",
+      "grad_rel_l2_vs_centred_fd": "0 (the centred directional finite difference of the native product is the reference; tolerance 1e-5 per TensorPhysics/docs/infra751.md)",
+      "step_wallclock_ratio_module_vs_native": "1.0 (the native step wall clock is the reference; no-regression guard <= 1.05; TensorLBM/docs/small_k_gemm.md records step-level 0.82x-0.98x of the default for the small-k GEMM split form)"
+    },
+    "falsification": "Falsified if any solver exceeds a tolerance, the change needs a different physical operator or boundary condition, or a fourth code path is introduced (TensorPhysics HPC agenda AG-01, 2026-12). A shared entry that regresses the step clock is an honest FAIL, not a refactor."
+  },
+  "execution": {
+    "timeout_seconds": 1800,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 9,
+    "warmup": 1,
+    "notes": "nine timed samples per stage reporting the median; one fresh process per case (each solver configuration in its own fresh process, every runner repetition itself a fresh process); the same pinned commits across runs (pinned.json); warm-up repetitions are excluded from the nine timed samples"
+  }
+}

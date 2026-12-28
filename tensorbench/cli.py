@@ -36,7 +36,7 @@ from .publish import (
     build_evaluation_payload,
     default_artifact_refs,
 )
-from .runner import run_benchmark
+from .runner import run_benchmark, validate_spec
 
 
 #: Repository-relative default contract file per kind (only where an unambiguous
@@ -76,6 +76,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="Contract JSON file (defaults to products/STATUS.json for --kind status)",
     )
     validate_parser.add_argument("--output", help="Optional validation-result JSON path")
+
+    spec_parser = subparsers.add_parser(
+        "validate-spec", help="validate one benchmark specification against the spec contract"
+    )
+    spec_parser.add_argument("--spec", required=True, help="Benchmark specification JSON file")
+    spec_parser.add_argument("--output", help="Optional validation-result JSON path")
 
     achievement_parser = subparsers.add_parser(
         "evaluate-work-package", help="evaluate revision-pinned agent work-package evidence"
@@ -546,6 +552,35 @@ def main() -> int:
         except (OSError, json.JSONDecodeError, ContractValidationError) as exc:
             print(f"tensorbench: error: {exc}", file=sys.stderr)
             return 2
+
+    if args.command == "validate-spec":
+        spec_path = Path(args.spec)
+        try:
+            spec = json.loads(spec_path.read_text(encoding="utf-8"))
+            validate_spec(spec)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            result = {"valid": False, "spec": str(spec_path), "errors": [str(exc)]}
+            rendered = json.dumps(result, indent=2, ensure_ascii=False)
+            if args.output:
+                Path(args.output).write_text(rendered + "\n", encoding="utf-8")
+            print(rendered)
+            return 1
+        declared = spec.get("metrics") or []
+        criteria = (spec.get("acceptance") or {}).get("criteria") or []
+        result = {
+            "valid": True,
+            "spec": str(spec_path),
+            "benchmark_id": (spec.get("benchmark") or {}).get("benchmark_id"),
+            "status": (spec.get("benchmark") or {}).get("status"),
+            "metrics_declared": len(declared),
+            "criteria_declared": len(criteria),
+            "errors": [],
+        }
+        rendered = json.dumps(result, indent=2, ensure_ascii=False)
+        if args.output:
+            Path(args.output).write_text(rendered + "\n", encoding="utf-8")
+        print(rendered)
+        return 0
 
     if args.command == "run":
         spec_path = Path(args.spec).resolve()

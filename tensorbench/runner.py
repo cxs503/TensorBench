@@ -35,17 +35,24 @@ from typing import Any
 
 from .criteria import (
     AGGREGATIONS,
+    COMPARATORS,
     aggregate,
     canonical_sha256,
     compute_score,
     evaluate_criteria,
     metric_contracts,
+    split_metric_key,
 )
 
 SCHEMA_VERSION = "1.2.0"
 
 #: Sentinel for environment values that could not be probed. Never guess.
 UNKNOWN = "unknown"
+
+#: Statuses a benchmark specification may declare. ``pending`` marks a case
+#: whose workload is specified but not implemented yet: it validates and is
+#: listed, but it cannot be executed and must not carry a result.
+SPEC_STATUSES = ("proposed", "experimental", "validated", "deprecated", "pending")
 
 
 def _utc_now() -> str:
@@ -162,10 +169,89 @@ def _detect_precision_mode(workload: dict[str, Any]) -> str:
     return UNKNOWN
 
 
-def _validate_spec(spec: dict[str, Any]) -> None:
+def spec_status(spec: dict[str, Any]) -> str:
+    """Declared benchmark status, lower-cased; empty when the spec omits it."""
+    benchmark = spec.get("benchmark") or {}
+    return str(benchmark.get("status", "")).strip().lower()
+
+
+def _validate_command(command: Any, *, required: bool) -> None:
+    if command is None or command == []:
+        if required:
+            raise ValueError("spec.workload.command must be a non-empty string array")
+        return
+    if (
+        not isinstance(command, list)
+        or not command
+        or not all(isinstance(part, str) and part for part in command)
+    ):
+        raise ValueError("spec.workload.command must be a non-empty string array")
+
+
+def _validate_criteria(spec: dict[str, Any]) -> None:
+    acceptance = spec.get("acceptance")
+    if acceptance is None:
+        return
+    if not isinstance(acceptance, dict):
+        raise ValueError("spec.acceptance must be an object")
+    criteria = acceptance.get("criteria")
+    if criteria is None:
+        return
+    if not isinstance(criteria, list):
+        raise ValueError("spec.acceptance.criteria must be an array")
+    declared = {
+        str(item["name"]): item
+        for item in (spec.get("metrics") or [])
+        if isinstance(item, dict) and item.get("name")
+    }
+    seen: set[str] = set()
+    for index, criterion in enumerate(criteria):
+        if not isinstance(criterion, dict):
+            raise ValueError(f"spec.acceptance.criteria[{index}] must be an object")
+        criterion_id = str(criterion.get("criterion_id") or f"criterion-{index + 1}")
+        if criterion_id in seen:
+            raise ValueError(f"duplicate criterion_id: {criterion_id!r}")
+        seen.add(criterion_id)
+        metric = criterion.get("metric")
+        if not metric:
+            raise ValueError(f"{criterion_id}: 'metric' is required")
+        contract = declared.get(str(metric))
+        if contract is None:
+            raise ValueError(
+                f"{criterion_id}: metric {metric!r} is not declared in spec.metrics"
+            )
+        scopes = contract.get("scopes")
+        scope = criterion.get("scope")
+        if scope is None or str(scope) == "":
+            if scopes:
+                raise ValueError(
+                    f"{criterion_id}: metric {metric!r} declares scopes "
+                    f"{list(scopes)}; the criterion must name one"
+                )
+        elif not isinstance(scopes, list) or str(scope) not in [str(s) for s in scopes]:
+            raise ValueError(
+                f"{criterion_id}: scope {scope!r} is not declared for metric {metric!r}"
+            )
+        if criterion.get("comparator") not in COMPARATORS:
+            raise ValueError(
+                f"{criterion_id}: comparator must be one of {sorted(COMPARATORS)}"
+            )
+        threshold = criterion.get("threshold")
+        if isinstance(threshold, bool) or not isinstance(threshold, (int, float)):
+            raise ValueError(f"{criterion_id}.threshold must be a number")
+
+
+def validate_spec(spec: dict[str, Any]) -> None:
+    """Validate one benchmark specification against the spec contract.
+
+    Checks structure, metric contracts and acceptance-criteria consistency.
+    A spec whose ``benchmark.status`` is ``pending`` describes a case whose
+    workload is not implemented yet: it may omit ``workload.command``, and it
+    still has to reference only declared metrics and scopes.
+    """
     for section, keys in {
         "benchmark": ("benchmark_id", "version"),
-        "workload": ("workload_id", "version", "command"),
+        "workload": ("workload_id", "version"),
     }.items():
         value = spec.get(section)
         if not isinstance(value, dict):
@@ -173,15 +259,16 @@ def _validate_spec(spec: dict[str, Any]) -> None:
         for key in keys:
             if key not in value:
                 raise ValueError(f"spec.{section}.{key} is required")
-    command = spec["workload"]["command"]
-    if (
-        not isinstance(command, list)
-        or not command
-        or not all(isinstance(part, str) and part for part in command)
-    ):
-        raise ValueError("spec.workload.command must be a non-empty string array")
-    timeout = spec.get("execution", {}).get("timeout_seconds", 300)
-    if not isinstance(timeout, (int, float)) or timeout <= 0:
+    status = spec_status(spec)
+    if status and status not in SPEC_STATUSES:
+        raise ValueError(f"spec.benchmark.status must be one of {list(SPEC_STATUSES)}")
+    _validate_command(spec["workload"].get("command"), required=status != "pending")
+
+    execution = spec.get("execution") or {}
+    if not isinstance(execution, dict):
+        raise ValueError("spec.execution must be an object")
+    timeout = execution.get("timeout_seconds", 300)
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or timeout <= 0:
         raise ValueError("spec.execution.timeout_seconds must be positive")
     result_filename = spec.get("execution", {}).get("result_filename")
     if result_filename is not None and (
@@ -211,6 +298,17 @@ def _validate_spec(spec: dict[str, Any]) -> None:
             raise ValueError(
                 f"spec.metrics[{name!r}].aggregation must be one of {list(AGGREGATIONS)}"
             )
+
+    _validate_criteria(spec)
+
+
+def _validate_spec(spec: dict[str, Any]) -> None:
+    validate_spec(spec)
+    if spec_status(spec) == "pending":
+        raise ValueError(
+            "spec.benchmark.status is 'pending': this case has no implemented workload and "
+            "cannot be run"
+        )
 
 
 def _read_metrics_file(path: Path) -> dict[str, float]:
@@ -381,8 +479,10 @@ def run_benchmark(
             )
 
     metrics: list[dict[str, Any]] = []
-    for name, values in samples.items():
-        contract = declared.get(name, {})
+    flat_values: dict[str, float] = {}
+    for flat_key, values in samples.items():
+        name, scope = split_metric_key(flat_key)
+        contract = declared.get(flat_key, {})
         method = contract.get("aggregation", "median" if repeats > 1 else "single_run")
         if repeats == 1 and method == "median":
             method = "single_run"
@@ -394,6 +494,9 @@ def run_benchmark(
             "aggregation": method,
             "samples": [float(v) for v in values],
         }
+        if scope is not None:
+            entry["scope"] = scope
+        flat_values[flat_key] = entry["value"]
         if contract.get("better"):
             entry["better"] = contract["better"]
         entry["method"] = str(
@@ -407,7 +510,7 @@ def run_benchmark(
         metrics.append(entry)
     metrics.sort(key=lambda m: (m["name"] != "wall_time", m["name"]))
 
-    flat_metrics = {m["name"]: m["value"] for m in metrics}
+    flat_metrics = flat_values
     acceptance = evaluate_criteria(spec, flat_metrics)
     score = compute_score(spec, acceptance, flat_metrics)
 

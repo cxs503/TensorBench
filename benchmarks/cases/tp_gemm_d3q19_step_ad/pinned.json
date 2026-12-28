@@ -1,0 +1,30 @@
+{
+  "case_id": "TP-GEMM-D3Q19-STEP-AD",
+  "pinned_at_utc": "2026-12-28T12:40:42Z",
+  "pinned_at_date": "2026-12-28",
+  "ref": "main",
+  "method": "Read-only: `git -C <sibling checkout> rev-parse origin/main` for each sibling repository on the pin date, cross-checked against `GET https://api.github.com/repos/cxs503/<Repo>/commits/main`. No sibling working tree was modified.",
+  "repositories": {
+    "TensorPhysics": {
+      "repo": "cxs503/TensorPhysics",
+      "ref": "main",
+      "commit": "87f491a290334dfdb10d929d20831ce7a886a42f"
+    },
+    "TensorLBM": {
+      "repo": "cxs503/TensorLBM",
+      "ref": "main",
+      "commit": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d"
+    },
+    "TensorDG": {
+      "repo": "cxs503/TensorDG",
+      "ref": "main",
+      "commit": "523d3d55c0a61da73c102ae067900a3392fac30b"
+    },
+    "TensorFVM": {
+      "repo": "cxs503/TensorFVM",
+      "ref": "main",
+      "commit": "ddb2b022976d261ac6d4b398c2e8565269513f91"
+    }
+  },
+  "scope_note": "Spec-time pin. The implementation ticket may re-pin when the shared module lands, but every run of this case must use one single set of pinned commits, and any re-pin has to be recorded next to the case specification."
+}
