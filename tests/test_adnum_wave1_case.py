@@ -13,7 +13,10 @@ import pytest
 # the CI unit-test job (which installs only ``.[test]``) cannot import them.
 # Skip this module at collection time per repo convention rather than failing
 # collection for the whole suite.
-torch = pytest.importorskip("torch", reason="adnum_wave1 case needs torch (optional dependency)")
+try:
+    torch = __import__("torch")
+except ImportError:
+    pytest.skip("adnum_wave1 case needs torch (optional dependency)", allow_module_level=True)
 pytest.importorskip("scipy.sparse", reason="adnum_wave1 case needs scipy (optional dependency)")
 
 os.environ.setdefault("PYTORCH_JIT", "0")
