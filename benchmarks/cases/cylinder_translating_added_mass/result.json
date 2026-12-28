@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.2.0",
+  "run_id": "tb-f6268e5ba282465e91b68c3bea00127f",
+  "benchmark": {
+    "benchmark_id": "tensorbench.bem.cylinder_translating_added_mass",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "unknown",
+    "revision": "8a9ef525f400be1207a5364a8d2a2881f38bf021",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "tensorbem_cylinder_translating_added_mass",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "case": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+      "scale": "model",
+      "geometry": {
+        "radius_m": 1.0,
+        "panels": 64,
+        "convergence_panels": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "mesh": "inscribed regular polygon (tensorbem.geometry.regular_polygon)"
+      },
+      "fluid": {
+        "rho_kg_m3": 1025.0
+      },
+      "motion": "translation perpendicular to the axis (x, and y as a symmetry check)",
+      "upstream": {
+        "repo": "TensorBEM",
+        "ref": "3b730fb9a77ab71b26e90a20fe39a1f6d7f91bf1",
+        "module": "tensorbem.benchmarks.cylinder_translating_added_mass.run",
+        "one_command": "PYTHONPATH=src python3 benchmarks/cylinder_translating_added_mass/run.py --output <dir>",
+        "documented_wall_seconds": 9,
+        "checkout_discovery": [
+          "--tensorbem-repo",
+          "$TENSORBEM_REPO",
+          "$TENSORBEM_SRC",
+          "sibling directory TensorBEM next to this repository"
+        ]
+      },
+      "reference": {
+        "method": "closed form: added mass per unit length of a circular cylinder in an infinite fluid equals the displaced fluid mass",
+        "formula": "m_a = rho * pi * a^2",
+        "source": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge Univ. Press, Sec. 6.10",
+        "kind": "exact-closed-form"
+      }
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "double (IEEE-754 binary64)",
+    "precision_mode": "double (IEEE-754 binary64)",
+    "device_type": "cpu",
+    "device_model": "loongarch64",
+    "device_count": 1,
+    "device_memory_mb": "unknown",
+    "device_probe": "torch_cpu_only"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-28T19:03:09+00:00",
+    "ended_at": "2026-12-28T19:03:22+00:00",
+    "duration_seconds": 12.330528941005468,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/cylinder_translating_added_mass/workload.py --sibling-output tensorbench-runs/cylinder_translating_added_mass/sibling_case --metrics tensorbench-runs/cylinder_translating_added_mass/metrics.json --artifact benchmarks/cases/cylinder_translating_added_mass/reference_artifact.json",
+    "timeout_seconds": 600.0,
+    "notes": ""
+  },
+  "metrics": [
+    {
+      "name": "wall_time",
+      "value": 12.330528941005468,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        12.330528941005468
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "added_mass_per_unit_span",
+      "value": 3220.1164680758525,
+      "unit": "kg/m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        3220.1164680758525
+      ],
+      "method": "64-panel added mass per unit span from the sibling result.json primary.added_mass_per_unit_span"
+    },
+    {
+      "name": "added_mass_relative_error",
+      "value": 4.969315341765652e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        4.969315341765652e-06
+      ],
+      "better": "lower",
+      "method": "relative_error of the 64-panel added mass per unit span against rho*pi*a^2 (sibling result.json primary.relative_error)"
+    },
+    {
+      "name": "area_ratio",
+      "value": 0.9983943930356184,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        0.9983943930356184
+      ],
+      "method": "inscribed-polygon area / exact circle area from the sibling result.json primary.area_ratio"
+    },
+    {
+      "name": "condition_number",
+      "value": 2.050330425510918,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        2.050330425510918
+      ],
+      "method": "condition number of the 2-D exterior Neumann BEM system from the sibling result.json primary.condition_number"
+    },
+    {
+      "name": "crosscheck_relative_error",
+      "value": 0.0032036825598058616,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0032036825598058616
+      ],
+      "better": "lower",
+      "method": "relative error of the exterior Dirichlet energy cross-check against the closed form (sibling result.crosscheck_dirichlet_energy.relative_error_vs_closed_form)"
+    },
+    {
+      "name": "crosscheck_relative_gap_vs_primary",
+      "value": 0.0031987291399578855,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0031987291399578855
+      ],
+      "better": "lower",
+      "method": "relative gap between the cross-check and the primary 64-panel result (sibling result.crosscheck_dirichlet_energy.relative_gap_vs_primary)"
+    },
+    {
+      "name": "discrete_geometry_relative_error",
+      "value": 0.0015872827352229875,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0015872827352229875
+      ],
+      "better": "lower",
+      "method": "relative error of the inscribed-polygon discrete-geometry reference against the closed form (sibling result.discrete_geometry_reference.relative_error_vs_closed_form)"
+    },
+    {
+      "name": "max_relative_residual_l2",
+      "value": 3.8381566183872885e-16,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        3.8381566183872885e-16
+      ],
+      "better": "lower",
+      "method": "max relative L2 residual of the BEM solve from the sibling result.json primary.max_relative_residual_l2"
+    },
+    {
+      "name": "observed_error_order",
+      "value": 2.8632586112702283,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        2.8632586112702283
+      ],
+      "method": "observed convergence order of the 32/64/128/256-panel relative errors against the closed form (sibling result.observed_error_order)"
+    },
+    {
+      "name": "sibling_wall_seconds",
+      "value": 9.103438351303339,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        9.103438351303339
+      ],
+      "method": "runtime_seconds field written by the sibling TensorBEM case module"
+    },
+    {
+      "name": "symmetry_error",
+      "value": 1.9632040642657355e-13,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        1.9632040642657355e-13
+      ],
+      "better": "lower",
+      "method": "max abs of A - A^T from the sibling result.json primary.symmetry_error"
+    }
+  ],
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "added_mass_relative_error_le_1pct",
+        "metric": "added_mass_relative_error",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "Sibling criterion (TensorBEM case.json tolerance): relative_error of added_mass_per_unit_span vs rho*pi*a^2 must be <= 1%.",
+        "value": 4.969315341765652e-06,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 1,
+    "criteria_passed": 1,
+    "reference": {
+      "source": "TensorBEM case.json (CYLINDER-TRANSLATING-ADDED-MASS-64) and verdict.json at 3b730fb9a77a; Lamb, H. (1932) Hydrodynamics, 6th ed., Sec. 6.10",
+      "kind": "exact-closed-form",
+      "tolerance": 0.01,
+      "tolerance_reason": "1% relative error of the 64-panel added mass per unit span against the closed-form rho*pi*a^2",
+      "reference_value": 3220.132469929538,
+      "sibling_artifact_relative_error": 4.969315341765652e-06,
+      "sibling_documented_wall_seconds": 9,
+      "validation_status": "The closed-form added mass of a circular cylinder (Lamb, Hydrodynamics, 6th ed., Sec. 6.10) is an exact analytic reference; the 64-panel BEM result is graded against it. No experimental table is involved."
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 1,
+    "criteria_passed": 1,
+    "primary_metric": {
+      "name": "added_mass_relative_error",
+      "value": 4.969315341765652e-06,
+      "unit": "dimensionless",
+      "better": "lower"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction. When that metric is declared with scopes, the primary value is the worst reported scope in the declared better direction."
+  },
+  "artifacts": [
+    {
+      "name": "tb-f6268e5ba282465e91b68c3bea00127f.stdout.log",
+      "uri": "tb-f6268e5ba282465e91b68c3bea00127f.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "f63d1a3ba1d140ab5f640a470d278cfd782b3c00b60945845b79698aa975234a",
+      "size_bytes": 323
+    },
+    {
+      "name": "tb-f6268e5ba282465e91b68c3bea00127f.stderr.log",
+      "uri": "tb-f6268e5ba282465e91b68c3bea00127f.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "6901f524543515d77f920567105d5e3767cdf3581b871ab9a7d237ac3e032204",
+    "configuration_sha256": "638e6328eece0149a3f16429e4a0bcc3361efe3d33a9f3591c1f66f74d3ca7ea",
+    "criteria_sha256": "e5ff6a9cf990440ee047214d0b70b297b89bf1fe1aa521caf6b008450fadeb33",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 12.330528941005468
+      }
+    ]
+  }
+}

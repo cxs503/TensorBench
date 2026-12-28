@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "generator": "benchmarks/cases/build_index.py",
   "cases_dir": "cases",
-  "case_count": 11,
+  "case_count": 12,
   "status_counts": {
-    "experimental": 6,
+    "experimental": 7,
     "pending": 5
   },
   "cases": [
@@ -39,6 +39,34 @@
         "median_wall_ms_ad_local_tangent_sparse_lu"
       ],
       "spec": "cases/adnum_wave1/spec.json"
+    },
+    {
+      "id": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+      "directory": "cylinder_translating_added_mass",
+      "benchmark_id": "tensorbench.bem.cylinder_translating_added_mass",
+      "name": "Translating circular cylinder added mass per unit span (2-D, unbounded fluid, 64 panels)",
+      "anchor": {
+        "anchor_id": "W1-AG-02B",
+        "agenda_item": "AG-02-BEM-ADDED-MASS-CANON",
+        "case_id": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+        "target_repo": "TensorBEM"
+      },
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "added_mass_relative_error",
+        "added_mass_per_unit_span",
+        "symmetry_error",
+        "condition_number",
+        "max_relative_residual_l2",
+        "area_ratio",
+        "observed_error_order",
+        "crosscheck_relative_error",
+        "crosscheck_relative_gap_vs_primary",
+        "discrete_geometry_relative_error",
+        "sibling_wall_seconds"
+      ],
+      "spec": "cases/cylinder_translating_added_mass/spec.json"
     },
     {
       "id": "dtmb5415_fr028",
