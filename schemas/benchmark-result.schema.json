@@ -286,6 +286,11 @@
               "type": "number"
             },
             "minItems": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Scope qualifier for a declared multi-variant metric (one case dimension measured several times, e.g. one solver each). Metrics with the same name and different scopes are distinct measurements."
           }
         }
       }
@@ -427,6 +432,11 @@
                   "failed",
                   "not_measured"
                 ]
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Scope qualifier for a declared multi-variant metric (one case dimension measured several times, e.g. one solver each). Metrics with the same name and different scopes are distinct measurements."
               }
             }
           }
@@ -494,6 +504,10 @@
             },
             "better": {
               "type": "string"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
             }
           }
         },

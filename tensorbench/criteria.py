@@ -32,6 +32,27 @@ COMPARATORS: dict[str, Any] = {
 #: Aggregations allowed when collapsing repeated samples into one value.
 AGGREGATIONS = ("single_run", "mean", "median", "min", "max")
 
+#: Separator between a declared metric name and an optional ``scope`` qualifier.
+#: A scoped metric is one case dimension with several measured variants (for
+#: example one solver each); the benchmark owner names the scopes in the spec.
+QUALIFIER_SEPARATOR = "::"
+
+
+def metric_key(name: str, scope: Any = None) -> str:
+    """Flat-metrics lookup key: the bare name, or ``name::scope`` when scoped."""
+    text = str(name)
+    if scope is None or str(scope) == "":
+        return text
+    return f"{text}{QUALIFIER_SEPARATOR}{scope}"
+
+
+def split_metric_key(key: str) -> tuple[str, str | None]:
+    """Inverse of :func:`metric_key`; returns ``(name, scope_or_None)``."""
+    if QUALIFIER_SEPARATOR in key:
+        name, scope = key.split(QUALIFIER_SEPARATOR, 1)
+        return name, scope
+    return key, None
+
 
 def canonical_json(obj: Any) -> str:
     """Stable JSON text for hashing (sorted keys, no whitespace, UTF-8 safe)."""
@@ -67,7 +88,14 @@ def aggregate(samples: list[float], method: str) -> float:
 
 
 def metric_contracts(spec: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
-    """Declared metric contracts from ``spec.metrics`` keyed by metric name."""
+    """Declared metric contracts from ``spec.metrics`` keyed by metric name.
+
+    A contract may declare ``scopes``: a non-empty list of scope identifiers for
+    one case dimension measured several times (for example three solvers). Each
+    scope expands to a qualified contract keyed by ``name::scope`` that inherits
+    the base contract plus its own ``scope``. Contracts without ``scopes`` are
+    returned unchanged, so single-variant benchmarks keep the bare name.
+    """
     declared = spec.get("metrics") or []
     if not isinstance(declared, list):
         raise ValueError("spec.metrics must be an array")
@@ -75,7 +103,27 @@ def metric_contracts(spec: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
     for item in declared:
         if not isinstance(item, dict) or not item.get("name"):
             raise ValueError("each spec.metrics entry must be an object with a name")
-        out[str(item["name"])] = dict(item)
+        name = str(item["name"])
+        if name in out:
+            raise ValueError(f"duplicate metric name: {name!r}")
+        contract = dict(item)
+        scopes = contract.pop("scopes", None)
+        out[name] = contract
+        if scopes is None:
+            continue
+        if (
+            not isinstance(scopes, list)
+            or not scopes
+            or not all(isinstance(scope, str) and scope for scope in scopes)
+        ):
+            raise ValueError(f"spec.metrics[{name!r}].scopes must be a non-empty array of strings")
+        if len(set(scopes)) != len(scopes):
+            raise ValueError(f"spec.metrics[{name!r}].scopes contains duplicates")
+        for scope in scopes:
+            key = metric_key(name, scope)
+            variant = dict(contract)
+            variant["scope"] = scope
+            out[key] = variant
     return out
 
 
@@ -104,6 +152,7 @@ def evaluate_criteria(spec: Mapping[str, Any], metrics: Mapping[str, float]) -> 
         criterion_id = str(criterion.get("criterion_id") or f"criterion-{index + 1}")
         metric = criterion.get("metric")
         comparator = criterion.get("comparator")
+        scope = criterion.get("scope")
         if not metric:
             raise ValueError(f"{criterion_id}: 'metric' is required")
         if comparator not in COMPARATORS:
@@ -111,6 +160,7 @@ def evaluate_criteria(spec: Mapping[str, Any], metrics: Mapping[str, float]) -> 
                 f"{criterion_id}: comparator must be one of {sorted(COMPARATORS)}"
             )
         threshold = _coerce_number(criterion.get("threshold"), f"{criterion_id}.threshold")
+        key = metric_key(metric, scope)
 
         record: dict[str, Any] = {
             "criterion_id": criterion_id,
@@ -120,11 +170,13 @@ def evaluate_criteria(spec: Mapping[str, Any], metrics: Mapping[str, float]) -> 
             "unit": str(criterion.get("unit", "")),
             "rationale": str(criterion.get("rationale", "")),
         }
-        if metric not in metrics:
+        if scope is not None and str(scope) != "":
+            record["scope"] = str(scope)
+        if key not in metrics:
             record.update({"value": None, "passed": None, "state": "not_measured"})
             results.append(record)
             continue
-        value = _coerce_number(metrics[metric], f"metric {metric!r}")
+        value = _coerce_number(metrics[key], f"metric {key!r}")
         passed = bool(COMPARATORS[comparator](value, threshold))
         record.update({"value": value, "passed": passed, "state": "passed" if passed else "failed"})
         results.append(record)
@@ -167,24 +219,44 @@ def compute_score(
     passed = int(acceptance.get("criteria_passed") or 0)
     status = acceptance.get("status")
 
+    contracts = metric_contracts(spec)
     primary_name = (spec.get("workload") or {}).get("primary_metric")
     if not primary_name:
-        contracts = metric_contracts(spec)
         for name, contract in contracts.items():
-            if contract.get("better") in ("higher", "lower") and name != "wall_time":
+            if (
+                QUALIFIER_SEPARATOR not in name
+                and contract.get("better") in ("higher", "lower")
+                and name != "wall_time"
+            ):
                 primary_name = name
                 break
     primary: dict[str, Any] | None = None
     if primary_name:
-        contract = metric_contracts(spec).get(primary_name, {})
+        contract = contracts.get(primary_name, {})
+        resolved = primary_name
         value = metrics.get(primary_name)
+        if value is None:
+            # A scoped primary metric reports one value per scope; the primary
+            # value is the worst reported scope in the declared better direction.
+            variants = sorted(
+                (key, number)
+                for key, number in metrics.items()
+                if key.startswith(f"{primary_name}{QUALIFIER_SEPARATOR}")
+            )
+            if variants:
+                pick = min if contract.get("better") == "higher" else max
+                resolved, value = pick(variants, key=lambda item: item[1])
+                contract = contracts.get(resolved, contract)
         if value is not None:
+            primary_name_resolved, primary_scope = split_metric_key(resolved)
             primary = {
-                "name": primary_name,
+                "name": primary_name_resolved,
                 "value": float(value),
                 "unit": str(contract.get("unit", "")),
                 "better": str(contract.get("better", "informational")),
             }
+            if primary_scope is not None:
+                primary["scope"] = primary_scope
 
     return {
         "kind": "criteria_pass_ratio",
@@ -196,6 +268,8 @@ def compute_score(
         "method": (
             "value = criteria_passed / criteria_total (null when no criteria are declared). "
             "Primary metric is the declared workload.primary_metric, otherwise the first "
-            "declared metric with a better-direction."
+            "declared metric with a better-direction. When that metric is declared with "
+            "scopes, the primary value is the worst reported scope in the declared "
+            "better direction."
         ),
     }
