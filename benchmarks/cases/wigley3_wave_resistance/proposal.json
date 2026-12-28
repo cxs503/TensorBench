@@ -1,0 +1,166 @@
+{
+  "schema": "tensorbench-case-proposal/v1",
+  "code": "BEM-WIGLEY3-WAVE-RESISTANCE",
+  "title": "Wigley III wave resistance against the Michell thin-ship far-field (Kochin) integral",
+  "repo": "TensorBench",
+  "case_dir": "benchmarks/cases/wigley3_wave_resistance",
+  "benchmark_id": "tensorbench.bem.wigley3_wave_resistance",
+  "physics": "Forward-speed wave resistance of the Wigley III parabolic hull graded against the Michell (1898) thin-ship far-field integral in Kochin wave-angle form. The reference is a published analytic integral evaluated by code, not an experimental measurement.",
+  "params": {
+    "hull": {
+      "L": 3.0,
+      "B": 0.3,
+      "T": 0.1875
+    },
+    "Cb": 0.4444444444444445,
+    "wetted_area_m2": 1.3391156794462007,
+    "fluid": {
+      "rho": 1025.0,
+      "g": 9.80665
+    },
+    "froude_numbers": [
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45
+    ],
+    "reference_theta_form_levels": [
+      [
+        75,
+        8
+      ],
+      [
+        150,
+        8
+      ],
+      [
+        300,
+        8
+      ],
+      [
+        600,
+        8
+      ],
+      [
+        1200,
+        8
+      ]
+    ],
+    "production_kochin_n_quad": 256,
+    "panel_levels": [
+      200,
+      800,
+      3200,
+      12800
+    ],
+    "lambda_max_production": 200.0
+  },
+  "ref": {
+    "kind": "published-analytic-form",
+    "method": "Michell (1898) far field in the wave-angle form, closed-form Wigley amplitude, graded composite Gauss in theta (tensorbem.thin_ship_michell.wave_resistance_theta_form)",
+    "formula": "Rw = (4 rho g^2/(pi U^2)) int_0^{pi/2} sec^3(theta)|A(theta)|^2 dtheta",
+    "values": [
+      {
+        "froude_number": 0.2,
+        "Rw_reference_N": 0.7168235537456323,
+        "Cw_reference_LT": 0.0021129730069705554,
+        "Cw_reference_wetted": 0.0008875613471365434
+      },
+      {
+        "froude_number": 0.25,
+        "Rw_reference_N": 1.342588332526817,
+        "Cw_reference_LT": 0.002532821153014236,
+        "Cw_reference_wetted": 0.0010639199588490412
+      },
+      {
+        "froude_number": 0.3,
+        "Rw_reference_N": 3.8917804197511754,
+        "Cw_reference_LT": 0.005098559507130392,
+        "Cw_reference_wetted": 0.0021416668976252293
+      },
+      {
+        "froude_number": 0.35,
+        "Rw_reference_N": 3.0865796854212073,
+        "Cw_reference_LT": 0.0029708660990554127,
+        "Cw_reference_wetted": 0.0012479221969903063
+      },
+      {
+        "froude_number": 0.4,
+        "Rw_reference_N": 8.832036025293156,
+        "Cw_reference_LT": 0.006508524176040881,
+        "Cw_reference_wetted": 0.002733927251555327
+      },
+      {
+        "froude_number": 0.45,
+        "Rw_reference_N": 16.98526388784892,
+        "Cw_reference_LT": 0.009889832682806167,
+        "Cw_reference_wetted": 0.004154257148552763
+      }
+    ],
+    "source": "TensorBEM docs/CASE-BEM-WIGLEY3-WAVE-RES.md and benchmarks/verified/case_bem_wigley3_wave_res/results.json (upstream revision b3fe88706ab9); Michell, J.H. (1898) The wave resistance of a ship, Phil. Mag. 45(5) 106-123 (far-field integral, sec^3 theta weight); Tuck, E.O. (1989) The wave resistance formula of J.H. Michell (1898) ..., J. Austral. Math. Soc. Ser. B 30, 426-445 (Kochin form, Wigley test body)",
+    "zero_hand_copy": "no reference number is typed in: every value is computed by the theta form from the closed-form amplitude and stored in this artifact",
+    "normalisation": {
+      "Cw_LT": "Rw / (0.5 rho U^2 L T) -- the area used by the repository's Wigley drivers",
+      "Cw_wetted": "Rw / (0.5 rho U^2 S_w), S_w from wigley_hydrostatics.wigley_wetted_area_reference",
+      "S_w": 1.3391156794462007,
+      "L_T": 0.5625
+    },
+    "convention": "both sides of the centreplane sheet (|H|^2 carries the factor 4 of the one-side amplitude |A|^2). A one-side convention scales Rw by 1/4 in *both* routes, so the 5% criterion is convention-invariant while the quoted absolute Cw is not; see docs/michell_unit_arbitration.md section 6 ('Sides convention').",
+    "withheld": {
+      "table_status": {
+        "status": "WITHHELD",
+        "reason": "a tabulated Wigley Cw(Fr) (ITTC / towing tank / printed Michell table) with page citation, stated L/B/T and stated Cw reference area is not available offline in this work tree, and network egress is blocked; not reconstructed from memory",
+        "required_artifact": "table page + exact L/B/T + Cw reference area, transcribed by a script that re-reads the source file (zero hand-copy)"
+      },
+      "absolute_scale": {
+        "status": "WITHHELD",
+        "reason": "no experimental / first-principles Wigley Cw ships with this work tree, so the absolute scale is only fixed relative to the theta form of tensorbem.thin_ship_michell",
+        "pointer": "docs/michell_unit_arbitration.md section 6"
+      }
+    }
+  },
+  "rel_tol": 0.05,
+  "comparator": "rel_error<=",
+  "comparator_metric": "kochin_vs_reference_max_rel_error",
+  "geometry_gate": {
+    "criterion": "geometry_gate_max_rel_error <= 1e-12",
+    "quantities": [
+      "Cb",
+      "L_over_B",
+      "B_over_T",
+      "displaced_volume"
+    ],
+    "sibling_measured": 1.3877787807814457e-16
+  },
+  "suggested_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.case_wigley3_wave_resistance --output benchmarks/verified/case_bem_wigley3_wave_res",
+  "suggested_tensorbench_command": "python3 -m tensorbench run --spec benchmarks/cases/wigley3_wave_resistance/spec.json --output tensorbench-runs/wigley3_wave_resistance",
+  "parent": {
+    "case_id": "CASE-BEM-WIGLEY3-WAVE-RES",
+    "repo": "TensorBEM",
+    "revision": "b3fe88706ab9",
+    "note": "promoted from the verified sibling case; no new physics is derived here"
+  },
+  "related": [
+    {
+      "code": "BEM-WAVE-FLUME",
+      "repo": "TensorBEM",
+      "phase": "parked",
+      "relation": "different physics: numerical wave flume, not the thin-ship far-field wave resistance"
+    },
+    {
+      "code": "CAD-WIGLEY-HYDRO-LADDER",
+      "repo": "TensorCAD",
+      "phase": "parked",
+      "relation": "different physics: Wigley hull geometry/hydrostatics series, no wave resistance"
+    }
+  ],
+  "evidence": {
+    "tensorbench_result": "benchmarks/cases/wigley3_wave_resistance/result.json",
+    "reference_artifact": "benchmarks/cases/wigley3_wave_resistance/reference_artifact.json",
+    "report": "docs/research/REPORT_W1-AG-08.md"
+  },
+  "status": "proposed",
+  "notes": "Ledger gap entry: the Wigley III wave-resistance case exists in TensorBEM and passes its own 5% criterion, but no TensorBench/ledger entry existed for it. Suggest registering the code BEM-WIGLEY3-WAVE-RESISTANCE with repo=TensorBench, rel_tol=0.05 and the reference above. Two Cw area normalisations are quoted (L*T and wetted S_w); any cited Cw must name one."
+}

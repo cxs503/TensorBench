@@ -1,0 +1,334 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.bem.wigley3_wave_resistance",
+    "name": "Wigley III wave resistance against Michell thin-ship theory",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Promoted sibling case: the verified TensorBEM wave-resistance case CASE-BEM-WIGLEY3-WAVE-RES (Wigley III parabolic hull, Michell/Kochin far-field reference) executed end-to-end through its one-command reproduction and graded with the same 5% relative-error criterion and the Cb/L/B geometry gate. Michell theory is an analytic thin-ship reference, not an experimental validation.",
+    "status": "experimental"
+  },
+  "workload": {
+    "workload_id": "tensorbem_wigley3_wave_resistance",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/cases/wigley3_wave_resistance/run_case.py",
+      "--sibling-output",
+      "tensorbench-runs/wigley3_wave_resistance/sibling_case",
+      "--metrics",
+      "tensorbench-runs/wigley3_wave_resistance/metrics.json",
+      "--artifact",
+      "benchmarks/cases/wigley3_wave_resistance/reference_artifact.json"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "tensorbench-runs/wigley3_wave_resistance/metrics.json"
+    },
+    "configuration": {
+      "case": "Wigley III parabolic hull",
+      "scale": "model",
+      "hull": {
+        "L_m": 3.0,
+        "B_m": 0.3,
+        "T_m": 0.1875,
+        "Cb": 0.4444444444444444
+      },
+      "fluid": {
+        "rho_kg_m3": 1025.0,
+        "g_m_s2": 9.80665
+      },
+      "froude_numbers": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45
+      ],
+      "upstream": {
+        "repo": "TensorBEM",
+        "ref": "main",
+        "module": "tensorbem.benchmarks.case_wigley3_wave_resistance",
+        "one_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.case_wigley3_wave_resistance --output <dir>",
+        "documented_wall_seconds": 92,
+        "checkout_discovery": [
+          "--tensorbem-repo",
+          "$TENSORBEM_REPO",
+          "$TENSORBEM_SRC",
+          "sibling directory TensorBEM next to this repository"
+        ]
+      },
+      "reference": {
+        "method": "Michell (1898) far-field integral in the wave-angle form, closed-form Wigley Kochin amplitude, graded composite Gauss in theta",
+        "formula": "Rw = (4 rho g^2/(pi U^2)) int_0^{pi/2} sec^3(theta) |A(theta)|^2 dtheta",
+        "theta_form_levels": [
+          [
+            75,
+            8
+          ],
+          [
+            150,
+            8
+          ],
+          [
+            300,
+            8
+          ],
+          [
+            600,
+            8
+          ],
+          [
+            1200,
+            8
+          ]
+        ],
+        "kind": "published-analytic-form"
+      },
+      "cw_normalisation": {
+        "Cw_LT": "Rw / (0.5 rho U^2 L T) -- the area used by the repository's Wigley drivers",
+        "Cw_wetted": "Rw / (0.5 rho U^2 S_w), S_w from wigley_hydrostatics.wigley_wetted_area_reference",
+        "S_w_m2": 1.3391156794462007,
+        "L_T_m2": 0.5625,
+        "convention": "both sides of the centreplane sheet (|H|^2 carries the factor 4 of the one-side amplitude |A|^2). A one-side convention scales Rw by 1/4 in *both* routes, so the 5% criterion is convention-invariant while the quoted absolute Cw is not; see docs/michell_unit_arbitration.md section 6 ('Sides convention')."
+      },
+      "withheld_markers": {
+        "table_status": {
+          "status": "WITHHELD",
+          "reason": "a tabulated Wigley Cw(Fr) (ITTC / towing tank / printed Michell table) with page citation, stated L/B/T and stated Cw reference area is not available offline in this work tree, and network egress is blocked; not reconstructed from memory"
+        },
+        "absolute_scale": {
+          "status": "WITHHELD",
+          "reason": "no experimental / first-principles Wigley Cw ships with this work tree, so the absolute scale is only fixed relative to the theta form of tensorbem.thin_ship_michell"
+        },
+        "note": "Michell is a thin-ship analytic reference; this benchmark is not an experimental validation"
+      }
+    },
+    "primary_metric": "kochin_vs_reference_max_rel_error",
+    "precision": "double (IEEE-754 binary64)"
+  },
+  "metrics": [
+    {
+      "name": "geometry_gate_max_rel_error",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max relative error over the Cb / L/B / B/T / displaced-volume geometry rows of the sibling artifact",
+      "description": "Geometry gate of the Wigley III parabolic hull (Cb=4/9, L/B=10, B/T=1.6); must pass before any resistance number is read"
+    },
+    {
+      "name": "kochin_vs_reference_max_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_kochin - Rw_reference| / Rw_reference",
+      "description": "Worst relative error of the production canonical-spectrum Kochin route against the Michell far-field (theta-form) reference"
+    },
+    {
+      "name": "panels_finest_vs_reference_max_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_panels_finest - Rw_reference| / Rw_reference",
+      "description": "Worst relative error of the finest centreplane-panel (12800 panels) route against the same reference"
+    },
+    {
+      "name": "panels_800_vs_reference_max_rel_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_panels_800 - Rw_reference| / Rw_reference",
+      "description": "Worst relative error of the 800-panel centreplane-panel route against the same reference"
+    },
+    {
+      "name": "reference_quadrature_gci",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over Froude numbers of the Roache GCI of the finest three theta-form quadrature levels",
+      "description": "Quadrature convergence of the Michell far-field reference itself"
+    },
+    {
+      "name": "panels_gci",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max over Froude numbers of the Roache GCI of the finest three centreplane-panel levels",
+      "description": "Grid convergence index of the panel route"
+    },
+    {
+      "name": "panels_finest_panel_count",
+      "unit": "panels",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "reported panel_count of the finest centreplane-panel level",
+      "description": "Panel count of the finest centreplane-panel level of the sibling sweep"
+    },
+    {
+      "name": "sibling_wall_seconds",
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "wall_seconds field written by the sibling TensorBEM case module",
+      "description": "Wall time reported by the sibling case itself (excludes interpreter start-up)"
+    },
+    {
+      "name": "Cw_LT_Fr0.20",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.20, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_LT_Fr0.25",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.25, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_LT_Fr0.30",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.30, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_LT_Fr0.35",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.35, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_LT_Fr0.40",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.40, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_LT_Fr0.45",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.45, L*T (L times draft) displacement-area convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.20",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.20, wetted-surface-area (S_w) convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.25",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.25, wetted-surface-area (S_w) convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.30",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.30, wetted-surface-area (S_w) convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.35",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.35, wetted-surface-area (S_w) convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.40",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.40, wetted-surface-area (S_w) convention"
+    },
+    {
+      "name": "Cw_wetted_Fr0.45",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route",
+      "description": "Wave-resistance coefficient at Fr=0.45, wetted-surface-area (S_w) convention"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "geometry_gate_cb_l_b",
+        "metric": "geometry_gate_max_rel_error",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "Geometry gate comes first: Cb / L-over-B / B-over-T / displaced volume of the Wigley III hull must match the closed-form values before any resistance number is read (sibling tolerance 1e-12)."
+      },
+      {
+        "criterion_id": "kochin_vs_mitchell_far_field_le_5pct",
+        "metric": "kochin_vs_reference_max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.05,
+        "unit": "dimensionless",
+        "rationale": "Sibling criterion resistance_rel_error: worst relative error of the production Kochin route against the Michell far-field reference must stay within 5%."
+      },
+      {
+        "criterion_id": "panels_finest_vs_mitchell_far_field_le_5pct",
+        "metric": "panels_finest_vs_reference_max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.05,
+        "unit": "dimensionless",
+        "rationale": "Same 5% band for the discretised centreplane-panel route at its finest level."
+      },
+      {
+        "criterion_id": "reference_quadrature_gci",
+        "metric": "reference_quadrature_gci",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "rationale": "The Michell reference must itself be quadrature-converged below 0.1% (sibling criterion reference_quadrature_gci)."
+      }
+    ],
+    "reference": {
+      "source": "TensorBEM docs/CASE-BEM-WIGLEY3-WAVE-RES.md; Michell, J.H. (1898) The wave resistance of a ship, Phil. Mag. 45(5) 106-123; Tuck, E.O. (1989) J. Austral. Math. Soc. Ser. B 30, 426-445",
+      "kind": "published-analytic-form",
+      "tolerance": 0.05,
+      "tolerance_reason": "5% relative error of the wave resistance Rw against the Michell far-field integral",
+      "sibling_artifact_kochin_max_rel_error": 0.0003673183178383015,
+      "sibling_artifact_panels_finest_max_rel_error": 0.00017214349510528675,
+      "sibling_documented_wall_seconds": 92,
+      "cw_area_convention": "Two normalisations are quoted and both must be named when citing a Cw: Cw_LT = Rw / (0.5 rho U^2 L T) with L*T = 0.5625 m^2 (the repository's Wigley drivers) and Cw_wetted = Rw / (0.5 rho U^2 S_w) with S_w = 1.3391156794462007 m^2.",
+      "validation_status": "Michell thin-ship theory is an analytic reference, not an experimental validation; a tabulated Wigley Cw(Fr) table and the absolute magnitude are WITHHELD in the sibling case (markers copied verbatim from TensorBEM CASE-BEM-WIGLEY3-WAVE-RES)."
+    }
+  },
+  "execution": {
+    "timeout_seconds": 1800,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}
