@@ -1,0 +1,520 @@
+{
+  "schema": "tensorbench.research-agenda/2026-12",
+  "anchor": "VISION-A1",
+  "generated": "2026-12-28",
+  "notes": "Falsifiable hypothesis list, not a commitment. Ranked by expected value / cost. Every benchmark_anchor.case_id either exists under benchmarks/cases/ (type=dev) or is proposed as a new case (type=add_case) with a declared reference source. Numbers are traceable to repository files; unverified items are listed in VISION_2026-12.md section 6.",
+  "items": [
+    {
+      "id": "AG-01-RESISTANCE-HONEST-TOL",
+      "rank": 1,
+      "title_zh": "把三个船体阻力案例的容差收到 15% 硬线，并把 Cw 从命令行常量改为可追溯计算",
+      "title_en": "Tighten the three hull-resistance cases to a 15% tolerance and replace the constant Cw argument with a computed, traceable wave-resistance term",
+      "hypothesis": "当前三个阻力案例在容差阈值为实验值 +27%/+32%（spec 的 acceptance.criteria）上前提通过，而同一份仓内文档把误差 +25.8%/+24.7%/+10.8% 记为经验方法固有误差（docs/EXTERNAL_ANCHORS.md#Error Analysis）。可证伪陈述：在把 acceptance 阈值收紧为相对误差 <=15% 且把 Cw 由命令行常量改为由几何与航速计算并记录来源之后，suboff/dtmb5415/kvlcc2 三个案例的 Ct 相对误差仍能 <=15%；若收紧后任一案例超过 15%，则该案例记为 honest-FAIL 并保留收紧提交。",
+      "type": "dev",
+      "target_repo": "TensorBench",
+      "benchmark_anchor": {
+        "case_id": "suboff",
+        "metric": "Ct",
+        "reference_value": 0.00315,
+        "tolerance": 0.15,
+        "comparator": "rel_error<=",
+        "source": "benchmarks/cases/suboff/spec.json#acceptance.reference (Ct_exp=0.00315, Fr=0.2; Huang, Groves & Gertler, DTRC-92/001, 1992) and docs/EXTERNAL_ANCHORS.md#SUBOFF"
+      },
+      "baseline": {
+        "metric": "Ct_rel_error_vs_exp",
+        "value": 0.2582,
+        "where": "python3 -m tensorbench run --spec benchmarks/cases/suboff/spec.json (2026-12-28) -> Ct=3.963203e-03 vs Ct_exp=3.15e-3 (rel 25.82%); dtmb5415 4.739565e-03 vs 3.80e-3 (24.73%); kvlcc2 4.541477e-03 vs 4.10e-3 (10.77%); docs/EXTERNAL_ANCHORS.md#Error Analysis lists +25.8%/+24.7%/+10.8%"
+      },
+      "expected_gain": "三个 hull 案例的通过口径从 +27%/+32% 的自证余量收敛到 <=15% 相对误差；Ct 误差指标在 suboff 上由 25.82% 推进到 <=15%（若能达成），不达成则得到一个合法 honest-FAIL 与可复用的失败记录；KPI-BENCH-10 通过算例口径（docs/m15124_kpi_bench10.md §③）从 1 向 3 推进的前提是误差门被收严而不是被放宽",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 1,
+        "wall_h": 4
+      },
+      "risk": "medium",
+      "difficulty": "easy",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/workloads/resistance_ittc78.py",
+          "benchmarks/cases/suboff/spec.json",
+          "benchmarks/cases/dtmb5415/spec.json",
+          "benchmarks/cases/kvlcc2/spec.json",
+          "benchmarks/cases/compare_results.py"
+        ],
+        "pr_title_en": "fix(bench): compute wave resistance and enforce a 15% tolerance on the three hull-resistance cases"
+      },
+      "acceptance": {
+        "pass": "三案例 Ct 相对误差均 <=0.15；spec 的 acceptance 阈值与 reference.tolerance_pct 一致且 <=15%；Cw 的计算路径有文档与单元测试；bash benchmarks/cases/repro.sh 复跑通过；若某案例 >0.15，则验收改为「阈值已收紧且该案例记录为 honest-FAIL」",
+        "fail": "阈值未收紧、或 Cw 仍以常量传入、或误差 >0.15 却仍判 passed、或 repro.sh 无法复现"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-02-BEM-ADDED-MASS-CANON",
+      "rank": 2,
+      "title_zh": "把平台台账中唯一通过的 BEM 圆柱附加质量算例收编为 benchmarks/cases 实例",
+      "title_en": "Bring the platform-verified BEM cylinder added-mass case into benchmarks/cases as a first-class TensorBench case",
+      "hypothesis": "docs/m15124_kpi_bench10.md §③ 记录的唯一 verified 算例 tensorbem.cylinder-added-mass（ref=3220.132469929538，got=3225.3250921803083，rel=0.0016125，tol=0.01，source=host_replay，mission 14624）可用 TensorBench runner 以新增 spec 在本仓复现，复现值与台账值相对差异 <=1e-3，且在容差 1% 内通过。",
+      "type": "add_case",
+      "target_repo": "TensorBEM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.bem.cylinder_added_mass",
+        "metric": "added_mass_per_unit_span",
+        "reference_value": 3220.132469929538,
+        "tolerance": 0.01,
+        "comparator": "rel_error<=",
+        "source": "docs/m15124_kpi_bench10.md §③ table row tensorbem.cylinder-added-mass (anchor GAP-derived, workload cylinder-translating-added-mass-64); analytic reference: potential-flow added mass of a circular cylinder per unit span m_a = rho*pi*a^2"
+      },
+      "baseline": {
+        "metric": "TensorBench_runner_records_for_case",
+        "value": 0,
+        "where": "benchmarks/cases/ contains only suboff, dtmb5415, kvlcc2 (dir listing); the verified record exists only in the platform ledger quoted by docs/m15124_kpi_bench10.md §③"
+      },
+      "expected_gain": "TensorBench 规范案例从 3 个（全部为经验公式）增加到 4 个，且首次包含一个独立求解器（TensorBEM）的实算案例；台账通过算例数 1 -> 2；为 GAP 锚点「从台账回仓」建立可复用模板",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 1,
+        "wall_h": 3
+      },
+      "risk": "low",
+      "difficulty": "easy",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorbem_cylinder_added_mass/spec.json",
+          "benchmarks/cases/tensorbem_cylinder_added_mass/README.md"
+        ],
+        "pr_title_en": "feat(bench): add the BEM cylinder added-mass case as a first-class TensorBench spec"
+      },
+      "acceptance": {
+        "pass": "新 spec 通过 tensorbench run 端到端执行并产出一条 result.json；added_mass_per_unit_span 与解析值 rho*pi*a^2 的相对误差 <=0.01；复现值与台账 3225.3250921803083 的相对差异 <=1e-3；无 mock 数据",
+        "fail": "案例依赖平台内部状态而无法在仓内复跑、或相对误差 >0.01、或复现值与台账差异 >1e-3 且未解释"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-03-FEM-WINKLER-HETENYI",
+      "rank": 3,
+      "title_zh": "新增 TensorFEM 弹性地基板 Hetényi 级数解算例（GAP-FEM-WINKLER）",
+      "title_en": "Add a TensorFEM elastic-foundation plate case against the Hetenyi series solution",
+      "hypothesis": "以 Hetényi 无限长/无限大弹性地基板闭式级数解为参考，TensorFEM 的 Winkler 地基板在网格加密下挠度相对误差 <=5% 且收敛阶可观测；TensorFEM 已存在参考报告（TensorFEM: docs/hetenyi_benchmark_report.md）但 TensorBench 尚无对应案例，补案例后该 GAP 锚点可由 pending 变为可判。",
+      "type": "add_case",
+      "target_repo": "TensorFEM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.fem.winkler_hetenyi_plate",
+        "metric": "plate_deflection_rel_error_vs_hetenyi",
+        "reference_value": null,
+        "reference_expr": "Hetenyi closed-form series solution of an infinite plate on an elastic (Winkler) foundation, as tabulated in TensorFEM: docs/hetenyi_benchmark_report.md and docs/GAP-FEM-WINKLER-moment-verification.md",
+        "tolerance": 0.05,
+        "comparator": "rel_error<=",
+        "source": "docs/m15124_kpi_bench10.md §③ gap table row GAP-FEM-WINKLER (Hetenyi elastic-foundation plate series solution, tolerance <5%); TensorFEM: docs/hetenyi_benchmark_report.md"
+      },
+      "baseline": {
+        "metric": "TensorBench_case_exists",
+        "value": 0,
+        "where": "benchmarks/cases/ has no TensorFEM case (dir listing); anchor status pending per docs/m15124_kpi_bench10.md §③"
+      },
+      "expected_gain": "TensorBench 首次拥有一个闭式解锚定的结构求解器案例；台账锚点 GAP-FEM-WINKLER 由 pending 进入可判；KPI-BENCH-10 通过算例数向 10 推进 1 条",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 2,
+        "wall_h": 6
+      },
+      "risk": "low",
+      "difficulty": "easy",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorfem_winkler_hetenyi/spec.json",
+          "benchmarks/cases/tensorfem_winkler_hetenyi/README.md",
+          "benchmarks/workloads/winkler_hetenyi.py"
+        ],
+        "pr_title_en": "feat(bench): add a TensorFEM Winkler plate case anchored on the Hetenyi series solution"
+      },
+      "acceptance": {
+        "pass": "spec 声明预注册容差 5%；TensorBench runner 端到端跑出 result.json；挠度（与弯矩，若给出）相对误差 <=0.05；参考级数解在 README 中给出可复算公式或工件路径",
+        "fail": "参考值以手抄数字给出而无复算路径、或相对误差 >0.05、或案例只能在兄弟仓内跑而无法由 TensorBench runner 驱动"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-04-LBM-SPHERE-DRAG",
+      "rank": 4,
+      "title_zh": "新增 TensorLBM 球绕流阻力系数算例（GAP-LBM-SPHERE）",
+      "title_en": "Add a TensorLBM sphere-drag case anchored on standard drag correlations",
+      "hypothesis": "在 8% 预注册容差下，TensorLBM 球绕流的稳态阻力系数 C_D 落在 Schiller-Naumann / Morsi-Alexander 关联式给出的带内；若不能落带，则暴露的是 LBM 边界条件或分辨率问题而非容差问题，可以按网格加密序列证伪。",
+      "type": "add_case",
+      "target_repo": "TensorLBM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.lbm.sphere_drag",
+        "metric": "sphere_drag_coefficient",
+        "reference_value": null,
+        "reference_expr": "Schiller-Naumann (Re<1000) / Morsi-Alexander (Re 0.1-5e4) sphere drag correlation C_D(Re), per docs/m15124_kpi_bench10.md §③ row GAP-LBM-SPHERE",
+        "tolerance": 0.08,
+        "comparator": "rel_error<=",
+        "source": "docs/m15124_kpi_bench10.md §③ gap table row GAP-LBM-SPHERE (sphere drag correlation C_D, tolerance <8%)"
+      },
+      "baseline": {
+        "metric": "TensorBench_case_exists",
+        "value": 0,
+        "where": "benchmarks/cases/ has no TensorLBM case (dir listing); anchor pending per docs/m15124_kpi_bench10.md §③"
+      },
+      "expected_gain": "TensorBench 首次拥有流场求解器（LBM）的阻力型案例；台账锚点 GAP-LBM-SPHERE 由 pending 进入可判；给出 LBM 首次到解墙钟基线供后续 GPU 迁移对照",
+      "cost_estimate": {
+        "gpu_h": 2,
+        "cpu_node_h": 4,
+        "wall_h": 8
+      },
+      "risk": "medium",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorlbm_sphere_drag/spec.json",
+          "benchmarks/cases/tensorlbm_sphere_drag/README.md",
+          "benchmarks/workloads/sphere_drag.py"
+        ],
+        "pr_title_en": "feat(bench): add a TensorLBM sphere-drag benchmark case with a predeclared 8% band"
+      },
+      "acceptance": {
+        "pass": "预注册容差 8% 写入 spec；案例产出 C_D、网格收敛序列与到解墙钟三列账（利用率/有效效率/浪费）；C_D 与关联式相对误差 <=0.08",
+        "fail": "只给单一网格结果而无收敛序列、或 C_D 偏差 >0.08 却未给出原因归因、或把 GPU 利用率当成绩效证据"
+      },
+      "prerequisites": [
+        "AG-09-DEVICE-ENV-CAPTURE 的设备与精度字段（若首跑在加速器上）"
+      ]
+    },
+    {
+      "id": "AG-05-ADNUM-PROMOTE",
+      "rank": 5,
+      "title_zh": "把 adnum_wave1 可微参考基准提升为 cases 级案例，预注册「同精度到解墙钟」判据",
+      "title_en": "Promote the adnum_wave1 differentiation reference into a first-class case with a predeclared equal-accuracy time-to-solution criterion",
+      "hypothesis": "benchmarks/reference/adnum_wave1 的测点可被封装为 benchmarks/cases 下带预注册判据的案例：在扩散算例 n=127, alpha=10 上，AD-JVP 中位墙钟 81.053 ms 相对归一化 FD-JVP 的 15.418 ms 为 5.257 倍（对解析 JVP 为 9.729 倍）；可证伪陈述：以「同精度到解墙钟比 <=2.0」为判据、改用解析稀疏 JVP 或降低 AD 路径开销后，该比值可降到 <=2.0，同时制造解误差保持在 7.36306e-05（n=127, alpha=10）量级不变。",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.reference.adnum_wave1",
+        "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+        "reference_value": 1.0,
+        "reference_expr": "equal-accuracy reference: both backends must reach RMS residual <1e-8 with the same frozen-coefficient sparse LU preconditioner; ratio 1.0 means no wall-clock penalty",
+        "tolerance": 1.0,
+        "comparator": "<=",
+        "source": "benchmarks/reference/adnum_wave1/README.md#Measured results (diffusion n=127 alpha=10 table) and #Reproduce (protocol: warm-up 1, five repeats, median)"
+      },
+      "baseline": {
+        "metric": "time_to_solution_ratio_ad_jvp_over_normalized_fd_jvp",
+        "value": 5.257,
+        "where": "benchmarks/reference/adnum_wave1/README.md#Measured results: AD-JVP 81.053 ms vs normalized FD-JVP h=1e-5 15.418 ms (ratio 5.257); AD-JVP vs explicit analytic JVP 81.053/8.331 = 9.729"
+      },
+      "expected_gain": "把「可微性」从文档参考变成可判的基准案例；到解墙钟比由 5.257 向 <=2.0 推进（或证伪）；同时为 TensorFEM/TensorFVM 的导数后端选择提供可引用的同精度墙钟证据",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 2,
+        "wall_h": 6
+      },
+      "risk": "medium",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/adnum_wave1/spec.json",
+          "benchmarks/cases/adnum_wave1/README.md"
+        ],
+        "pr_title_en": "feat(bench): promote the adnum_wave1 differentiation reference to a case-level benchmark"
+      },
+      "acceptance": {
+        "pass": "spec 预注册精度判据（RMS residual <1e-8）与墙钟比判据；runner 产出的中位墙钟比与 README 记录的 5.257 在重复测量散布内一致（相对偏差 <=10%）；后续优化提交使比值 <=2.0 且制造解误差量级不退化",
+        "fail": "未预注册判据、或只报迭代步数改善而不同时报墙钟、或精度判据被放松"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-06-DEM-DIRECT-SHEAR",
+      "rank": 6,
+      "title_zh": "新增 TensorDEM 直剪摩擦标定算例（GAP-DEM-FRICTION）",
+      "title_en": "Add a TensorDEM direct-shear friction calibration case with a predeclared 10% band",
+      "hypothesis": "TensorDEM 的颗粒直剪模拟能在 <=10% 容差内把宏观摩擦系数标定到目标值，且标定结论在粒径/接触刚度扰动下稳定；当前 TensorBench 无 DEM 案例，锚点 GAP-DEM-FRICTION 仍为 pending。",
+      "type": "add_case",
+      "target_repo": "TensorDEM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.dem.direct_shear_mu",
+        "metric": "shear_strength_friction_coefficient_mu",
+        "reference_value": null,
+        "reference_expr": "prescribed target friction coefficient of the direct-shear calibration with the Mohr-Coulomb envelope, per docs/m15124_kpi_bench10.md §③ row GAP-DEM-FRICTION and TensorDEM: docs/CASE-DEM-BIAXIAL-FRICTION.md",
+        "tolerance": 0.1,
+        "comparator": "rel_error<=",
+        "source": "docs/m15124_kpi_bench10.md §③ gap table row GAP-DEM-FRICTION (direct-shear calibration of mu, tolerance <10%)"
+      },
+      "baseline": {
+        "metric": "TensorBench_case_exists",
+        "value": 0,
+        "where": "benchmarks/cases/ has no TensorDEM case (dir listing); anchor pending per docs/m15124_kpi_bench10.md §③"
+      },
+      "expected_gain": "把 DEM 的标定类锚点变成可判案例；给出 DEM 案例的成本基线（颗粒数与机时）供后续大规模 DEM 排程；台账通过算例数再 +1",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 4,
+        "wall_h": 8
+      },
+      "risk": "medium",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensordem_direct_shear/spec.json",
+          "benchmarks/cases/tensordem_direct_shear/README.md"
+        ],
+        "pr_title_en": "feat(bench): add a TensorDEM direct-shear friction calibration case"
+      },
+      "acceptance": {
+        "pass": "μ 标定相对误差 <=0.10；给出至少 2 组扰动（粒径或接触刚度）下的稳定性结果；预注册重复次数与随机种子",
+        "fail": "单次随机种子结果、或把目标值直接写入输入回显（自证）、或误差 >0.10 仍判通过"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-07-FVM-VOF-TWOPHASE",
+      "rank": 7,
+      "title_zh": "新增 TensorFVM 两相 VOF 验证算例（Zalesak 旋转盘 + Hysing 上升气泡，GAP-FVM-TWOPHASE）",
+      "title_en": "Add the TensorFVM two-phase VOF verification case (Zalesak slotted disk plus Hysing rising bubble)",
+      "hypothesis": "TensorFVM 的两相 VOF 路径在预注册容差内通过两个经典验证：Zalesak 刚体旋转守恒（形状误差界）与 Hysing 基准的终端上升速度相对误差 <=10%；TensorFVM 仓内已有这些算例的文档（TensorFVM: docs/HYSING_INTEGRATION_REPORT.md, docs/GAP-FVM-TWOPHASE）但 TensorBench 尚无可判案例。",
+      "type": "add_case",
+      "target_repo": "TensorFVM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.fvm.vof_twophase_hysing",
+        "metric": "terminal_rise_velocity",
+        "reference_value": null,
+        "reference_expr": "Hysing et al. (2009) benchmark terminal rise velocity for the rising bubble, as reproduced in TensorFVM: docs/HYSING_INTEGRATION_REPORT.md; Zalesak slotted-disk shape error from TensorFVM: docs/GAP-FVM-TWOPHASE",
+        "tolerance": 0.1,
+        "comparator": "rel_error<=",
+        "source": "docs/m15124_kpi_bench10.md §③ gap table row GAP-FVM-TWOPHASE (Zalesak rotating slotted disk + Hysing bubble, terminal velocity <10%)"
+      },
+      "baseline": {
+        "metric": "TensorBench_case_exists",
+        "value": 0,
+        "where": "benchmarks/cases/ has no TensorFVM case (dir listing); anchor pending per docs/m15124_kpi_bench10.md §③"
+      },
+      "expected_gain": "拿到第一个两相流求解器案例与到解墙钟基线；台账锚点 GAP-FVM-TWOPHASE 由 pending 进入可判；为 VOF/AMR 规模化议题提供入口",
+      "cost_estimate": {
+        "gpu_h": 2,
+        "cpu_node_h": 8,
+        "wall_h": 12
+      },
+      "risk": "medium",
+      "difficulty": "hard",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorfvm_vof_twophase/spec.json",
+          "benchmarks/cases/tensorfvm_vof_twophase/README.md"
+        ],
+        "pr_title_en": "feat(bench): add the TensorFVM VOF two-phase verification case (Zalesak + Hysing)"
+      },
+      "acceptance": {
+        "pass": "两个子验证均有预注册判据并通过（终端速度相对误差 <=0.10；界面守恒指标达到预注册界）；记录网格分辨率与到解墙钟；参考值来自可复算的仓内工件",
+        "fail": "只跑 Zalesak 不跑 Hysing、或参考值来自不可复算的手抄表、或界面守恒判据缺失"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-08-BEM-WIGLEY-MICHELL",
+      "rank": 8,
+      "title_zh": "把 TensorBEM Wigley III 兴波阻力算例（vs Michell 薄船理论）纳入 TensorBench 规范案例",
+      "title_en": "Bring the TensorBEM Wigley III wave-resistance case (against Michell thin-ship theory) into benchmarks/cases",
+      "hypothesis": "TensorBEM 仓内已通过判据的 Wigley III 兴波阻力算例（kochin 路线对 Michell 远场参考的最大相对误差 3.673e-04，面元最细 1.721e-04，几何门 Cb/L/B 先过，本机 92 s）可在 TensorBench runner 上以同一判据（<=5%）端到端复现，且结果对表面网格加密保持单调收敛。",
+      "type": "add_case",
+      "target_repo": "TensorBEM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.bem.wigley3_wave_resistance",
+        "metric": "wave_resistance_coefficient_Cw",
+        "reference_value": null,
+        "reference_expr": "Michell thin-ship far-field (Kochin) wave-resistance integral for the Wigley III hull (L=3.0 m, B=0.3 m, T=0.1875 m, Cb=4/9), as computed in TensorBEM: docs/CASE-BEM-WIGLEY3-WAVE-RES.md",
+        "tolerance": 0.05,
+        "comparator": "rel_error<=",
+        "source": "TensorBEM: docs/CASE-BEM-WIGLEY3-WAVE-RES.md§0 (criteria: ref vs got relative error <5%, Cb/L/B geometry gate, reference numerical convergence <1e-3)"
+      },
+      "baseline": {
+        "metric": "michell_far_field_rel_error_kochin_route",
+        "value": 0.0003673,
+        "where": "TensorBEM: docs/CASE-BEM-WIGLEY3-WAVE-RES.md§0 (kochin canonical spectral pair 3.673e-04; 800-panel center-plane 3.622e-03; finest 12800 panels 1.721e-04; local runtime 92 s)"
+      },
+      "expected_gain": "TensorBench 获得兴波阻力（势流类）案例；台账通过算例数再 +1；给出势流案例的到解墙钟基线（92 s 量级）供多核/加速器迁移对照",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 2,
+        "wall_h": 6
+      },
+      "risk": "low",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorbem_wigley3/spec.json",
+          "benchmarks/cases/tensorbem_wigley3/README.md"
+        ],
+        "pr_title_en": "feat(bench): add the TensorBEM Wigley III wave-resistance case anchored on Michell theory"
+      },
+      "acceptance": {
+        "pass": "端到端复跑相对误差 <=0.05 且与 TensorBEM 仓内工件一致（差异有解释）；几何门 Cb/L/B 在案例内先过；明确记录绝对量级口径（Cw 归一化面积）与 WITHHELD 标记",
+        "fail": "把 Michell 形状误差当成实验验证宣称、或未标注 Cw 归一化面积约定、或相对误差 >0.05"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-09-DEVICE-ENV-CAPTURE",
+      "rank": 9,
+      "title_zh": "给 TensorBench runner 补加速器与精度环境采集，并在加速器上跑出第一条可比的 stencil2d5pt 记录",
+      "title_en": "Add accelerator and precision environment capture to the TensorBench runner and produce the first comparable stencil2d5pt record on an accelerator",
+      "hypothesis": "docs/BENCHMARK_SPEC.md §5 要求记录 GPU 型号/数量/显存与精度模式，但 tensorbench/ 下无任何设备字段（grep gpu tensorbench/*.py 零命中；runner.py 仅记录 cpu_cores）；可证伪陈述：补齐设备与精度字段后，在同一参考工作负载 stencil2d5pt 上，加速器与 CPU 的记录具有相同 max_rel_error（1.737e-05，docs/EVALUATION_LOOP.md §4）且吞吐比值可复现（相对偏差 <=10%）。",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.reference.stencil2d5pt.device_portable",
+        "metric": "max_rel_error_vs_analytic",
+        "reference_value": 0.0,
+        "reference_expr": "analytic solution u = A exp(-2 alpha k^2 t) sin(kx) sin(ky) of benchmarks/reference/stencil2d5pt/stencil2d5pt.py; predeclared criterion max_rel_error <= 3.0e-3 (benchmarks/reference/stencil2d5pt/naive.benchmark.json#acceptance.criteria)",
+        "tolerance": 0.003,
+        "comparator": "abs_error<=",
+        "source": "benchmarks/reference/stencil2d5pt/naive.benchmark.json#acceptance.criteria (correctness-vs-analytic <= 3.0e-3, l2-vs-analytic <= 3.0e-3, mean-conservation <= 1e-9); docs/EVALUATION_LOOP.md §4 measured max_rel_error 1.737e-05"
+      },
+      "baseline": {
+        "metric": "device_fields_captured_in_runner",
+        "value": 0,
+        "where": "tensorbench/runner.py records cpu_cores only (runner.py:352); grep -c gpu tensorbench/*.py returns 0 for every module; docs/BENCHMARK_SPEC.md §5 requires GPU model/count/memory and precision mode"
+      },
+      "expected_gain": "把「可移植」从口号变成可判：首次产出 CPU 与加速器同规格的可比记录；同精度下的到解墙钟成为唯一性能口径；为后续所有 GPU 类议程条目提供统一记账",
+      "cost_estimate": {
+        "gpu_h": 4,
+        "cpu_node_h": 4,
+        "wall_h": 12
+      },
+      "risk": "medium",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "tensorbench/runner.py",
+          "benchmarks/reference/stencil2d5pt/naive.benchmark.json",
+          "benchmarks/reference/stencil2d5pt/stencil2d5pt.py",
+          "docs/BENCHMARK_SPEC.md"
+        ],
+        "pr_title_en": "feat(bench): capture accelerator and precision environment fields and record a device-portable stencil2d5pt run"
+      },
+      "acceptance": {
+        "pass": "result.json 中设备与精度字段齐全（型号/数量/显存/精度模式，未知字段按 §5 写 unknown 而非猜测）；CPU 与加速器两记录的判据均通过且 max_rel_error 一致；吞吐对比报告同精度到解墙钟与三列账",
+        "fail": "用峰值算力或 GPU 利用率替代到解墙钟、或设备字段缺失/猜测、或加速器结果精度与 CPU 不同却未披露"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    },
+    {
+      "id": "AG-10-LBM-SCALING-AMR",
+      "rank": 10,
+      "title_zh": "建立 TensorLBM 多节点弱扩展与 AMR 规模化的预注册基准（理想线性参考效率 1.0，容差 20%）",
+      "title_en": "Establish a predeclared weak-scaling and AMR benchmark for TensorLBM with ideal linear efficiency as reference",
+      "hypothesis": "在每节点工作量固定、节点数递增的弱扩展序列上，TensorLBM 的弱扩展效率在 2 节点处 >=0.80（参考值 = 理想线性 1.0，容差 20%）；若不能达到，则缺口在通信/AMR 负载均衡而非求解器本体，可进一步定位。该案例同时给出 AMR 开/关两种配置的同精度到解墙钟差。",
+      "type": "add_case",
+      "target_repo": "TensorLBM",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.lbm.weak_scaling_amr",
+        "metric": "weak_scaling_efficiency",
+        "reference_value": 1.0,
+        "reference_expr": "ideal linear weak-scaling efficiency (T_1 / T_N with constant work per node), predeclared tolerance 20% relative",
+        "tolerance": 0.2,
+        "comparator": ">=",
+        "source": "docs/BENCHMARK_SPEC.md#3 Metrics (scaling family: strong/weak scaling efficiency, parallel efficiency) and #8 Comparability (hardware differences disclosed, not controlled)"
+      },
+      "baseline": {
+        "metric": "predeclared_scaling_benchmark_exists",
+        "value": 0,
+        "where": "benchmarks/cases/ and benchmarks/reference/ contain no scaling benchmark (file listing); TensorLBM holds AMR code (TensorLBM: 396 py files mentioning octree/amr) but no TensorBench scaling case"
+      },
+      "expected_gain": "把「规模化（AMR、多节点）」维度从无基准变为可判；给出每节点机时与效率曲线，使后续多节点申请可被成本-效率论证；失败亦能定位通信/负载均衡缺口",
+      "cost_estimate": {
+        "gpu_h": 8,
+        "cpu_node_h": 24,
+        "wall_h": 16
+      },
+      "risk": "high",
+      "difficulty": "hard",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "benchmarks/cases/tensorlbm_scaling/spec.json",
+          "benchmarks/cases/tensorlbm_scaling/README.md"
+        ],
+        "pr_title_en": "feat(bench): add a predeclared TensorLBM weak-scaling and AMR benchmark"
+      },
+      "acceptance": {
+        "pass": "预注册弱扩展序列（每节点工作量、节点数、重复次数）与效率判据；记录每节点到解墙钟而不是聚合吞吐；硬件以泛称记录（如 608-core Armv9 CPU node with 16 NUMA domains，无站点信息）；2 节点效率 >=0.80 或如实记录未达标并归因",
+        "fail": "只报强扩展、或用聚合吞吐替代到解墙钟、或用合成填充保持每节点负载以凑效率"
+      },
+      "prerequisites": [
+        "AG-09-DEVICE-ENV-CAPTURE（设备与拓扑字段）"
+      ]
+    },
+    {
+      "id": "AG-11-AGENTBENCH-FIRST-RUN",
+      "rank": 11,
+      "title_zh": "用 agentbench 六个 pilot 任务跑出第一份非合成榜单，并预注册正确性判据（MMS 制造解与观测收敛阶）",
+      "title_en": "Run the six agentbench pilot tasks to produce the first non-synthetic leaderboard with predeclared correctness criteria",
+      "hypothesis": "agentbench/pilot.json 的六个任务（T1-L2-poisson-mms 等）在两个不同模型上各跑 2 次，能产出满足 leaderboard/README.md 规则（失败/超预算留在分母、Wilson 区间、任务区分度方差判据）的非合成榜单；其中 T1-L2-poisson-mms 的制造解为 u=sin(pi x)sin(pi y)+0.1 x y，五点格式观测收敛阶应在 2.0 的 10% 以内。现有 leaderboard/2026-12-20.* 自述为合成冒烟夹具（leaderboard/README.md）。",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "benchmark_anchor": {
+        "case_id": "tensorbench.agentbench.t1_poisson_mms",
+        "metric": "observed_convergence_order",
+        "reference_value": 2.0,
+        "reference_expr": "second-order five-point finite-difference scheme for -laplacian(u)=f with manufactured solution u=sin(pi*x)sin(pi*y)+0.1*x*y (agentbench/tasks/T1-L2-poisson-mms/task.json#prompt.visible)",
+        "tolerance": 0.1,
+        "comparator": "rel_error<=",
+        "source": "agentbench/tasks/T1-L2-poisson-mms/task.json (admissible_solution_classes: finite_difference_5point; evidence_required: result.json observed_orders); docs/AGENTBENCH.md §3-§5"
+      },
+      "baseline": {
+        "metric": "non_synthetic_leaderboard_rows",
+        "value": 0,
+        "where": "leaderboard/README.md ('The files dated 2026-12-20 are a synthetic smoke fixture, not a model ranking'); leaderboard/2026-12-20.json lists model-a/model-b synthetic strata"
+      },
+      "expected_gain": "把「agent 可开发性」从协议文档变成有 n 与置信区间的实测；为后续每个求解器开发单提供可比较的能力增量基线；任务区分度表可淘汰无区分度任务（variance<0.01 -> replace）",
+      "cost_estimate": {
+        "gpu_h": 0,
+        "cpu_node_h": 1,
+        "wall_h": 12
+      },
+      "risk": "medium",
+      "difficulty": "medium",
+      "deliverable": {
+        "type": "pr",
+        "files": [
+          "agentbench/pilot.json",
+          "leaderboard/YYYY-MM-DD.json",
+          "leaderboard/YYYY-MM-DD.md"
+        ],
+        "pr_title_en": "feat(agentbench): run the six pilot tasks and publish the first non-synthetic leaderboard"
+      },
+      "acceptance": {
+        "pass": "每任务每模型重复次数与预算按 docs/AGENTBENCH.md §5 声明；观测收敛阶相对误差 <=0.10 或如实记录；失败/超预算计入分母；prompt/grader 哈希不匹配任务列入 incomparable",
+        "fail": "只报通过样本、或删除失败尝试、或把合成夹具数字当榜单、或评分由被测模型自评"
+      },
+      "prerequisites": [
+        "none"
+      ]
+    }
+  ]
+}
