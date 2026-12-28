@@ -1,0 +1,3961 @@
+{
+  "generated": "2026-12-28T10:28:47+00:00",
+  "ledger_snapshot": "the platform benchmark-case ledger snapshot of 2026-12-28",
+  "note": "codes/repos/phases only; no ledger text copied into the repository",
+  "items": [
+    {
+      "id": "AG-01-RESISTANCE-HONEST-TOL",
+      "type": "dev",
+      "target_repo": "TensorBench",
+      "keywords": {
+        "strong": [
+          "suboff",
+          "dtmb",
+          "kvlcc",
+          "ittc-78",
+          "ittc78"
+        ],
+        "weak": [
+          "resistance",
+          "ship",
+          "hull",
+          "friction",
+          "wave-making"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "CAD-ITTC57-FRICTION-LINE",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "resistance",
+            "ship",
+            "friction"
+          ]
+        },
+        {
+          "code": "BEM-TANK-FREE-SURFACE-CORRECTION",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "ship",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-DAMAGE-BOX-GZ-ORACLE",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "ship",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-DTMB5415-PRINCIPALS",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "dtmb",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-S60-MESH-CLOSEDFORM-LADDER",
+          "repo": "TensorCAD",
+          "phase": "done",
+          "hits": [
+            "ship",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-SUBOFF-AFF8-UNION-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-SUBOFF-FULL-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-SUBOFF-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-SUBOFF-VOXEL-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-SUBOFF-WETTED",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-VOXEL-ELLIPSOID-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "suboff",
+            "hull"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-FRICTION-SWEEP",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "resistance",
+            "friction"
+          ]
+        },
+        {
+          "code": "TP-HULLGIRDER-LONGWAVE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "ship",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-VOXEL-TORUS-VOLUME",
+          "repo": "TensorCAD",
+          "phase": "done",
+          "hits": [
+            "suboff"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorBench",
+        "snapshot_time": "2026-12-28T13:59:22+08:00",
+        "matches": [],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-02-BEM-ADDED-MASS-CANON",
+      "type": "add_case",
+      "target_repo": "TensorBEM",
+      "keywords": {
+        "strong": [
+          "added-mass",
+          "added_mass"
+        ],
+        "weak": [
+          "cylinder",
+          "potential",
+          "translating",
+          "bem"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "BEM-CYL-FREE-SURFACE-ADDED",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential",
+            "translating",
+            "bem"
+          ]
+        },
+        {
+          "code": "TP-HULL-ADDED-2D",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-ACOUSTIC-RADIATING-CYL",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential",
+            "translating",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-CYL-RADIATION",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-CYL-SWAY-DEEP",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-CYL-RAD",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-CYL-RAD-SWAY",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FINITE-DEPTH-CYL-EXCITATION",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-MACCAMY-FUCHS-RAD",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-CA1-LOWFREQ",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-CYL-ANALYTIC",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-CYL-CA1",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-PBOX-R32",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-PBOX-R8",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-R8-LR16",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-CYL-ADDED-MASS",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-CYL-ADDED-MASS-CA1",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-ADDED-MASS-CA2",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-CM",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-OSCILLATORY-CYLINDER-INERTIA",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "TP-BEM-HEMISPHERE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "TP-ICE-FLUID-ADDED-SPH",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-CYL-DIPOLE",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-CYL-VORTEX",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "cylinder",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-CAUSALITY-KRAMERS-KRONIG",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-ELLIPSOID-ROTATION",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HASKIND-HEMISPHERE",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HEMISPHERE-PITCH",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HULME-HEMISPHERE-DAMP",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HULME-HEMISPHERE-LOWKA",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HULME-HEMISPHERE-RAD",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HULME-HEMISPHERE-RAD-DIFF",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-MACCAMY-FUCHS-FINITE-DEPTH",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-OBLATE-SPHEROID-ADDED-MASS",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-PROLATE-SPHEROID-ADDED-MASS",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "bem"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-BOX-R16",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-PBOX-R8-STOKES",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-ADDED-MASS-CA1",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-ADDED-MASS-CA1-R2",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "LBM-PBOX-R16-ADDED-MASS-R2",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "SPH-2D-WATER-ENTRY-CIRCLE",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "cylinder"
+          ]
+        },
+        {
+          "code": "SPH-SPHERE-ADDED-MASS-3D",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass",
+            "potential"
+          ]
+        },
+        {
+          "code": "TP-POTFLOW-CYL",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "cylinder",
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-ACOUSTIC-CYL",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-ACOUSTIC-IMPED-CYL",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-ACOUSTIC-POINT-SRC",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-2D-ACOUSTIC-SOFT-CYL",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-ACOUSTIC-TRANSLATING-SPHERE",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "translating",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-CONCENTRIC-SPHERE-CAP",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-CUBE-CAPACITANCE",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-DEAN-CYL-DIFF",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-EXTERIOR-HARMONIC-ELLIPSOID",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-CYL-DIFF",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-CYL-DIFF-CONV",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-CYL-DIFF-HIGHKA",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-FD-MF-MOMENT",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-JOUKOWSKI-LIFT",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-MF-CYL-DIFF-HIGHKA",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-OBLATE-SPHEROID-SPREADING",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-PROLATE-SPHEROID-CAPACITANCE",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-PROLATE-SPHEROID-SPREADING",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-ALLCOMP",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-CLOSED",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-CONV",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-DIAG",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-HIGHKA",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-REFINED",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-QTF-DRIFT-SWAY",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-SPHERE-SHELL-ELEC",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-SPHERE-UNIFORM-ELEC",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-SPHERE-UNIFORM-FIELD",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-TWO-CYL-DIFF-MULTIPOLE",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "bem"
+          ]
+        },
+        {
+          "code": "BEM-TWO-SPHERE-CAPACITANCE",
+          "repo": "TensorBEM",
+          "phase": "done",
+          "hits": [
+            "potential",
+            "bem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-HEAVE-DECAY",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "added-mass",
+            "added_mass"
+          ]
+        },
+        {
+          "code": "FVM-CYL-POTENTIAL-2D",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-ADDED-MASS-PBOX-R16",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "added-mass",
+            "added_mass"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-CM-STOKES-BETA100",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-INERTIA-CM2",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential"
+          ]
+        },
+        {
+          "code": "SPH-CYLINDER-POTENTIAL-2D",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "cylinder",
+            "potential"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorBEM",
+        "snapshot_time": "2026-12-28T16:59:27+08:00",
+        "matches": [
+          {
+            "code": "BEM-ACOUSTIC-TRANSLATING-SPHERE",
+            "hits": [
+              "translating",
+              "bem"
+            ]
+          },
+          {
+            "code": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+            "hits": [
+              "added-mass",
+              "added_mass",
+              "bem"
+            ]
+          },
+          {
+            "code": "BEM-OBLATE-SPHEROID-ADDED-MASS",
+            "hits": [
+              "added-mass",
+              "added_mass",
+              "bem"
+            ]
+          },
+          {
+            "code": "BEM-PROLATE-SPHEROID-ADDED-MASS",
+            "hits": [
+              "added-mass",
+              "added_mass",
+              "bem"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-03-FEM-WINKLER-HETENYI",
+      "type": "add_case",
+      "target_repo": "TensorFEM",
+      "keywords": {
+        "strong": [
+          "hetenyi",
+          "winkler"
+        ],
+        "weak": [
+          "plate",
+          "foundation",
+          "elastic",
+          "deflection"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "FEM-WINKLER-PLATE-KEI",
+          "repo": "TensorFEM",
+          "phase": "parked",
+          "hits": [
+            "hetenyi",
+            "winkler",
+            "plate",
+            "foundation",
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-PASTERNAK-POINT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "hetenyi",
+            "winkler",
+            "plate",
+            "foundation",
+            "deflection"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-WINKLER",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "winkler",
+            "plate",
+            "foundation",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-BOUSSINESQ-POINT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "foundation",
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-WINKLER-UNIF",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "winkler",
+            "plate",
+            "foundation",
+            "deflection"
+          ]
+        },
+        {
+          "code": "FEM-ICE-PLATE-FLEXURAL",
+          "repo": "TensorFEM",
+          "phase": "parked",
+          "hits": [
+            "winkler",
+            "plate",
+            "foundation"
+          ]
+        },
+        {
+          "code": "TP-ICE-PLATE-CIRC",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-PAGANO-CROSSPLY",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-WINKLER-BEAM-POINT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "hetenyi",
+            "winkler",
+            "foundation"
+          ]
+        },
+        {
+          "code": "BEM-FLEXURAL-GRAVITY",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "BEM-FLOE-SCATTERING",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "BEM-HYDROELASTIC-PANEL-ADDED-MASS",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-IMPACT-PLATE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-BENDING-MOMENT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-FLEXURAL-WAVE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R4-PLATEAU",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "TP-ADAPTIVE-COOK",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-BUCKLING-EULER",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "TP-CLAMPED-CIRC-PLATE",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-ELASTICA-BISSHOPP",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "elastic",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-FLEXWAVE-DISPERSION",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "TP-ICE-CRACK-SIF",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "TP-MINDLIN-THICK-PLATE",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-PANEL-CLAMPED-VK",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-PLATE-CLAMPED-SQUARE",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-PLATE-SSSS-DEFLECT",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-THERMAL-HOLE-KT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "elastic"
+          ]
+        },
+        {
+          "code": "TP-VONKARMAN-CAMP",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "plate",
+            "deflection"
+          ]
+        },
+        {
+          "code": "TP-WINKLER-BEAM-BUCKLE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "winkler",
+            "foundation"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorFEM",
+        "snapshot_time": "2026-12-27T15:21:03+08:00",
+        "matches": [
+          {
+            "code": "FEM-WINKLER-PLATE-KEI",
+            "hits": [
+              "winkler",
+              "plate"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-04-LBM-SPHERE-DRAG",
+      "type": "add_case",
+      "target_repo": "TensorLBM",
+      "keywords": {
+        "strong": [
+          "schiller",
+          "naumann",
+          "morsi",
+          "alexander"
+        ],
+        "weak": [
+          "sphere",
+          "drag",
+          "cd",
+          "lbm",
+          "reynolds"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "LBM-SPHERE-DRAG-RE10",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-CORRELATION",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-CREEP-OSEEN",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-RE100",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-LADDER2",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-R3",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE10",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE100",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE200",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE25",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE50",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-SWEEP",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "SPH-SPHERE-DRAG-3D",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "FVM-SPHERE-RE100-DRAG",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "cd"
+          ]
+        },
+        {
+          "code": "LBM-IB3D-MDF-SPHERE-RE100",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SCHILLER",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-LADDER",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE1000",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE400",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-RE50-D32",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-SN-REFINED",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-RE1000-SN",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "schiller",
+            "naumann",
+            "sphere",
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-DRAG-CG",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SPHERE-SETTLING-STOKES",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "drag",
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-IB3D-MDF-SPH-RE100",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "schiller",
+            "naumann",
+            "lbm"
+          ]
+        },
+        {
+          "code": "TP-DRAG-CYLINDER-RE100",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "cd",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "TP-STOKES-SPHERE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "drag",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-DRAG-SPHERE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "drag"
+          ]
+        },
+        {
+          "code": "DEM-PENETRATION-DEPTH",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "drag"
+          ]
+        },
+        {
+          "code": "FVM-CYL-RE100-DRAG-ST",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "cd"
+          ]
+        },
+        {
+          "code": "FVM-CYL-RE39-STEADY",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "cd"
+          ]
+        },
+        {
+          "code": "FVM-SQUARE-CYL-RE100",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "cd"
+          ]
+        },
+        {
+          "code": "LBM-2D-CYL-RE20",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-CYL-DRAG-RE100",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-CYL-RE200-VIVSIM-DOI",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-FRAZIL-KD-CLOSURE",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-FRAZIL-KD-VISCOSITY",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-FRAZIL-RHEOLOGY-KD",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-IB3D-MDF-SPH-RE200-D12",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-KARMAN-CYL-RE100",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-OSC-CYL-INERTIA-CM3",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-PORTER-B2-LAYERED-STOKES",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "lbm",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "LBM-SQUARE-CYL-RE100-NORBERG",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SQUARE-CYL-RE100-NORBERG-VERIFIED",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SQUARE-CYL-RE150-NORBERG",
+          "repo": "TensorLBM",
+          "phase": "done",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SQUARE-CYL-RE200-NORBERG",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-SUSP-VISC-KD",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "sphere",
+            "lbm"
+          ]
+        },
+        {
+          "code": "LBM-VIVSIM-CYL-RE200",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "cd",
+            "lbm"
+          ]
+        },
+        {
+          "code": "SPH-STOKES-CYLINDER",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "reynolds"
+          ]
+        },
+        {
+          "code": "TP-ICE-DRIFT-MORISON",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "drag",
+            "reynolds"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorLBM",
+        "snapshot_time": "2026-12-28T17:05:25+08:00",
+        "matches": [
+          {
+            "code": "LBM-CYL-DRAG-RE100",
+            "hits": [
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-IB3D-MDF-SPHERE-RE100",
+            "hits": [
+              "sphere",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-CREEP-OSEEN",
+            "hits": [
+              "sphere",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-CG",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-COMPREHENSIVE",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-RE10",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-CLOSURE",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-LADDER",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-LADDER2",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-R3",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE100",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE1000",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE200",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE25",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE400",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE50",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-RE50-D32",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-REFINED",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-DRAG-SN-SWEEP",
+            "hits": [
+              "sphere",
+              "drag",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-RE1000-SN",
+            "hits": [
+              "sphere",
+              "lbm"
+            ]
+          },
+          {
+            "code": "LBM-SPHERE-SETTLING-STOKES",
+            "hits": [
+              "sphere",
+              "lbm"
+            ]
+          },
+          {
+            "code": "octree_sphere_drag_history",
+            "hits": [
+              "sphere",
+              "drag"
+            ]
+          },
+          {
+            "code": "sphere_curved_drag",
+            "hits": [
+              "sphere",
+              "drag"
+            ]
+          },
+          {
+            "code": "sphere_drag_geometry_history",
+            "hits": [
+              "sphere",
+              "drag"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-05-ADNUM-PROMOTE",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "keywords": {
+        "strong": [
+          "adnum",
+          "jvp",
+          "adjoint",
+          "differentiat"
+        ],
+        "weak": [
+          "derivative",
+          "jacobian",
+          "finite-difference",
+          "fd"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "CAD-AUTODIFF-GRADCHECK",
+          "repo": "TensorCAD",
+          "phase": "done",
+          "hits": [
+            "derivative",
+            "jacobian"
+          ]
+        },
+        {
+          "code": "TP-WINKLER-UNIF",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "finite-difference",
+            "fd"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorBench",
+        "snapshot_time": "2026-12-28T13:59:22+08:00",
+        "matches": [],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-06-DEM-DIRECT-SHEAR",
+      "type": "add_case",
+      "target_repo": "TensorDEM",
+      "keywords": {
+        "strong": [
+          "direct-shear",
+          "direct_shear",
+          "shear-box"
+        ],
+        "weak": [
+          "shear",
+          "friction",
+          "mu",
+          "dem",
+          "granular"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "DEM-CLUMP-DIRECT-SHEAR",
+          "repo": "TensorDEM",
+          "phase": "auditing",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear-box",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-CALIB",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-CALIB-INVERSE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-CALIB-V2",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-CALIB-WIDE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-MU-CALIB",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-DIRECT-SHEAR-STRAIN-CONVERGENCE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "direct-shear",
+            "direct_shear",
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "CASE-DEM-SHEAR-MUIDI-QUICK",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CHUTE-FLOW-BAGNOLD",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-DRAG-SPHERE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-COLLISION-RATE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-SELF-DIFFUSION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-SOUND-SPEED",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-SHEAR-BAND-VELOCITY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-PLANE-SHEAR-MUI-3D",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-PLANE-SHEAR-MUI-FIT",
+          "repo": "TensorDEM",
+          "phase": "verifying",
+          "hits": [
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-PLANE-SHEAR-MUI-FULLCURVE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-PLANE-SHEAR-MUI-QUICK",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SEEPAGE-CRITICAL-GRAIENT",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "shear",
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-ANGULAR-MOMENTUM-CONSERVATION",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-ASPECT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-BAND-V2",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-FRICTION-SWEEP",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-COULOMB-INCIPIENT-SLIDE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-FABRIC-ANISOTROPY-CRIT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-EQUIPARTITION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-HAFF",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-MAXWELLIAN",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-GAS-RIEMANN",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-TEMPERATURE-DECAY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-HYDROSTATIC-STRESS",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-RIDGE-CRUSH-SCALE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ISOSTATIC-COORDINATION-2D",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-PENETRATION-DEPTH",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-PLANE-SHEAR-MUI-THIN",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SEEPAGE-EFFECTIVE-STRESS",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-SEEPAGE-KOZENY-CARMAN",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R1-BAGNOLD",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "friction",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R1-EXPONENT-SWEEP",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-TAYLOR-COUETTE-GRANULAR",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-VIBRATING-BED-CONVECTION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-VIRIAL-PRESSURE-IDENTITY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "BEM-CONE-INDENTATION",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu"
+          ]
+        },
+        {
+          "code": "CAD-ITTC57-FRICTION-LINE",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu"
+          ]
+        },
+        {
+          "code": "CAD-SHEARFLOW-MULTICELL-SYMMETRY",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "CAD-SHEARFLOW-THINWALL",
+          "repo": "TensorCAD",
+          "phase": "done",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "CASE-DEM-CLUMP-REPOSE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "CASE-DEM-HERTZ-CONTACT-DURATION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "CASE-DEM-ICE-FLOE-DRAFT-INVARIANCE",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-1D-WAVE-CHAIN-SPEED",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-2D-RCP-PACKING-FRACTION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-3D-LATTICE-ELASTICITY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-3D-LATTICE-WAVE-DISPERSION",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-BINDING-CONTRACT-FREEZE-AUDIT",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-BINDING-IMPULSE-MOMENTUM",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-BOUNCE-CHAIN-REPEATED-IMPACT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-CONTACT-IMPULSE",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-ANGLE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-ASPECT-R2",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-ASPECT-RATIO",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-CALIB-BAND",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-CONICAL",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-LITBAND",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-REPOSE-SCALE-INVARIANCE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-CLUMP-RIGID-ROTATION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-COHESIVE-BOND-TENSILE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-COLUMN-COLLAPSE-RUNOUT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-DAMPED-OSCILLATOR-EXACT",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ENERGY-CONSERVATION-ELASTIC",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-FINITE-CHAIN-MODES",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-GRANULAR-IMPACT-PLATE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-HERTZ-CONTACT-DURATION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-HERTZ-STATIC-CONVERGENCE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-ARCHIMEDES-SWEEP",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-DRAFT-INVARIANCE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-FREEBOARD-DENSITY-SWEEP",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-HEAVE-DECAY",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-FLOE-ROLL-STIFFNESS",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-BENDING-MOMENT",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-FLEXURAL-WAVE",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ICE-PLATE-WINKLER",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-INTEGRATOR-CONVERGENCE-ORDER",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-JKR-PULLOFF",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-LINEAR-MOMENTUM-CONSERVATION",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-LONG-TIME-ENERGY-STABILITY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-POLYHEDRON-TIP-SLIDE-THRESHOLD",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-PRESSURE-CELL-ISOTROPY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-ROTATING-DRUM-REGIME",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "dem",
+            "granular"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R1",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R1-STRICT",
+          "repo": "TensorDEM",
+          "phase": "fixing",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R1B",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R2",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R2-REGIME-BOUNDARY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R3",
+          "repo": "TensorDEM",
+          "phase": "done",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R4",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-SHEAR-CAMPBELL-R4-PLATEAU",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "dem"
+          ]
+        },
+        {
+          "code": "DEM-TIMESTEP-STABILITY",
+          "repo": "TensorDEM",
+          "phase": "parked",
+          "hits": [
+            "mu",
+            "dem"
+          ]
+        },
+        {
+          "code": "DG-STOKES-FIRST-PLATE",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "LBM-DROP-SHEAR-TAYLOR-CA",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "LBM-MCMP-POISEUILLE-SYM",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "LBM-MCMP-STRAT-POISEUILLE-FE",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "LBM-SUSP-VISC-KD",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "SPH-2D-TWO-LAYER-POISEUILLE",
+          "repo": "TensorSPH",
+          "phase": "done",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-BLASIUS-PLATE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-BUCKLING-SHEAR",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-HIEMENZ-STAG-FLOW",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-HULLGIRDER-LONGWAVE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-MINDLIN-THICK-PLATE",
+          "repo": "TensorPhysics",
+          "phase": "done",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-PAGANO-CROSSPLY",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-POISEUILLE-RECT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "friction",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-TIMOSHENKO-FREQ",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        },
+        {
+          "code": "TP-TORSION-SHAFT",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "shear",
+            "mu"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorDEM",
+        "snapshot_time": "2026-12-28T17:52:30+08:00",
+        "matches": [
+          {
+            "code": "CASE-DEM-SHEAR-MUIDI-QUICK",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-CLUMP-DIRECT-SHEAR",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-CLUMP-REPOSE-FRICTION-SWEEP",
+            "hits": [
+              "friction",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-DIRECT-SHEAR-CALIB",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-DIRECT-SHEAR-CALIB-INVERSE",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-DIRECT-SHEAR-CALIB-V2",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-DIRECT-SHEAR-MU-CALIB",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-DIRECT-SHEAR-STRAIN-CONVERGENCE",
+            "hits": [
+              "direct-shear",
+              "direct_shear",
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-GAS-COLLISION-RATE",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-GAS-EQUIPARTITION",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-GAS-HAFF",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-GAS-MAXWELLIAN",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-GAS-SOUND-SPEED",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-IMPACT-PLATE",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-SHEAR-BAND-VELOCITY",
+            "hits": [
+              "shear",
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-GRANULAR-TEMPERATURE-DECAY",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "DEM-PLANE-SHEAR-MUI-3D",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-PLANE-SHEAR-MUI-FIT",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-PLANE-SHEAR-MUI-FULLCURVE",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-PLANE-SHEAR-MUI-QUICK",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-PLANE-SHEAR-MUI-THIN",
+            "hits": [
+              "shear",
+              "mu",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R1",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R1-BAGNOLD",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R1-EXPONENT-SWEEP",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R1-STRICT",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R1B",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R2",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R2-REGIME-BOUNDARY",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R3",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-SHEAR-CAMPBELL-R4-PLATEAU",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "DEM-TAYLOR-COUETTE-GRANULAR",
+            "hits": [
+              "dem",
+              "granular"
+            ]
+          },
+          {
+            "code": "case_dem_biaxial_friction",
+            "hits": [
+              "friction",
+              "dem"
+            ]
+          },
+          {
+            "code": "case_dem_shear_campbell_elastic_limit",
+            "hits": [
+              "shear",
+              "dem"
+            ]
+          },
+          {
+            "code": "plane_shear_mu_i",
+            "hits": [
+              "shear",
+              "mu"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-07-FVM-VOF-TWOPHASE",
+      "type": "add_case",
+      "target_repo": "TensorFVM",
+      "keywords": {
+        "strong": [
+          "hysing",
+          "zalesak"
+        ],
+        "weak": [
+          "bubble",
+          "vof",
+          "two-phase",
+          "twophase",
+          "rise",
+          "advection"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "FVM-HYSING-BUBBLE-C1",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble",
+            "vof",
+            "rise"
+          ]
+        },
+        {
+          "code": "FVM-HYSING-BUBBLE-C2",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble",
+            "rise"
+          ]
+        },
+        {
+          "code": "FVM-HYSING-CASE1",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble",
+            "rise"
+          ]
+        },
+        {
+          "code": "FVM-ZALESAK-ROTATION",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "zalesak",
+            "vof",
+            "advection"
+          ]
+        },
+        {
+          "code": "SPH-RISING-BUBBLE-HYSING",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble",
+            "rise"
+          ]
+        },
+        {
+          "code": "FVM-HYSING-BUBBLE",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble"
+          ]
+        },
+        {
+          "code": "FVM-HYSING-BUBBLE-CASE2",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "hysing",
+            "bubble"
+          ]
+        },
+        {
+          "code": "FVM-RT-BUBBLE-VELOCITY",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "bubble",
+            "rise"
+          ]
+        },
+        {
+          "code": "FVM-ZALESAK-DISK",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "zalesak",
+            "vof"
+          ]
+        },
+        {
+          "code": "FVM-ZALESAK-ROT",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "zalesak",
+            "vof"
+          ]
+        },
+        {
+          "code": "FVM-ZALESAK-SLOT",
+          "repo": "TensorFVM",
+          "phase": "parked",
+          "hits": [
+            "zalesak",
+            "vof"
+          ]
+        },
+        {
+          "code": "SPH-BUBBLE-RISE",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "bubble",
+            "rise"
+          ]
+        },
+        {
+          "code": "SPH-MINNAERT-BUBBLE",
+          "repo": "TensorSPH",
+          "phase": "parked",
+          "hits": [
+            "bubble",
+            "two-phase"
+          ]
+        },
+        {
+          "code": "TP-STEFAN-TWOPHASE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "two-phase",
+            "twophase"
+          ]
+        },
+        {
+          "code": "DG-SLOTTED-CYL-ROT-64-P2",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "zalesak"
+          ]
+        },
+        {
+          "code": "DG-ZALESAK-SLOTTED-CYL",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "zalesak"
+          ]
+        },
+        {
+          "code": "DG-ZALESAK-SLOTTED-CYL-CONV",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "zalesak"
+          ]
+        },
+        {
+          "code": "FVM-HYSING-CASE2",
+          "repo": "TensorFVM",
+          "phase": "done",
+          "hits": [
+            "hysing"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorFVM",
+        "snapshot_time": "2026-11-25T07:42:54+08:00",
+        "matches": [],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-08-BEM-WIGLEY-MICHELL",
+      "type": "add_case",
+      "target_repo": "TensorBEM",
+      "keywords": {
+        "strong": [
+          "wigley",
+          "michell"
+        ],
+        "weak": [
+          "wave",
+          "resistance",
+          "kochin",
+          "hull"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "BEM-WAVE-FLUME",
+          "repo": "TensorBEM",
+          "phase": "parked",
+          "hits": [
+            "wave",
+            "kochin"
+          ]
+        },
+        {
+          "code": "CAD-PC6-HYDRO-LADDER",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "wigley",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-WIGLEY-EXPONENT-SERIES",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "wigley",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-WIGLEY-HYDRO-LADDER",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "wigley",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-WIGLEY-WETTED-SURFACE",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "wigley",
+            "hull"
+          ]
+        },
+        {
+          "code": "CAD-WIGLEY-WP-INERTIA-LADDER",
+          "repo": "TensorCAD",
+          "phase": "parked",
+          "hits": [
+            "wigley",
+            "hull"
+          ]
+        },
+        {
+          "code": "TP-HULLGIRDER-LONGWAVE",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "wave",
+            "hull"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorBEM",
+        "snapshot_time": "2026-12-28T16:59:27+08:00",
+        "matches": [
+          {
+            "code": "journee_wigley3_forward_speed",
+            "hits": [
+              "wigley"
+            ]
+          },
+          {
+            "code": "journee_wigley3_zero_speed",
+            "hits": [
+              "wigley"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-09-DEVICE-ENV-CAPTURE",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "keywords": {
+        "strong": [
+          "device-portable",
+          "device_env",
+          "env-capture"
+        ],
+        "weak": [
+          "stencil",
+          "gpu",
+          "device",
+          "precision",
+          "portable"
+        ]
+      },
+      "ledger_matches": [],
+      "sibling_benchmarks": {
+        "repo": "TensorBench",
+        "snapshot_time": "2026-12-28T13:59:22+08:00",
+        "matches": [],
+        "scanned": true
+      },
+      "suggested_status": "NOVEL"
+    },
+    {
+      "id": "AG-10-LBM-SCALING-AMR",
+      "type": "add_case",
+      "target_repo": "TensorLBM",
+      "keywords": {
+        "strong": [
+          "weak-scaling",
+          "weak_scaling",
+          "scaling-amr"
+        ],
+        "weak": [
+          "scaling",
+          "amr",
+          "adaptive",
+          "lbm",
+          "strong"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "LBM-HEAT-COND-GRID-LADDER",
+          "repo": "TensorLBM",
+          "phase": "parked",
+          "hits": [
+            "scaling",
+            "lbm"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorLBM",
+        "snapshot_time": "2026-12-28T17:05:25+08:00",
+        "matches": [
+          {
+            "code": "tensorlbm_gpu_scaling",
+            "hits": [
+              "scaling",
+              "lbm"
+            ]
+          }
+        ],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    },
+    {
+      "id": "AG-11-AGENTBENCH-FIRST-RUN",
+      "type": "add_case",
+      "target_repo": "TensorBench",
+      "keywords": {
+        "strong": [
+          "agentbench",
+          "poisson-mms",
+          "mms"
+        ],
+        "weak": [
+          "poisson",
+          "convergence",
+          "leaderboard",
+          "task"
+        ]
+      },
+      "ledger_matches": [
+        {
+          "code": "FVM-HEAT-CONDUCTION-MMS",
+          "repo": "TensorFVM",
+          "phase": "done",
+          "hits": [
+            "mms",
+            "poisson",
+            "convergence"
+          ]
+        },
+        {
+          "code": "TP-POISSON-MG-CONV",
+          "repo": "TensorPhysics",
+          "phase": "parked",
+          "hits": [
+            "poisson",
+            "convergence"
+          ]
+        },
+        {
+          "code": "DG-NS-MMS-2D",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "mms"
+          ]
+        },
+        {
+          "code": "DG-NS-MMS-2D-EOC",
+          "repo": "TensorDG",
+          "phase": "parked",
+          "hits": [
+            "mms"
+          ]
+        }
+      ],
+      "sibling_benchmarks": {
+        "repo": "TensorBench",
+        "snapshot_time": "2026-12-28T13:59:22+08:00",
+        "matches": [],
+        "scanned": true
+      },
+      "suggested_status": "OVERLAP"
+    }
+  ]
+}

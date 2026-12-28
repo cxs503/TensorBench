@@ -1,0 +1,303 @@
+{
+  "reviewed": "docs/research/agenda_2026-12.json",
+  "review_date": "2026-12-28",
+  "ledger_snapshot": "the platform benchmark-case ledger snapshot of 2026-12-28",
+  "verdict_counts": {"PASS": 4, "FIX": 3, "DUPLICATE": 4, "DROP": 0},
+  "items": [
+    {
+      "id": "AG-01-RESISTANCE-HONEST-TOL",
+      "verdict": "PASS",
+      "reasons": [
+        "参考值 Ct_exp=0.00315 的出处在仓内 spec.json#acceptance.reference（Huang et al., DTRC-92/001, 1992），可追溯；文献原文无法联网核对",
+        "三案例 Ct 与相对误差（25.82/24.73/10.77%）经本复核独立代数复算全部吻合",
+        "15% 为平台精度标准而非由当前实测值反推，非自证容差；hypothesis 可证伪（收紧后任一案例 >15% 即 honest-FAIL）",
+        "acceptance.pass/fail 可机器判定（repro.sh 复跑 + 阈值一致性检查）"
+      ],
+      "evidence": [
+        "benchmarks/cases/suboff/spec.json#acceptance.reference (Ct_exp=0.00315, tolerance_pct=27)",
+        "benchmarks/cases/dtmb5415/spec.json#acceptance.reference (tolerance_pct=32)",
+        "benchmarks/cases/kvlcc2/spec.json#acceptance.reference (tolerance_pct=15)",
+        "REVIEW_VISION-A1.md §3 表 AG-01 行（独立复算）",
+        "docs/EXTERNAL_ANCHORS.md#Error Analysis（误差 +25.8%/+24.7%/+10.8% 的仓内记录）"
+      ],
+      "ledger_check": {
+        "status": "PARTIAL",
+        "matches": [
+          {"code": "CAD-DTMB5415-PRINCIPALS", "repo": "TensorCAD", "phase": "parked"},
+          {"code": "CAD-SUBOFF-AFF8-UNION-VOLUME", "repo": "TensorCAD", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "recomputed_match", "note": "Ct 三例复算与报告值差异 <1e-9；实验参考值无法联网核对"},
+      "cost_sanity": {"ok": true, "note": "3 个代数评估案例复跑 + spec 修改，1 cpu_node_h / 4 wall_h 为最小合理量级"},
+      "falsifiability": {"ok": true, "note": "可证伪；15% 为平台标准非自证；判据可机器判定"},
+      "suggested_fix": null,
+      "wave1": {"action": "dev", "note": "单仓 dev 单，最便宜且让现有案例口径变诚实，建议 wave-1 首位"}
+    },
+    {
+      "id": "AG-02-BEM-ADDED-MASS-CANON",
+      "verdict": "FIX",
+      "reasons": [
+        "参考值闭式 ρπa²（ρ=1025, a=1）独立复算 = 3220.132469929538，与台账 verified 行 ref 精确一致",
+        "但 acceptance 要求「复现值与台账 got=3225.3250921803083 相对差异 <=1e-3」：workload cylinder-translating-added-mass-64 在 TensorBEM main 快照（2026-12-28）中不存在（全仓检索无命中），该判据在仓内不可达，且与 acceptance.fail 的「案例依赖平台内部状态而无法在仓内复跑」自相矛盾",
+        "台账 BEM-2D-CYL-RADIATION（TensorBEM, parked）覆盖同一深水圆柱附加质量物理（A_11/(ρπa²)=1 闭式），新建案例应与其对账"
+      ],
+      "evidence": [
+        "REVIEW_VISION-A1.md §3 表 AG-02 行（ρπa² 复算，diff=0.0）",
+        "docs/*_kpi_bench10.md §③ verified 行（ref/got/rel/tol，文件名含平台任务号不抄录）",
+        "TensorBEM 仓全仓检索 cylinder-translating-added-mass：0 命中（快照 2026-12-28）",
+        "台账 BEM-2D-CYL-RADIATION（TensorBEM, parked）physics 字段：深水圆柱 surge/heave，A_11/(ρπa²)=1"
+      ],
+      "ledger_check": {
+        "status": "OVERLAP",
+        "matches": [
+          {"code": "BEM-2D-CYL-RADIATION", "repo": "TensorBEM", "phase": "parked"},
+          {"code": "BEM-CYL-FREE-SURFACE-ADDED", "repo": "TensorBEM", "phase": "done"}
+        ]
+      },
+      "numeric_check": {"status": "recomputed_match", "note": "闭式 ρπa² 精确吻合；got 值 3225.3250921803083 无法在仓内复现（workload 缺失）"},
+      "cost_sanity": {"ok": true, "note": "64 面元 BEM 单算例，1 cpu_node_h / 3 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "对闭式参考 1% 容差可机器判定；但「复现台账 got 值」判据当前不可执行"},
+      "suggested_fix": "改写为：以闭式 ρπa²（ρ=1025, a=1）为参考值的新案例，删除或降级「与台账 got 值差异 <=1e-3」判据（改为信息性记录）；先确认 workload 归属（平台 host 侧 vs 目标仓），若需新建则拆为 TensorBench 案例规格单 + TensorBEM workload 实现单；与台账 BEM-2D-CYL-RADIATION（parked）对账避免同物理双案例",
+      "wave1": {"action": "split", "note": "案例规格落 TensorBench，workload 实现落 TensorBEM；若 workload 确认在平台 host 侧则先迁移入仓"}
+    },
+    {
+      "id": "AG-03-FEM-WINKLER-HETENYI",
+      "verdict": "DUPLICATE",
+      "reasons": [
+        "台账 FEM-WINKLER-PLATE-KEI（TensorFEM, parked）：无限 Mindlin 板 Winkler 地基中心点载 vs Hetenyi kei 闭式，tol 0.05，锚点 GAP-FEM-WINKLER —— 与议程同物理、同参考、同容差",
+        "TensorFEM 仓 benchmarks/ 下已有 FEM-WINKLER-PLATE-KEI 目录（快照 2026-12-27），docs/hetenyi_benchmark_report.md 存在",
+        "议程自述「TensorBench 尚无对应案例」为真，但价值是晋升已有设计而非新建"
+      ],
+      "evidence": [
+        "台账 FEM-WINKLER-PLATE-KEI（TensorFEM, parked）title/physics/anchor 字段",
+        "TensorFEM 仓 benchmarks/FEM-WINKLER-PLATE-KEI 目录存在（快照 2026-12-27）",
+        "TensorFEM 仓 docs/hetenyi_benchmark_report.md 存在",
+        "REVIEW_VISION-A1.md §2 表 AG-03 行"
+      ],
+      "ledger_check": {
+        "status": "OVERLAP",
+        "matches": [
+          {"code": "FEM-WINKLER-PLATE-KEI", "repo": "TensorFEM", "phase": "parked"},
+          {"code": "TP-WINKLER-UNIF", "repo": "TensorPhysics", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "not_recomputed", "note": "Hetenyi 级数解未独立复算（议程 reference_value=null，参考在 TensorFEM 报告内）；闭式中心挠度 w0=P/(4k) 为教科书标准结果"},
+      "cost_sanity": {"ok": true, "note": "网格加密序列 FEM，2 cpu_node_h / 6 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "对闭式参考 5% 容差 + 收敛阶可机器判定"},
+      "suggested_fix": "不新建案例；改为「晋升 FEM-WINKLER-PLATE-KEI（parked）到 TensorBench」单，spec 直接引用 TensorFEM 仓内案例目录与 hetenyi_benchmark_report.md 的参考公式",
+      "wave1": {"action": "reuse", "note": "复用台账 parked 案例设计"}
+    },
+    {
+      "id": "AG-04-LBM-SPHERE-DRAG",
+      "verdict": "DUPLICATE",
+      "reasons": [
+        "台账 LBM-SPHERE-DRAG-RE100（TensorLBM, parked）：Re=100 球阻力 vs Schiller–Naumann，tol 0.08 —— 与议程同物理、同 Re、同容差；另有 LBM-SPHERE-DRAG / -SN / -SN-CORRELATION（均 parked）",
+        "TensorLBM 仓 benchmarks/ 下已有 LBM-SPHERE-DRAG、LBM-SPHERE-DRAG-CG、LBM-SPHERE-DRAG-COMPREHENSIVE 等目录（快照 2026-12-28）",
+        "协调官粗筛称该例「在台账里已是 done」，2026-12-28 快照中 phase 为 parked —— 不影响 DUPLICATE 判定，但建单前应对账",
+        "Schiller–Naumann C_D(Re=100)=1.091731 已独立复算（闭式）"
+      ],
+      "evidence": [
+        "台账 LBM-SPHERE-DRAG-RE100（TensorLBM, parked）title/physics/tol 字段",
+        "TensorLBM 仓 benchmarks/LBM-SPHERE-DRAG* 目录存在（快照 2026-12-28）",
+        "REVIEW_VISION-A1.md §3 表 AG-04 行（Cd 复算）"
+      ],
+      "ledger_check": {
+        "status": "OVERLAP",
+        "matches": [
+          {"code": "LBM-SPHERE-DRAG-RE100", "repo": "TensorLBM", "phase": "parked"},
+          {"code": "LBM-SPHERE-DRAG", "repo": "TensorLBM", "phase": "parked"},
+          {"code": "LBM-SPHERE-DRAG-SN", "repo": "TensorLBM", "phase": "parked"},
+          {"code": "LBM-SPHERE-DRAG-SN-CORRELATION", "repo": "TensorLBM", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "recomputed_match", "note": "C_D(Re=100)=1.091731（Schiller–Naumann/Morsi–Alexander 同式）；文献原文无法联网核对，公式为教科书标准式"},
+      "cost_sanity": {"ok": true, "note": "网格收敛序列 LBM，2 gpu_h / 4 cpu_node_h / 8 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "对关联式 8% 容差 + 收敛序列可机器判定"},
+      "suggested_fix": "不新建案例；改为「晋升 LBM-SPHERE-DRAG-RE100（parked）到 TensorBench」单，spec 引用台账案例与兄弟仓 LBM-SPHERE-DRAG* 目录；建单前对账台账 phase（协调官称 done，快照为 parked）",
+      "wave1": {"action": "reuse", "note": "复用台账 parked 案例设计"}
+    },
+    {
+      "id": "AG-05-ADNUM-PROMOTE",
+      "verdict": "PASS",
+      "reasons": [
+        "参考数字（81.053/15.418/8.331 ms）在仓内 benchmarks/reference/adnum_wave1/README.md 表内，比值算术复算吻合（5.2570/9.7291）",
+        "台账无同假设案例（仅弱匹配 CAD-AUTODIFF-GRADCHECK，CAD 自动微分 gradcheck，范围不同）",
+        "anchor 的 reference_value=1.0 + tolerance=1.0 与 acceptance 的「比值 <=2.0」口径一致（相对理想比 1.0 的 100% 容差），非自证",
+        "hypothesis 可证伪：比值 >2.0 且精度不退化即失败路径明确"
+      ],
+      "evidence": [
+        "benchmarks/reference/adnum_wave1/README.md#Measured results（diffusion n=127 alpha=10 表）",
+        "REVIEW_VISION-A1.md §3 表 AG-05 行（比值复算）",
+        "REVIEW_VISION-A1.md §2 表 AG-05 行（台账 NOVEL）"
+      ],
+      "ledger_check": {
+        "status": "NOVEL",
+        "matches": [
+          {"code": "CAD-AUTODIFF-GRADCHECK", "repo": "TensorCAD", "phase": "done"}
+        ]
+      },
+      "numeric_check": {"status": "recomputed_match", "note": "81.053/15.418=5.2570、81.053/8.331=9.7291，与议程/报告一致"},
+      "cost_sanity": {"ok": true, "note": "按 README 协议（warmup 1、5 重复、中位）复跑多后端，2 cpu_node_h / 6 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "预注册精度判据（RMS<1e-8）+ 墙钟比判据，可机器判定"},
+      "suggested_fix": null,
+      "wave1": {"action": "dev", "note": "单仓（TensorBench）把 reference 案例封装为 cases/ 带预注册判据案例"}
+    },
+    {
+      "id": "AG-06-DEM-DIRECT-SHEAR",
+      "verdict": "DUPLICATE",
+      "reasons": [
+        "台账 DEM-CLUMP-DIRECT-SHEAR（TensorDEM, auditing）：直剪标定宏观 μ vs 目标 μ_p；DEM-DIRECT-SHEAR-CALIB（parked）：宏观 μ vs 文献锚点 + 退化门 —— 与议程同假设",
+        "另有 DEM-DIRECT-SHEAR-CALIB-INVERSE / -V2 / -WIDE / -MU-CALIB（均 parked）；TensorDEM 仓 benchmarks/ 下已有对应目录（快照 2026-12-28）",
+        "acceptance 明确禁止「把目标值直接写入输入回显（自证）」，判据设计本身合格"
+      ],
+      "evidence": [
+        "台账 DEM-CLUMP-DIRECT-SHEAR（TensorDEM, auditing）与 DEM-DIRECT-SHEAR-CALIB（TensorDEM, parked）title 字段",
+        "TensorDEM 仓 benchmarks/DEM-DIRECT-SHEAR-CALIB*、CASE-DEM-SHEAR-MUIDI-QUICK 目录存在（快照 2026-12-28）",
+        "REVIEW_VISION-A1.md §2 表 AG-06 行"
+      ],
+      "ledger_check": {
+        "status": "OVERLAP",
+        "matches": [
+          {"code": "DEM-CLUMP-DIRECT-SHEAR", "repo": "TensorDEM", "phase": "auditing"},
+          {"code": "DEM-DIRECT-SHEAR-CALIB", "repo": "TensorDEM", "phase": "parked"},
+          {"code": "DEM-DIRECT-SHEAR-CALIB-V2", "repo": "TensorDEM", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "unverifiable", "note": "μ 目标值为设计值、文献锚点无法联网核对；判据以仓内工件为准"},
+      "cost_sanity": {"ok": true, "note": "直剪 + ≥2 组扰动，4 cpu_node_h / 8 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "10% 容差预注册 + 扰动稳定性 + 种子预注册，可机器判定"},
+      "suggested_fix": "不新建案例；改为「晋升 DEM-DIRECT-SHEAR-CALIB（parked，或 auditing 中的 DEM-CLUMP-DIRECT-SHEAR 视其审计结论）到 TensorBench」单",
+      "wave1": {"action": "reuse", "note": "复用台账 parked/auditing 案例设计"}
+    },
+    {
+      "id": "AG-07-FVM-VOF-TWOPHASE",
+      "verdict": "DUPLICATE",
+      "reasons": [
+        "台账 FVM-HYSING-BUBBLE-C1 / -C2 / FVM-HYSING-CASE1（TensorFVM, parked）与 FVM-ZALESAK-ROTATION（TensorFVM, parked）—— 与议程两个子验证（Hysing 终端速度 + Zalesak 形状误差）一一对应",
+        "TensorFVM 仓 docs/HYSING_INTEGRATION_REPORT.md 显示 hysing_gate.py 已集成进 campaign（门 B1–B4：末速 ≤10%、圆度 ≤10%、体积漂移 ≤1e-6、收敛阶 ≥0.5）；注意该仓快照 2026-11-25 落后约 5 周，目录级结论以台账为准",
+        "Hysing 2009 终端速度为文献值，无法联网核对；acceptance 要求参考值来自可复算的仓内工件，口径合格"
+      ],
+      "evidence": [
+        "台账 FVM-HYSING-BUBBLE-C1（TensorFVM, parked）：Hysing 2009 case 1 (Eo=10, M=1e-3) 终端速度与圆度",
+        "台账 FVM-ZALESAK-ROTATION（TensorFVM, parked）：Zalesak 旋转缺口盘界面形状误差",
+        "TensorFVM 仓 docs/HYSING_INTEGRATION_REPORT.md（快照 2026-11-25）",
+        "REVIEW_VISION-A1.md §2 表 AG-07 行"
+      ],
+      "ledger_check": {
+        "status": "OVERLAP",
+        "matches": [
+          {"code": "FVM-HYSING-BUBBLE-C1", "repo": "TensorFVM", "phase": "parked"},
+          {"code": "FVM-HYSING-BUBBLE-C2", "repo": "TensorFVM", "phase": "parked"},
+          {"code": "FVM-ZALESAK-ROTATION", "repo": "TensorFVM", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "unverifiable", "note": "Hysing 终端速度文献值无法联网核对；Zalesak 形状误差界为公开基准"},
+      "cost_sanity": {"ok": true, "note": "两个子验证（VOF 两相），2 gpu_h / 8 cpu_node_h / 12 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "10% 容差 + 界面守恒判据预注册，可机器判定"},
+      "suggested_fix": "不新建案例；改为「晋升 FVM-HYSING-BUBBLE-C1/C2 + FVM-ZALESAK-ROTATION（均 parked）到 TensorBench」单，spec 引用 TensorFVM 仓 hysing_gate.py 与 GAP-FVM-TWOPHASE 验收面",
+      "wave1": {"action": "reuse", "note": "复用台账 parked 案例设计"}
+    },
+    {
+      "id": "AG-08-BEM-WIGLEY-MICHELL",
+      "verdict": "FIX",
+      "reasons": [
+        "议程引用的数字全部在 TensorBEM 仓核实：kochin_vs_reference_resistance=3.673e-04、panels_vs_reference_resistance=1.721e-04（容差 5.000e-02，均 PASS）、案例文档「本机 92 s」",
+        "但案例已存在于 TensorBEM 仓（benchmarks/journee_wigley3_forward_speed 目录 + 已验证案例文档 + 一键复现命令），台账快照中无对应条目 —— 「新增案例」框架错误，应为「晋升已有已验证案例」",
+        "台账缺口（Wigley3 兴波阻力案例未入台账）应在晋升单中一并补齐"
+      ],
+      "evidence": [
+        "TensorBEM 仓 board-audit 报告（docs/board_audit/ 下，目录名为平台任务号不抄录）：kochin 3.673e-04 / panels 1.721e-04 / tol 5.000e-02 PASS",
+        "TensorBEM 仓案例文档第 6 行：一键复现命令 + 本机 92 s",
+        "TensorBEM 仓 benchmarks/journee_wigley3_forward_speed 目录存在（快照 2026-12-28）",
+        "REVIEW_VISION-A1.md §1 表 #14、§2 表 AG-08 行"
+      ],
+      "ledger_check": {
+        "status": "PARTIAL",
+        "matches": [
+          {"code": "BEM-WAVE-FLUME", "repo": "TensorBEM", "phase": "parked"},
+          {"code": "CAD-WIGLEY-HYDRO-LADDER", "repo": "TensorCAD", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "source_verified", "note": "Wigley–Michell 需数值积分 + BEM，未独立复算；按任务口径核对出处，兄弟仓报告数字全部核实"},
+      "cost_sanity": {"ok": true, "note": "单算例 92 s 量级 + 网格加密序列，2 cpu_node_h / 6 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "5% 容差 + 几何门 Cb/L/B 先行 + 单调收敛，可机器判定；acceptance 禁止把 Michell 形状误差当实验验证，口径合格"},
+      "suggested_fix": "改写为「晋升 TensorBEM 已有 Wigley3 兴波阻力案例（journee_wigley3_forward_speed / case_wigley3_wave_resistance）到 TensorBench」单：spec 引用兄弟仓一键复现命令与 5% 判据，补台账条目；不新建物理",
+      "wave1": {"action": "reuse", "note": "复用兄弟仓已验证案例，补台账缺口"}
+    },
+    {
+      "id": "AG-09-DEVICE-ENV-CAPTURE",
+      "verdict": "PASS",
+      "reasons": [
+        "「tensorbench/ 无设备字段」核实为真：grep gpu tensorbench/*.py 0 命中；runner environment 块只记 os/architecture/cpu/cpu_cores/runtime/precision",
+        "台账零匹配，本仓无同类案例",
+        "参考判据在仓内（stencil2d5pt naive/optimized.benchmark.json 的 acceptance.criteria，max_rel_error<=3.0e-3 等），非自证",
+        "缺陷（不阻塞）：anchor 的 reference_value=0.0 使 rel_error 比较无定义，应改为以解析解为参考（reference_expr）"
+      ],
+      "evidence": [
+        "grep -rn gpu tensorbench/*.py：0 命中（本复核重跑）",
+        "tensorbench/runner.py environment 块（os/architecture/cpu/cpu_cores/runtime/precision）",
+        "benchmarks/reference/stencil2d5pt/naive.benchmark.json#acceptance.criteria",
+        "docs/BENCHMARK_SPEC.md §5（GPU 型号/数量/显存与精度模式要求）"
+      ],
+      "ledger_check": {"status": "NOVEL", "matches": []},
+      "numeric_check": {"status": "source_verified", "note": "max_rel_error 1.737e-05 引自 docs/EVALUATION_LOOP.md §4（仓内），未独立复跑 stencil"},
+      "cost_sanity": {"ok": true, "note": "CPU + 加速器同负载对照，4 gpu_h / 4 cpu_node_h / 12 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "设备/精度字段齐全性 + 两记录判据通过 + max_rel_error 一致，可机器判定"},
+      "suggested_fix": null,
+      "wave1": {"action": "dev", "note": "单仓（TensorBench）补 runner 设备/精度字段 + stencil2d5pt 双记录对照案例；建单时把 anchor.reference_value 改为 reference_expr（解析解）"}
+    },
+    {
+      "id": "AG-10-LBM-SCALING-AMR",
+      "verdict": "FIX",
+      "reasons": [
+        "TensorLBM 仓已有 tensorlbm_gpu_scaling 案例（README 自述「TensorLBM weak and strong scaling benchmark」，含 runner 与归档证据）—— 弱/强扩展的设计与 runner 已存在，归档运行仅 CPU（多 GPU 因 CUDA 不可用被跳过）",
+        "议程的增量（2 节点弱扩展效率 >=0.80 + AMR 开/关同精度到解墙钟差）应作为该已有案例的补全，而非新建案例",
+        "acceptance 明确禁止「用合成填充保持每节点负载以凑效率」，判据设计合格"
+      ],
+      "evidence": [
+        "TensorLBM 仓 benchmarks/tensorlbm_gpu_scaling/README.md（快照 2026-12-28）：归档运行 CPU-only，多 GPU 未测",
+        "台账弱匹配 LBM-HEAT-COND-GRID-LADDER（TensorLBM, parked）为网格阶梯，非扩展案例",
+        "REVIEW_VISION-A1.md §2 表 AG-10 行"
+      ],
+      "ledger_check": {
+        "status": "PARTIAL",
+        "matches": [
+          {"code": "LBM-HEAT-COND-GRID-LADDER", "repo": "TensorLBM", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "not_recomputed", "note": "参考值=理想线性扩展 1.0（定义值），无需复算；归档 CPU 基线数字未展开核对"},
+      "cost_sanity": {"ok": true, "note": "多节点弱扩展 + AMR 对照，8 gpu_h / 24 cpu_node_h / 16 wall_h 为该类研究最小合理量级"},
+      "falsifiability": {"ok": true, "note": "2 节点效率 >=0.80 或如实记录未达标并归因，可机器判定"},
+      "suggested_fix": "改写为「补全 TensorLBM 已有 tensorlbm_gpu_scaling 案例」单：多节点弱扩展序列（每节点工作量固定）+ AMR 开/关同精度到解墙钟差；spec 落 TensorBench，运行落 TensorLBM 已有 runner",
+      "wave1": {"action": "reuse", "note": "复用兄弟仓已有 scaling 案例与 runner"}
+    },
+    {
+      "id": "AG-11-AGENTBENCH-FIRST-RUN",
+      "verdict": "PASS",
+      "reasons": [
+        "制造解 u=sin(πx)sin(πy)+0.1xy 在仓内 grader 工件中核实；五点格式观测收敛阶独立复算 2.049/2.024/2.012（n=16→128），与锚点 2.0±0.1 一致",
+        "台账无 agentbench 首跑类案例（匹配均为他仓 MMS 案例，范围不同）",
+        "acceptance 明确禁止「只报通过样本 / 删除失败尝试 / 合成夹具数字当榜单 / 被测模型自评」，判据设计合格",
+        "pilot.json 6 任务与议程一致"
+      ],
+      "evidence": [
+        "agentbench/tasks/T1-L2-poisson-mms/grader/reference_solution/result.json（analytic_solution 字段）",
+        "agentbench/pilot.json（6 任务）",
+        "leaderboard/README.md（Wilson 区间、失败/超预算留在分母规则）",
+        "REVIEW_VISION-A1.md §3 表 AG-11 行（收敛阶复算）"
+      ],
+      "ledger_check": {
+        "status": "NOVEL",
+        "matches": [
+          {"code": "FVM-HEAT-CONDUCTION-MMS", "repo": "TensorFVM", "phase": "done"},
+          {"code": "DG-NS-MMS-2D", "repo": "TensorDG", "phase": "parked"}
+        ]
+      },
+      "numeric_check": {"status": "recomputed_match", "note": "观测收敛阶 2.01–2.05 在锚点 2.0±0.1 内；注意 0.1xy 项拉普拉斯为 0，源项不含常数项"},
+      "cost_sanity": {"ok": true, "note": "6 任务 × 2 模型 × 2 重复，API 受限而非算力受限，1 cpu_node_h / 12 wall_h 合理"},
+      "falsifiability": {"ok": true, "note": "收敛阶 + 榜单规则（分母完整性、Wilson 区间）可机器判定"},
+      "suggested_fix": null,
+      "wave1": {"action": "dev", "note": "单仓（TensorBench）agentbench 首跑；建单时固定两个不同模型与预算声明"}
+    }
+  ]
+}
