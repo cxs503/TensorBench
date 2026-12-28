@@ -1,0 +1,201 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.bem.cylinder_translating_added_mass",
+    "name": "Translating circular cylinder added mass per unit span (2-D, unbounded fluid, 64 panels)",
+    "domain": "naval_architecture",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Promoted sibling case: the verified TensorBEM added-mass case CYLINDER-TRANSLATING-ADDED-MASS-64 (circular cylinder of radius a=1 m translating perpendicular to its axis in an unbounded, inviscid, incompressible fluid of density rho=1025 kg/m^3; added mass per unit span m_a = rho*pi*a^2) executed end-to-end through its one-command reproduction on a pinned read-only TensorBEM checkout and graded with the same 1% relative-error criterion and the closed-form Lamb reference. The reference is an exact closed form, not an experimental validation.",
+    "status": "experimental"
+  },
+  "anchor": {
+    "anchor_id": "W1-AG-02B",
+    "agenda_item": "AG-02-BEM-ADDED-MASS-CANON",
+    "case_id": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+    "target_repo": "TensorBEM"
+  },
+  "workload": {
+    "workload_id": "tensorbem_cylinder_translating_added_mass",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/cases/cylinder_translating_added_mass/workload.py",
+      "--sibling-output",
+      "tensorbench-runs/cylinder_translating_added_mass/sibling_case",
+      "--metrics",
+      "tensorbench-runs/cylinder_translating_added_mass/metrics.json",
+      "--artifact",
+      "benchmarks/cases/cylinder_translating_added_mass/reference_artifact.json"
+    ],
+    "cwd": ".",
+    "output": {
+      "metrics_file": "tensorbench-runs/cylinder_translating_added_mass/metrics.json"
+    },
+    "configuration": {
+      "case": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+      "scale": "model",
+      "geometry": {
+        "radius_m": 1.0,
+        "panels": 64,
+        "convergence_panels": [
+          32,
+          64,
+          128,
+          256
+        ],
+        "mesh": "inscribed regular polygon (tensorbem.geometry.regular_polygon)"
+      },
+      "fluid": {
+        "rho_kg_m3": 1025.0
+      },
+      "motion": "translation perpendicular to the axis (x, and y as a symmetry check)",
+      "upstream": {
+        "repo": "TensorBEM",
+        "ref": "3b730fb9a77ab71b26e90a20fe39a1f6d7f91bf1",
+        "module": "tensorbem.benchmarks.cylinder_translating_added_mass.run",
+        "one_command": "PYTHONPATH=src python3 benchmarks/cylinder_translating_added_mass/run.py --output <dir>",
+        "documented_wall_seconds": 9,
+        "checkout_discovery": [
+          "--tensorbem-repo",
+          "$TENSORBEM_REPO",
+          "$TENSORBEM_SRC",
+          "sibling directory TensorBEM next to this repository"
+        ]
+      },
+      "reference": {
+        "method": "closed form: added mass per unit length of a circular cylinder in an infinite fluid equals the displaced fluid mass",
+        "formula": "m_a = rho * pi * a^2",
+        "source": "Lamb, H. (1932) Hydrodynamics, 6th ed., Cambridge Univ. Press, Sec. 6.10",
+        "kind": "exact-closed-form"
+      }
+    },
+    "primary_metric": "added_mass_relative_error",
+    "precision": "double (IEEE-754 binary64)"
+  },
+  "metrics": [
+    {
+      "name": "added_mass_relative_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "relative_error of the 64-panel added mass per unit span against rho*pi*a^2 (sibling result.json primary.relative_error)",
+      "description": "Worst-case grading metric of the promoted case: relative_error of added_mass_per_unit_span vs rho*pi*a^2 at the 64-panel default"
+    },
+    {
+      "name": "added_mass_per_unit_span",
+      "unit": "kg/m",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "64-panel added mass per unit span from the sibling result.json primary.added_mass_per_unit_span",
+      "description": "Added mass per unit span of the translating circular cylinder (2-D exterior Neumann BEM, 64-panel inscribed polygon)"
+    },
+    {
+      "name": "symmetry_error",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max abs of A - A^T from the sibling result.json primary.symmetry_error",
+      "description": "Symmetry error of the 2-D added-mass matrix (translation invariance of the circular geometry)"
+    },
+    {
+      "name": "condition_number",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "condition number of the 2-D exterior Neumann BEM system from the sibling result.json primary.condition_number",
+      "description": "Condition number of the (1/2 I - H) system on the 64-panel mesh"
+    },
+    {
+      "name": "max_relative_residual_l2",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "max relative L2 residual of the BEM solve from the sibling result.json primary.max_relative_residual_l2",
+      "description": "Residual of the exterior Neumann solve on the 64-panel mesh"
+    },
+    {
+      "name": "area_ratio",
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "inscribed-polygon area / exact circle area from the sibling result.json primary.area_ratio",
+      "description": "Discrete-geometry chord error of the 64-panel inscribed polygon (informational; the grading reference stays the closed-form circle)"
+    },
+    {
+      "name": "observed_error_order",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "observed convergence order of the 32/64/128/256-panel relative errors against the closed form (sibling result.observed_error_order)",
+      "description": "Discretisation error order of the panel sequence against the closed-form reference"
+    },
+    {
+      "name": "crosscheck_relative_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "relative error of the exterior Dirichlet energy cross-check against the closed form (sibling result.crosscheck_dirichlet_energy.relative_error_vs_closed_form)",
+      "description": "Second-formulation cross-check (exterior Dirichlet energy integral at the circle limit) against rho*pi*a^2"
+    },
+    {
+      "name": "crosscheck_relative_gap_vs_primary",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "relative gap between the cross-check and the primary 64-panel result (sibling result.crosscheck_dirichlet_energy.relative_gap_vs_primary)",
+      "description": "Agreement between the two independent formulations on the same 64-panel mesh"
+    },
+    {
+      "name": "discrete_geometry_relative_error",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "better": "lower",
+      "method": "relative error of the inscribed-polygon discrete-geometry reference against the closed form (sibling result.discrete_geometry_reference.relative_error_vs_closed_form)",
+      "description": "Exact added mass of the inscribed 64-gon itself (Schwarz-Christoffel conformal radius), informational only"
+    },
+    {
+      "name": "sibling_wall_seconds",
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "method": "runtime_seconds field written by the sibling TensorBEM case module",
+      "description": "Wall time reported by the sibling case itself (excludes interpreter start-up)"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "added_mass_relative_error_le_1pct",
+        "metric": "added_mass_relative_error",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "Sibling criterion (TensorBEM case.json tolerance): relative_error of added_mass_per_unit_span vs rho*pi*a^2 must be <= 1%."
+      }
+    ],
+    "reference": {
+      "source": "TensorBEM case.json (CYLINDER-TRANSLATING-ADDED-MASS-64) and verdict.json at 3b730fb9a77a; Lamb, H. (1932) Hydrodynamics, 6th ed., Sec. 6.10",
+      "kind": "exact-closed-form",
+      "tolerance": 0.01,
+      "tolerance_reason": "1% relative error of the 64-panel added mass per unit span against the closed-form rho*pi*a^2",
+      "reference_value": 3220.132469929538,
+      "sibling_artifact_relative_error": 4.969315341765652e-06,
+      "sibling_documented_wall_seconds": 9,
+      "validation_status": "The closed-form added mass of a circular cylinder (Lamb, Hydrodynamics, 6th ed., Sec. 6.10) is an exact analytic reference; the 64-panel BEM result is graded against it. No experimental table is involved."
+    }
+  },
+  "execution": {
+    "timeout_seconds": 600,
+    "env": {}
+  },
+  "protocol": {
+    "repetitions": 1,
+    "warmup": 0
+  }
+}

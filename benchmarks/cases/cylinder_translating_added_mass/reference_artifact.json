@@ -1,0 +1,133 @@
+{
+  "schema": "tensorbench.cylinder_translating_added_mass.reference-artifact/v1",
+  "promoted_from": {
+    "repo": "TensorBEM",
+    "case_id": "cylinder-translating-added-mass-64",
+    "schema": null,
+    "revision": "3b730fb9a77a",
+    "command": "PYTHONPATH=src python3 benchmarks/cylinder_translating_added_mass/run.py --output <sibling_output_dir>",
+    "repro_cmd_documented": null,
+    "results_sha256": "d0c44fa0dfd80be4747c88a1460d6c820bc1956f89e937d1235970771e83a345",
+    "wall_seconds": 10.566255670040846,
+    "sibling_reported_wall_seconds": 9.156290207058191
+  },
+  "physics": "2-D circular cylinder of radius a translating perpendicular to its axis in an unbounded, inviscid, incompressible fluid; added mass per unit span",
+  "reference": {
+    "added_mass_per_unit_span": 3220.132469929538,
+    "formula": "rho * pi * a^2",
+    "source": "Lamb, Hydrodynamics, 6th ed., Sec. 6.10"
+  },
+  "params": {
+    "convergence_panels": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "density": 1025.0,
+    "geometry": "inscribed regular polygon (tensorbem.geometry.regular_polygon)",
+    "panels": 64,
+    "radius": 1.0,
+    "solver": "tensorbem.solver.compute_added_mass_matrix_2d",
+    "tolerance": 0.01
+  },
+  "primary": {
+    "panels": 64,
+    "radius": 1.0,
+    "density": 1025.0,
+    "motion_axis": "x",
+    "added_mass_per_unit_span": 3220.1164680758525,
+    "closed_form_added_mass_per_unit_span": 3220.132469929538,
+    "relative_error": 4.969315341765652e-06,
+    "symmetry_error": 1.9632040642657355e-13,
+    "condition_number": 2.050330425510918,
+    "max_relative_residual_l2": 3.8381566183872885e-16,
+    "area_ratio": 0.9983943930356184
+  },
+  "symmetry": {
+    "added_mass_y": 3220.116468075851,
+    "x_minus_y_relative": 4.2366233214992413e-16
+  },
+  "convergence": [
+    {
+      "added_mass_per_unit_span": 3220.016031316842,
+      "condition_number": 2.103309600312263,
+      "error_vs_inscribed_polygon": 0.006270109210159111,
+      "inscribed_polygon_reference": 3199.9519829166893,
+      "max_relative_residual_l2": 2.389849854098414e-16,
+      "panels": 32,
+      "relative_error": 3.6159572248349805e-05
+    },
+    {
+      "added_mass_per_unit_span": 3220.1164680758525,
+      "condition_number": 2.050330425510918,
+      "error_vs_inscribed_polygon": 0.0015848289915778343,
+      "inscribed_polygon_reference": 3215.0212092548877,
+      "max_relative_residual_l2": 3.8381566183872885e-16,
+      "panels": 64,
+      "relative_error": 4.969315341765652e-06
+    },
+    {
+      "added_mass_per_unit_span": 3220.1303728479356,
+      "condition_number": 2.0248495990182516,
+      "error_vs_inscribed_polygon": 0.00039876263173779694,
+      "inscribed_polygon_reference": 3218.84681702002,
+      "max_relative_residual_l2": 5.291384318299586e-16,
+      "panels": 128,
+      "relative_error": 6.512407864491155e-07
+    },
+    {
+      "added_mass_per_unit_span": 3220.132201526954,
+      "condition_number": 2.012347729772841,
+      "error_vs_inscribed_polygon": 0.00010003587166300572,
+      "inscribed_polygon_reference": 3219.810105016509,
+      "max_relative_residual_l2": 5.499874736853993e-16,
+      "panels": 256,
+      "relative_error": 8.335141068769338e-08
+    }
+  ],
+  "observed_error_order": 2.8632586112702283,
+  "discrete_geometry_reference": {
+    "inscribed_polygon_added_mass_per_unit_span": 3215.0212092548877,
+    "panels": 64,
+    "purpose": "informational: exact added mass of the inscribed polygon itself, not the grading reference",
+    "relative_error_vs_closed_form": 0.0015872827352229875
+  },
+  "crosscheck_dirichlet_energy": {
+    "added_mass_per_unit_span": 3209.81618769536,
+    "panels": 64,
+    "relative_error_vs_closed_form": 0.0032036825598058616,
+    "relative_gap_vs_primary": 0.0031987291399578855,
+    "source": "tensorbem.benchmarks.ellipse_added_mass.run(semi_major=radius, semi_minor=radius)"
+  },
+  "verdict": {
+    "criterion": "relative_error <= 0.01",
+    "pass": true,
+    "relative_error": 4.969315341765652e-06,
+    "status": "PASS"
+  },
+  "reconciliation": {
+    "source": "benchmarks/cylinder_translating_added_mass/result.json",
+    "compared_metrics": 10,
+    "max_abs_metric_diff": 0.0,
+    "per_metric_abs_diff": {
+      "added_mass_per_unit_span": 0.0,
+      "added_mass_relative_error": 0.0,
+      "area_ratio": 0.0,
+      "condition_number": 0.0,
+      "crosscheck_relative_error": 0.0,
+      "crosscheck_relative_gap_vs_primary": 0.0,
+      "discrete_geometry_relative_error": 0.0,
+      "max_relative_residual_l2": 0.0,
+      "observed_error_order": 0.0,
+      "symmetry_error": 0.0
+    },
+    "timing_metrics_compared": [
+      {
+        "name": "sibling_wall_seconds",
+        "this_run": 9.156290207058191,
+        "sibling_artifact": 8.98764368146658
+      }
+    ]
+  }
+}

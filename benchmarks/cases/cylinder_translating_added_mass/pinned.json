@@ -1,0 +1,15 @@
+{
+  "case_id": "CYLINDER-TRANSLATING-ADDED-MASS-64",
+  "pinned_at_utc": "2026-12-29T00:00:00Z",
+  "pinned_at_date": "2026-12-29",
+  "ref": "main",
+  "method": "Read-only: the sibling TensorBEM checkout is pinned to the merged commit of the reviewed case (PR #1454, merge 3b730fb9a77a). The workload creates a temporary read-only worktree at this commit from the shared object store of the sibling checkout, runs the case there, and removes the worktree afterwards. No sibling working tree is modified.",
+  "repositories": {
+    "TensorBEM": {
+      "repo": "cxs503/TensorBEM",
+      "ref": "main",
+      "commit": "3b730fb9a77ab71b26e90a20fe39a1f6d7f91bf1"
+    }
+  },
+  "scope_note": "Spec-time pin. Every run of this case must use this single pinned commit; any re-pin has to be recorded next to the case specification and in the index."
+}
