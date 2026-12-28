@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.1.0",
+  "run_id": "tb-7decdb4e28674af1a0e3955bb0211b28",
+  "benchmark": {
+    "benchmark_id": "tensorbench.bem.wigley3_wave_resistance",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "unknown",
+    "revision": "a0078ef7021d5d8ec6d78352dc1c9c7e31c1ef9a",
+    "dirty": true
+  },
+  "workload": {
+    "workload_id": "tensorbem_wigley3_wave_resistance",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "case": "Wigley III parabolic hull",
+      "scale": "model",
+      "hull": {
+        "L_m": 3.0,
+        "B_m": 0.3,
+        "T_m": 0.1875,
+        "Cb": 0.4444444444444444
+      },
+      "fluid": {
+        "rho_kg_m3": 1025.0,
+        "g_m_s2": 9.80665
+      },
+      "froude_numbers": [
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45
+      ],
+      "upstream": {
+        "repo": "TensorBEM",
+        "ref": "main",
+        "module": "tensorbem.benchmarks.case_wigley3_wave_resistance",
+        "one_command": "PYTHONPATH=src python3 -m tensorbem.benchmarks.case_wigley3_wave_resistance --output <dir>",
+        "documented_wall_seconds": 92,
+        "checkout_discovery": [
+          "--tensorbem-repo",
+          "$TENSORBEM_REPO",
+          "$TENSORBEM_SRC",
+          "sibling directory TensorBEM next to this repository"
+        ]
+      },
+      "reference": {
+        "method": "Michell (1898) far-field integral in the wave-angle form, closed-form Wigley Kochin amplitude, graded composite Gauss in theta",
+        "formula": "Rw = (4 rho g^2/(pi U^2)) int_0^{pi/2} sec^3(theta) |A(theta)|^2 dtheta",
+        "theta_form_levels": [
+          [
+            75,
+            8
+          ],
+          [
+            150,
+            8
+          ],
+          [
+            300,
+            8
+          ],
+          [
+            600,
+            8
+          ],
+          [
+            1200,
+            8
+          ]
+        ],
+        "kind": "published-analytic-form"
+      },
+      "cw_normalisation": {
+        "Cw_LT": "Rw / (0.5 rho U^2 L T) -- the area used by the repository's Wigley drivers",
+        "Cw_wetted": "Rw / (0.5 rho U^2 S_w), S_w from wigley_hydrostatics.wigley_wetted_area_reference",
+        "S_w_m2": 1.3391156794462007,
+        "L_T_m2": 0.5625,
+        "convention": "both sides of the centreplane sheet (|H|^2 carries the factor 4 of the one-side amplitude |A|^2). A one-side convention scales Rw by 1/4 in *both* routes, so the 5% criterion is convention-invariant while the quoted absolute Cw is not; see docs/michell_unit_arbitration.md section 6 ('Sides convention')."
+      },
+      "withheld_markers": {
+        "table_status": {
+          "status": "WITHHELD",
+          "reason": "a tabulated Wigley Cw(Fr) (ITTC / towing tank / printed Michell table) with page citation, stated L/B/T and stated Cw reference area is not available offline in this work tree, and network egress is blocked; not reconstructed from memory"
+        },
+        "absolute_scale": {
+          "status": "WITHHELD",
+          "reason": "no experimental / first-principles Wigley Cw ships with this work tree, so the absolute scale is only fixed relative to the theta form of tensorbem.thin_ship_michell"
+        },
+        "note": "Michell is a thin-ship analytic reference; this benchmark is not an experimental validation"
+      }
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "double (IEEE-754 binary64)"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-28T12:41:44+00:00",
+    "ended_at": "2026-12-28T12:42:32+00:00",
+    "duration_seconds": 47.83267233893275,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/wigley3_wave_resistance/run_case.py --sibling-output tensorbench-runs/wigley3_wave_resistance/sibling_case --metrics tensorbench-runs/wigley3_wave_resistance/metrics.json --artifact benchmarks/cases/wigley3_wave_resistance/reference_artifact.json",
+    "timeout_seconds": 1800.0,
+    "notes": ""
+  },
+  "metrics": [
+    {
+      "name": "wall_time",
+      "value": 47.83267233893275,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        47.83267233893275
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "Cw_LT_Fr0.20",
+      "value": 0.002112196873279997,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.002112196873279997
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_LT_Fr0.25",
+      "value": 0.002532502895435392,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.002532502895435392
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_LT_Fr0.30",
+      "value": 0.005098406459788643,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.005098406459788643
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_LT_Fr0.35",
+      "value": 0.0029707831017945817,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0029707831017945817
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_LT_Fr0.40",
+      "value": 0.006508477667545882,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.006508477667545882
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_LT_Fr0.45",
+      "value": 0.009889802863431744,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.009889802863431744
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * L * T), L*T = 0.5625 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.20",
+      "value": 0.0008872353295955349,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0008872353295955349
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.25",
+      "value": 0.0010637862736933466,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0010637862736933466
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.30",
+      "value": 0.0021416026095797264,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0021416026095797264
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.35",
+      "value": 0.0012478873337145387,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0012478873337145387
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.40",
+      "value": 0.0027339077155071434,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0027339077155071434
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "Cw_wetted_Fr0.45",
+      "value": 0.004154244622825247,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.004154244622825247
+      ],
+      "method": "Cw = Rw / (0.5 * rho * U^2 * S_w), S_w = 1.3391156794462007 m^2, production Kochin route"
+    },
+    {
+      "name": "geometry_gate_max_rel_error",
+      "value": 1.3877787807814457e-16,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        1.3877787807814457e-16
+      ],
+      "better": "lower",
+      "method": "max relative error over the Cb / L/B / B/T / displaced-volume geometry rows of the sibling artifact"
+    },
+    {
+      "name": "kochin_vs_reference_max_rel_error",
+      "value": 0.0003673183178383015,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.0003673183178383015
+      ],
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_kochin - Rw_reference| / Rw_reference"
+    },
+    {
+      "name": "panels_800_vs_reference_max_rel_error",
+      "value": 0.003621782782219364,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.003621782782219364
+      ],
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_panels_800 - Rw_reference| / Rw_reference"
+    },
+    {
+      "name": "panels_finest_panel_count",
+      "value": 12800.0,
+      "unit": "panels",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        12800.0
+      ],
+      "method": "reported panel_count of the finest centreplane-panel level"
+    },
+    {
+      "name": "panels_finest_vs_reference_max_rel_error",
+      "value": 0.00017214349510528675,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        0.00017214349510528675
+      ],
+      "better": "lower",
+      "method": "max over Froude numbers of |Rw_panels_finest - Rw_reference| / Rw_reference"
+    },
+    {
+      "name": "panels_gci",
+      "value": 1.8843078269644152e-05,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        1.8843078269644152e-05
+      ],
+      "better": "lower",
+      "method": "max over Froude numbers of the Roache GCI of the finest three centreplane-panel levels"
+    },
+    {
+      "name": "reference_quadrature_gci",
+      "value": 8.545075722390879e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "samples": [
+        8.545075722390879e-06
+      ],
+      "better": "lower",
+      "method": "max over Froude numbers of the Roache GCI of the finest three theta-form quadrature levels"
+    },
+    {
+      "name": "sibling_wall_seconds",
+      "value": 45.49870753288269,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "single_run",
+      "samples": [
+        45.49870753288269
+      ],
+      "method": "wall_seconds field written by the sibling TensorBEM case module"
+    }
+  ],
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "geometry_gate_cb_l_b",
+        "metric": "geometry_gate_max_rel_error",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "Geometry gate comes first: Cb / L-over-B / B-over-T / displaced volume of the Wigley III hull must match the closed-form values before any resistance number is read (sibling tolerance 1e-12).",
+        "value": 1.3877787807814457e-16,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "kochin_vs_mitchell_far_field_le_5pct",
+        "metric": "kochin_vs_reference_max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.05,
+        "unit": "dimensionless",
+        "rationale": "Sibling criterion resistance_rel_error: worst relative error of the production Kochin route against the Michell far-field reference must stay within 5%.",
+        "value": 0.0003673183178383015,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "panels_finest_vs_mitchell_far_field_le_5pct",
+        "metric": "panels_finest_vs_reference_max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.05,
+        "unit": "dimensionless",
+        "rationale": "Same 5% band for the discretised centreplane-panel route at its finest level.",
+        "value": 0.00017214349510528675,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "reference_quadrature_gci",
+        "metric": "reference_quadrature_gci",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "rationale": "The Michell reference must itself be quadrature-converged below 0.1% (sibling criterion reference_quadrature_gci).",
+        "value": 8.545075722390879e-06,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 4,
+    "criteria_passed": 4,
+    "reference": {
+      "source": "TensorBEM docs/CASE-BEM-WIGLEY3-WAVE-RES.md; Michell, J.H. (1898) The wave resistance of a ship, Phil. Mag. 45(5) 106-123; Tuck, E.O. (1989) J. Austral. Math. Soc. Ser. B 30, 426-445",
+      "kind": "published-analytic-form",
+      "tolerance": 0.05,
+      "tolerance_reason": "5% relative error of the wave resistance Rw against the Michell far-field integral",
+      "sibling_artifact_kochin_max_rel_error": 0.0003673183178383015,
+      "sibling_artifact_panels_finest_max_rel_error": 0.00017214349510528675,
+      "sibling_documented_wall_seconds": 92,
+      "cw_area_convention": "Two normalisations are quoted and both must be named when citing a Cw: Cw_LT = Rw / (0.5 rho U^2 L T) with L*T = 0.5625 m^2 (the repository's Wigley drivers) and Cw_wetted = Rw / (0.5 rho U^2 S_w) with S_w = 1.3391156794462007 m^2.",
+      "validation_status": "Michell thin-ship theory is an analytic reference, not an experimental validation; a tabulated Wigley Cw(Fr) table and the absolute magnitude are WITHHELD in the sibling case (markers copied verbatim from TensorBEM CASE-BEM-WIGLEY3-WAVE-RES)."
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 4,
+    "criteria_passed": 4,
+    "primary_metric": {
+      "name": "kochin_vs_reference_max_rel_error",
+      "value": 0.0003673183178383015,
+      "unit": "dimensionless",
+      "better": "lower"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction."
+  },
+  "artifacts": [
+    {
+      "name": "tb-7decdb4e28674af1a0e3955bb0211b28.stdout.log",
+      "uri": "tb-7decdb4e28674af1a0e3955bb0211b28.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "8f9d31ac3c769c1603c425c0c39743fa791a673e0cfd00102ef53f89b4a94707",
+      "size_bytes": 373
+    },
+    {
+      "name": "tb-7decdb4e28674af1a0e3955bb0211b28.stderr.log",
+      "uri": "tb-7decdb4e28674af1a0e3955bb0211b28.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "352ec1728df8962f27be7345665b638b4d0030806a7715c8126dbd1e0a51dff8",
+    "configuration_sha256": "c14052fbbdf532ecd6a287f2f76e43b643876b1e171e5c54882afc273a85a229",
+    "criteria_sha256": "d274a391faaa4f9aab233bd47f2702c753556f793998645b496c9a37b7b500c2",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 47.83267233893275
+      }
+    ]
+  }
+}

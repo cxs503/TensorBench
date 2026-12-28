@@ -1,0 +1,452 @@
+{
+  "schema": "tensorbench.wigley3_wave_resistance.reference-artifact/v1",
+  "promoted_from": {
+    "repo": "TensorBEM",
+    "case_id": "CASE-BEM-WIGLEY3-WAVE-RES",
+    "schema": "case-pool-entry/v1",
+    "revision": "b3fe88706ab9",
+    "command": "/usr/bin/python3 -m tensorbem.benchmarks.case_wigley3_wave_resistance --output tensorbench-runs/wigley3_wave_resistance/sibling_case",
+    "repro_cmd_documented": "PYTHONPATH=src python3 -m tensorbem.benchmarks.case_wigley3_wave_resistance --output benchmarks/verified/case_bem_wigley3_wave_res",
+    "results_sha256": "37574310dae53e7f5b5a1c57976062e725b9252c8c63d3bcd7249da70497f60b",
+    "wall_seconds": 47.75180530920625,
+    "sibling_reported_wall_seconds": 45.49870753288269
+  },
+  "geometry": {
+    "hull": {
+      "L": 3.0,
+      "B": 0.3,
+      "T": 0.1875
+    },
+    "rows": [
+      {
+        "quantity": "L_over_B",
+        "spec": 10.0,
+        "derived": 10.0,
+        "rel_error": 0.0,
+        "passed": true
+      },
+      {
+        "quantity": "B_over_T",
+        "spec": 1.6,
+        "derived": 1.5999999999999999,
+        "rel_error": 1.3877787807814457e-16,
+        "passed": true
+      },
+      {
+        "quantity": "Cb",
+        "spec": 0.4444444444444444,
+        "derived": 0.4444444444444445,
+        "rel_error": 1.249000902703301e-16,
+        "passed": true
+      },
+      {
+        "quantity": "displaced_volume",
+        "spec": 0.075,
+        "derived": 0.075,
+        "rel_error": 0.0,
+        "passed": true
+      }
+    ],
+    "wetted_area": 1.3391156794462007,
+    "note": "The parabolic form y=(B/2)(1-(2x/L)^2)(1-(z/T)^2) has nabla = 4LBT/9 by construction, hence Cb = 4/9; a resistance number is quoted only after this gate passes.",
+    "passed": true
+  },
+  "fluid": {
+    "rho": 1025.0,
+    "g": 9.80665
+  },
+  "froude_numbers": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45
+  ],
+  "normalisation": {
+    "Cw_LT": "Rw / (0.5 rho U^2 L T) -- the area used by the repository's Wigley drivers",
+    "Cw_wetted": "Rw / (0.5 rho U^2 S_w), S_w from wigley_hydrostatics.wigley_wetted_area_reference",
+    "S_w": 1.3391156794462007,
+    "L_T": 0.5625
+  },
+  "reference": {
+    "method": "Michell (1898) far field in the wave-angle form, closed-form Wigley amplitude, graded composite Gauss in theta (tensorbem.thin_ship_michell.wave_resistance_theta_form)",
+    "formula": "Rw = (4 rho g^2/(pi U^2)) int_0^{pi/2} sec^3(theta)|A(theta)|^2 dtheta",
+    "provenance": {
+      "kind": "published-analytic-form",
+      "citations": [
+        "Michell, J.H. (1898) The wave resistance of a ship, Phil. Mag. 45(5) 106-123 (far-field integral, sec^3 theta weight)",
+        "Tuck, E.O. (1989) The wave resistance formula of J.H. Michell (1898) ..., J. Austral. Math. Soc. Ser. B 30, 426-445 (Kochin form, Wigley test body)"
+      ],
+      "zero_hand_copy": "no reference number is typed in: every value is computed by the theta form from the closed-form amplitude and stored in this artifact",
+      "absolute_scale": {
+        "status": "WITHHELD",
+        "reason": "no experimental / first-principles Wigley Cw ships with this work tree, so the absolute scale is only fixed relative to the theta form of tensorbem.thin_ship_michell",
+        "pointer": "docs/michell_unit_arbitration.md section 6"
+      },
+      "convention": "both sides of the centreplane sheet (|H|^2 carries the factor 4 of the one-side amplitude |A|^2). A one-side convention scales Rw by 1/4 in *both* routes, so the 5% criterion is convention-invariant while the quoted absolute Cw is not; see docs/michell_unit_arbitration.md section 6 ('Sides convention').",
+      "table_status": {
+        "status": "WITHHELD",
+        "reason": "a tabulated Wigley Cw(Fr) (ITTC / towing tank / printed Michell table) with page citation, stated L/B/T and stated Cw reference area is not available offline in this work tree, and network egress is blocked; not reconstructed from memory",
+        "required_artifact": "table page + exact L/B/T + Cw reference area, transcribed by a script that re-reads the source file (zero hand-copy)"
+      }
+    }
+  },
+  "criteria": {
+    "geometry_gate": {
+      "measured": 1.3877787807814457e-16,
+      "limit": 1e-12,
+      "passed": true
+    },
+    "kochin_vs_reference_resistance": {
+      "measured": 0.0003673183178383015,
+      "limit": 0.05,
+      "passed": true
+    },
+    "panels_vs_reference_resistance": {
+      "measured": 0.00017214349510528675,
+      "limit": 0.05,
+      "passed": true
+    },
+    "panels_800_vs_reference_resistance": {
+      "measured": 0.003621782782219364,
+      "limit": 0.05,
+      "passed": true
+    },
+    "reference_quadrature_gci": {
+      "measured": 8.545075722390879e-06,
+      "limit": 0.001,
+      "passed": true
+    },
+    "reference_truncation_drift": {
+      "measured": 5.332000477114112e-06,
+      "limit": 0.001,
+      "passed": true
+    },
+    "panels_gci": {
+      "measured": 1.8843078269644152e-05,
+      "limit": 0.05,
+      "passed": true
+    },
+    "reference_truncation_probe_lam8": {
+      "measured": 0.000970192121735272,
+      "limit": null,
+      "passed": true,
+      "note": "report-only sensitivity: truncating at sec(theta)=8 loses up to this fraction"
+    },
+    "all_passed": true
+  },
+  "table": [
+    {
+      "froude_number": 0.2,
+      "speed_m_s": 1.0848032079598586,
+      "Rw_reference_N": 0.7168235537456323,
+      "Rw_kochin_N": 0.7165602513236836,
+      "kochin_rel_error": 0.0003673183178383015,
+      "Rw_panels_finest_N": 0.7167596417142928,
+      "panels_finest_rel_error": 8.916006038797841e-05,
+      "panels_gci": {
+        "values": [
+          0.7194197329504776,
+          0.7169187145727927,
+          0.7167596417142928
+        ],
+        "refinement": 2.0,
+        "observed_order": 3.9747560538816695,
+        "monotone": true,
+        "gci_fine": 1.8843078269644152e-05
+      },
+      "Cw_reference_LT": 0.0021129730069705554,
+      "Cw_kochin_LT": 0.002112196873279997,
+      "Cw_reference_wetted": 0.0008875613471365434,
+      "Cw_kochin_wetted": 0.0008872353295955349,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 0.7524414399862084,
+          "rel_error": 0.04968849873090972
+        },
+        {
+          "panel_count": 800,
+          "Rw": 0.7194197329504776,
+          "rel_error": 0.003621782782219364
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 0.7169187145727927,
+          "rel_error": 0.00013275348816745418
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 0.7167596417142928,
+          "rel_error": 8.916006038797841e-05
+        }
+      ]
+    },
+    {
+      "froude_number": 0.25,
+      "speed_m_s": 1.3560040099498232,
+      "Rw_reference_N": 1.342588332526817,
+      "Rw_kochin_N": 1.3424196317436663,
+      "kochin_rel_error": 0.00012565339580546253,
+      "Rw_panels_finest_N": 1.3428194503748658,
+      "panels_finest_rel_error": 0.00017214349510528675,
+      "panels_gci": {
+        "values": [
+          1.3435536056093003,
+          1.3428249550577689,
+          1.3428194503748658
+        ],
+        "refinement": 2.0,
+        "observed_order": 7.048423818248574,
+        "monotone": true,
+        "gci_fine": 3.900597098693901e-08
+      },
+      "Cw_reference_LT": 0.002532821153014236,
+      "Cw_kochin_LT": 0.002532502895435392,
+      "Cw_reference_wetted": 0.0010639199588490412,
+      "Cw_kochin_wetted": 0.0010637862736933466,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 1.3589665847290562,
+          "rel_error": 0.012199012761726018
+        },
+        {
+          "panel_count": 800,
+          "Rw": 1.3435536056093003,
+          "rel_error": 0.0007189643013405936
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 1.3428249550577689,
+          "rel_error": 0.0001762435477943317
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 1.3428194503748658,
+          "rel_error": 0.00017214349510528675
+        }
+      ]
+    },
+    {
+      "froude_number": 0.3,
+      "speed_m_s": 1.6272048119397877,
+      "Rw_reference_N": 3.8917804197511754,
+      "Rw_kochin_N": 3.891663597215892,
+      "kochin_rel_error": 3.001776120007619e-05,
+      "Rw_panels_finest_N": 3.891857629984944,
+      "panels_finest_rel_error": 1.9839308861535754e-05,
+      "panels_gci": {
+        "values": [
+          3.892112101039555,
+          3.8918296479337893,
+          3.891857629984944
+        ],
+        "refinement": 2.0,
+        "observed_order": null,
+        "monotone": false,
+        "gci_fine": 8.98736985496703e-06,
+        "note": "non-monotone triple (sign change); GCI replaced by the fine-grid difference"
+      },
+      "Cw_reference_LT": 0.005098559507130392,
+      "Cw_kochin_LT": 0.005098406459788643,
+      "Cw_reference_wetted": 0.0021416668976252293,
+      "Cw_kochin_wetted": 0.0021416026095797264,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 3.89973631927809,
+          "rel_error": 0.0020442827366461067
+        },
+        {
+          "panel_count": 800,
+          "Rw": 3.892112101039555,
+          "rel_error": 8.52261054339692e-05
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 3.8918296479337893,
+          "rel_error": 1.2649270334997005e-05
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 3.891857629984944,
+          "rel_error": 1.9839308861535754e-05
+        }
+      ]
+    },
+    {
+      "froude_number": 0.35,
+      "speed_m_s": 1.8984056139297523,
+      "Rw_reference_N": 3.0865796854212073,
+      "Rw_kochin_N": 3.086493455463113,
+      "kochin_rel_error": 2.793705877792931e-05,
+      "Rw_panels_finest_N": 3.0865338563482134,
+      "panels_finest_rel_error": 1.4847850262978687e-05,
+      "panels_gci": {
+        "values": [
+          3.0865045336452104,
+          3.0865041148517407,
+          3.0865338563482134
+        ],
+        "refinement": 2.0,
+        "observed_order": null,
+        "monotone": false,
+        "gci_fine": 1.204486077949265e-05,
+        "note": "non-monotone triple (sign change); GCI replaced by the fine-grid difference"
+      },
+      "Cw_reference_LT": 0.0029708660990554127,
+      "Cw_kochin_LT": 0.0029707831017945817,
+      "Cw_reference_wetted": 0.0012479221969903063,
+      "Cw_kochin_wetted": 0.0012478873337145387,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 3.090338343013986,
+          "rel_error": 0.0012177419590143849
+        },
+        {
+          "panel_count": 800,
+          "Rw": 3.0865045336452104,
+          "rel_error": 2.4347913760947786e-05
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 3.0865041148517407,
+          "rel_error": 2.4483595814341372e-05
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 3.0865338563482134,
+          "rel_error": 1.4847850262978687e-05
+        }
+      ]
+    },
+    {
+      "froude_number": 0.4,
+      "speed_m_s": 2.1696064159197173,
+      "Rw_reference_N": 8.832036025293156,
+      "Rw_kochin_N": 8.831972913488974,
+      "kochin_rel_error": 7.1457820147003036e-06,
+      "Rw_panels_finest_N": 8.832016173693463,
+      "panels_finest_rel_error": 2.2476810145491196e-06,
+      "panels_gci": {
+        "values": [
+          8.831818188281574,
+          8.831969253419645,
+          8.832016173693463
+        ],
+        "refinement": 2.0,
+        "observed_order": 1.6868874244116852,
+        "monotone": true,
+        "gci_fine": 2.9918056285564388e-06
+      },
+      "Cw_reference_LT": 0.006508524176040881,
+      "Cw_kochin_LT": 0.006508477667545882,
+      "Cw_reference_wetted": 0.002733927251555327,
+      "Cw_kochin_wetted": 0.0027339077155071434,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 8.83352325462017,
+          "rel_error": 0.00016839031484408267
+        },
+        {
+          "panel_count": 800,
+          "Rw": 8.831818188281574,
+          "rel_error": 2.4664416105075133e-05
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 8.831969253419645,
+          "rel_error": 7.560190347956885e-06
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 8.832016173693463,
+          "rel_error": 2.2476810145491196e-06
+        }
+      ]
+    },
+    {
+      "froude_number": 0.45,
+      "speed_m_s": 2.440807217909682,
+      "Rw_reference_N": 16.98526388784892,
+      "Rw_kochin_N": 16.98521267465252,
+      "kochin_rel_error": 3.0151545915486292e-06,
+      "Rw_panels_finest_N": 16.98524102668176,
+      "panels_finest_rel_error": 1.3459412412526535e-06,
+      "panels_gci": {
+        "values": [
+          16.984946345716292,
+          16.98517725691231,
+          16.98524102668176
+        ],
+        "refinement": 2.0,
+        "observed_order": 1.8563935551812778,
+        "monotone": true,
+        "gci_fine": 1.7905394256068987e-06
+      },
+      "Cw_reference_LT": 0.009889832682806167,
+      "Cw_kochin_LT": 0.009889802863431744,
+      "Cw_reference_wetted": 0.004154257148552763,
+      "Cw_kochin_wetted": 0.004154244622825247,
+      "panels_by_level": [
+        {
+          "panel_count": 200,
+          "Rw": 16.985378207634604,
+          "rel_error": 6.730527499539522e-06
+        },
+        {
+          "panel_count": 800,
+          "Rw": 16.984946345716292,
+          "rel_error": 1.8695154501234797e-05
+        },
+        {
+          "panel_count": 3200,
+          "Rw": 16.98517725691231,
+          "rel_error": 5.100358592188979e-06
+        },
+        {
+          "panel_count": 12800,
+          "Rw": 16.98524102668176,
+          "rel_error": 1.3459412412526535e-06
+        }
+      ]
+    }
+  ],
+  "reconciliation": {
+    "source": "benchmarks/verified/case_bem_wigley3_wave_res/results.json",
+    "compared_metrics": 19,
+    "max_abs_metric_diff": 0.0,
+    "per_metric_abs_diff": {
+      "Cw_LT_Fr0.20": 0.0,
+      "Cw_LT_Fr0.25": 0.0,
+      "Cw_LT_Fr0.30": 0.0,
+      "Cw_LT_Fr0.35": 0.0,
+      "Cw_LT_Fr0.40": 0.0,
+      "Cw_LT_Fr0.45": 0.0,
+      "Cw_wetted_Fr0.20": 0.0,
+      "Cw_wetted_Fr0.25": 0.0,
+      "Cw_wetted_Fr0.30": 0.0,
+      "Cw_wetted_Fr0.35": 0.0,
+      "Cw_wetted_Fr0.40": 0.0,
+      "Cw_wetted_Fr0.45": 0.0,
+      "geometry_gate_max_rel_error": 0.0,
+      "kochin_vs_reference_max_rel_error": 0.0,
+      "panels_800_vs_reference_max_rel_error": 0.0,
+      "panels_finest_panel_count": 0.0,
+      "panels_finest_vs_reference_max_rel_error": 0.0,
+      "panels_gci": 0.0,
+      "reference_quadrature_gci": 0.0
+    },
+    "timing_metrics_compared": [
+      {
+        "name": "sibling_wall_seconds",
+        "this_run": 45.49870753288269,
+        "sibling_artifact": 92.45345044136047
+      }
+    ]
+  }
+}
