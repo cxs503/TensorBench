@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "generator": "benchmarks/cases/build_index.py",
+  "cases_dir": "cases",
+  "case_count": 4,
+  "status_counts": {
+    "experimental": 3,
+    "pending": 1
+  },
+  "cases": [
+    {
+      "id": "dtmb5415_fr028",
+      "directory": "dtmb5415",
+      "benchmark_id": "tensorbench.resistance.dtmb5415",
+      "name": "DTMB 5415 surface combatant resistance",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "Ct",
+        "Cf",
+        "Cw",
+        "Re",
+        "Fn"
+      ],
+      "spec": "cases/dtmb5415/spec.json"
+    },
+    {
+      "id": "kvlcc2_fr0142",
+      "directory": "kvlcc2",
+      "benchmark_id": "tensorbench.resistance.kvlcc2",
+      "name": "KVLCC2 VLCC resistance",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "Ct",
+        "Cf",
+        "Cw",
+        "Re",
+        "Fn"
+      ],
+      "spec": "cases/kvlcc2/spec.json"
+    },
+    {
+      "id": "suboff_fr02",
+      "directory": "suboff",
+      "benchmark_id": "tensorbench.resistance.suboff",
+      "name": "DARPA SUBOFF bare hull resistance",
+      "anchor": null,
+      "status": "experimental",
+      "status_source": "benchmark.status",
+      "metrics": [
+        "Ct",
+        "Cf",
+        "Cw",
+        "Re",
+        "Fn"
+      ],
+      "spec": "cases/suboff/spec.json"
+    },
+    {
+      "id": "TP-CI-ARCH-MATRIX",
+      "directory": "tp_ci_arch_matrix",
+      "benchmark_id": "tensorbench.developability.tp_ci_arch_matrix",
+      "name": "TP-CI-ARCH-MATRIX: two-architecture CI matrix with kernel-path assertions",
+      "anchor": {
+        "anchor_id": "W1P-AG-10S",
+        "agenda_item": "AG-10",
+        "case_id": "TP-CI-ARCH-MATRIX",
+        "target_repo": "TensorPhysics"
+      },
+      "status": "pending",
+      "status_source": "spec.status",
+      "metrics": [
+        "architectures_green",
+        "kernel_path_asserted",
+        "case_index_complete",
+        "repositories_green"
+      ],
+      "spec": "cases/tp_ci_arch_matrix/spec.json"
+    }
+  ]
+}
