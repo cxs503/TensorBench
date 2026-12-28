@@ -22,7 +22,6 @@
       "--V", "2.196",
       "--nu", "1.139e-6",
       "--form_factor", "1.200",
-      "--Cw", "0.00080",
       "--Ca", "0.0004",
       "--case_id", "dtmb5415_fr028",
       "--output", "metrics.json"
@@ -37,7 +36,8 @@
       "L_m": 5.720,
       "Fr": 0.28,
       "V_ms": 2.196,
-      "water": "fresh_15C"
+      "water": "fresh_15C",
+      "Cw_method": "computed from L, B, T, Cb and V by Michell thin-ship theory (benchmarks/workloads/resistance_ittc78.py:wave_resistance_coefficient); no constant --Cw passed; previous constant was 0.00080"
     },
     "primary_metric": "Ct"
   },
@@ -82,12 +82,12 @@
   "acceptance": {
     "criteria": [
       {
-        "criterion_id": "Ct_range",
+        "criterion_id": "Ct_rel_error_15pct",
         "metric": "Ct",
         "comparator": "<=",
-        "threshold": 0.00500,
+        "threshold": 0.00437,
         "unit": "dimensionless",
-        "rationale": "DTMB 5415 Ct at Fr=0.28: experimental ~3.80e-3 (Olivieri et al. INSEAN 2001). Threshold at 5.0e-3 allows 32% margin for empirical method uncertainty with physically realistic form factor."
+        "rationale": "DTMB 5415 Ct at target Fr=0.28: experimental reference Ct_exp = 3.80e-3 (Olivieri et al., INSEAN 2001). Threshold = Ct_exp * (1 + 0.15) = 0.00437, i.e. relative error (Ct - Ct_exp) / Ct_exp <= 0.15. The 15% limit is the platform precision standard, fixed forward from the reference value and not back-derived from the measured Ct."
       },
       {
         "criterion_id": "Fn_check",
@@ -110,7 +110,8 @@
       "source": "Olivieri, A. et al., Towing Tank Tests of the DTMB 5415 Model, INSEAN Report, 2001",
       "Ct_exp": 0.00380,
       "Fr": 0.28,
-      "tolerance_pct": 32
+      "tolerance_pct": 15,
+      "tolerance_rule": "relative error of Ct vs Ct_exp <= 0.15 (Ct <= Ct_exp * 1.15)"
     }
   },
   "execution": {

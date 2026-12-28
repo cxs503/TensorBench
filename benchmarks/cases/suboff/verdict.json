@@ -1,0 +1,14 @@
+{
+  "case": "suboff",
+  "metric": "Ct",
+  "ct_exp": 0.00315,
+  "ct_got": 0.005266371612733671,
+  "rel_error": 0.6718640040424352,
+  "tolerance": 0.15,
+  "tolerance_pct": 15,
+  "ct_threshold": 0.0036225,
+  "verdict": "honest-FAIL",
+  "spec_status": "failed",
+  "source": "Huang, T.T. et al., DARPA SUBOFF Model Configurations, DTRC-92/001, 1992",
+  "generated_by": "bash benchmarks/cases/repro.sh"
+}

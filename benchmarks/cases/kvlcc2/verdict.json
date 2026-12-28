@@ -1,0 +1,14 @@
+{
+  "case": "kvlcc2",
+  "metric": "Ct",
+  "ct_exp": 0.0041,
+  "ct_got": 0.01360266395341978,
+  "rel_error": 2.3177229154682384,
+  "tolerance": 0.15,
+  "tolerance_pct": 15,
+  "ct_threshold": 0.004715,
+  "verdict": "honest-FAIL",
+  "spec_status": "failed",
+  "source": "SIMMAN 2008 Workshop on Verification and Validation of Ship Manoeuvring Simulation Methods, MOERI",
+  "generated_by": "bash benchmarks/cases/repro.sh"
+}
