@@ -12,6 +12,12 @@ rather than just a log:
   declared metric contracts (``spec.metrics``);
 * acceptance-criteria evaluation and a deterministic score object, so a benchmark
   can report ``passed`` / ``failed`` / ``not_evaluated`` on its own terms.
+
+Schema version 1.2.0 adds the device and precision fields required by
+``docs/BENCHMARK_SPEC.md`` section 5 (``device_type``, ``device_model``,
+``device_count``, ``device_memory_mb``, ``device_probe``, ``precision_mode``).
+They are probed, never guessed: anything that cannot be observed is recorded as
+``"unknown"``, and the pre-existing environment keys are unchanged.
 """
 from __future__ import annotations
 
@@ -36,7 +42,10 @@ from .criteria import (
     metric_contracts,
 )
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
+
+#: Sentinel for environment values that could not be probed. Never guess.
+UNKNOWN = "unknown"
 
 
 def _utc_now() -> str:
@@ -75,6 +84,82 @@ def _git_revision(cwd: Path) -> tuple[str, bool | None]:
         return revision, dirty
     except (OSError, subprocess.SubprocessError):
         return "unknown", None
+
+
+def _probe_device() -> dict[str, Any]:
+    """Best-effort, never-raising probe of the device the workload can use.
+
+    Contract (docs/BENCHMARK_SPEC.md section 5): record only facts actually
+    observed; a value that cannot be probed is the string ``"unknown"``.
+
+    * An accelerator is reported only when the CUDA runtime exposes one through
+      torch (``device_type="gpu"``, model/count/total memory from the runtime).
+    * Without an accelerator the host CPU is the device the workload runs on
+      (``device_type="cpu"``); its model is whatever ``platform.processor()``
+      reports and its memory is left unknown (CPU memory is host RAM, not a
+      device property; see the existing ``cpu`` / ``memory_bytes`` fields).
+    * ``device_probe`` records which probe produced the record so an auditor can
+      tell a real probe from a fallback.
+    """
+    info: dict[str, Any] = {
+        "device_type": "cpu",
+        "device_model": platform.processor() or UNKNOWN,
+        "device_count": 1,
+        "device_memory_mb": UNKNOWN,
+        "device_probe": "platform",
+    }
+    try:
+        import torch  # noqa: F401  (optional dependency; absence is not an error)
+    except Exception:
+        info["device_probe"] = "torch_unavailable"
+        return info
+    try:
+        cuda_available = bool(torch.cuda.is_available())
+    except Exception:
+        info["device_probe"] = "torch_cuda_probe_failed"
+        return info
+    if not cuda_available:
+        info["device_probe"] = "torch_cpu_only"
+        return info
+
+    count: Any = UNKNOWN
+    model: Any = UNKNOWN
+    memory_mb: Any = UNKNOWN
+    try:
+        count = int(torch.cuda.device_count())
+    except Exception:
+        pass
+    try:
+        props = torch.cuda.get_device_properties(0)
+        name = getattr(props, "name", None)
+        if isinstance(name, str) and name:
+            model = name
+        total = getattr(props, "total_memory", None)
+        if isinstance(total, (int, float)) and total > 0:
+            memory_mb = int(total // (1024 * 1024))
+    except Exception:
+        pass
+    info.update(
+        device_type="gpu",
+        device_model=model,
+        device_count=count,
+        device_memory_mb=memory_mb,
+        device_probe="torch_cuda",
+    )
+    return info
+
+
+def _detect_precision_mode(workload: dict[str, Any]) -> str:
+    """Precision mode actually in effect, as declared by the workload spec.
+
+    The runner cannot see inside the workload process, so an undeclared
+    precision is reported as ``"unknown"`` instead of being inferred from the
+    interpreter or library defaults.
+    """
+    declared = workload.get("precision")
+    if isinstance(declared, str) and declared.strip():
+        return declared
+    return UNKNOWN
 
 
 def _validate_spec(spec: dict[str, Any]) -> None:
@@ -359,6 +444,8 @@ def run_benchmark(
             "cpu_cores": os.cpu_count() or 1,
             "runtime": {"python": platform.python_version()},
             "precision": workload.get("precision", "not_declared"),
+            "precision_mode": _detect_precision_mode(workload),
+            **_probe_device(),
         },
         "execution": {
             "status": overall_status,

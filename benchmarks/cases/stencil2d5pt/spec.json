@@ -1,0 +1,168 @@
+{
+  "benchmark": {
+    "benchmark_id": "tensorbench.stencil2d5pt.dual-record",
+    "name": "2-D five-point FTCS stencil: equal-accuracy CPU/accelerator dual record",
+    "domain": "scientific",
+    "version": "1.0.0",
+    "owner": "TensorBench",
+    "description": "Same torch stencil workload as benchmarks/reference/stencil2d5pt, with the device chosen by parameter (cpu / cuda / auto), so one specification yields a CPU record and an accelerator record whose correctness metric is directly comparable. Used to measure time-to-solution at equal accuracy and to audit device/precision environment capture.",
+    "status": "experimental"
+  },
+  "implementation": {
+    "project": "TensorBench case stencil2d5pt (torch five-point FTCS, dual device record)"
+  },
+  "workload": {
+    "workload_id": "stencil2d5pt-torch",
+    "version": "1.0.0",
+    "command": [
+      "python3",
+      "benchmarks/cases/stencil2d5pt/stencil2d5pt_torch.py",
+      "--backend",
+      "auto",
+      "--n",
+      "96",
+      "--steps",
+      "400",
+      "--alpha",
+      "1.0",
+      "--length",
+      "1.0",
+      "--amplitude",
+      "1.0",
+      "--warmup-sweeps",
+      "5",
+      "--dtype",
+      "float64",
+      "--out",
+      "runs/stencil2d5pt-torch/metrics.json"
+    ],
+    "cwd": ".",
+    "precision": "float64",
+    "primary_metric": "throughput_mlups",
+    "configuration": {
+      "n": 96,
+      "steps": 400,
+      "alpha": 1.0,
+      "length": 1.0,
+      "amplitude": 1.0,
+      "dtype": "float64",
+      "warmup_sweeps": 5,
+      "backend_argument": "auto",
+      "scheme": "FTCS five-point, periodic (torch.roll) on a torch tensor",
+      "diffusion_number": 0.1
+    },
+    "output": {
+      "metrics_file": "runs/stencil2d5pt-torch/metrics.json"
+    }
+  },
+  "metrics": [
+    {
+      "name": "max_rel_error",
+      "unit": "relative",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "method": "max |u_num - u_exact| / amplitude at t = steps*dt against u(x,y,t) = A*exp(-2*alpha*k^2*t)*sin(kx)*sin(ky), k=2*pi/L"
+    },
+    {
+      "name": "l2_rel_error",
+      "unit": "relative",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "method": "||u_num - u_exact||_2 / ||u_exact||_2 over the interior"
+    },
+    {
+      "name": "conservation_drift",
+      "unit": "absolute",
+      "kind": "derived",
+      "aggregation": "max",
+      "better": "lower",
+      "method": "|mean(u_final) - mean(u_initial)|; a periodic Laplacian annihilates constants"
+    },
+    {
+      "name": "throughput_mlups",
+      "unit": "MLUPS",
+      "kind": "derived",
+      "aggregation": "median",
+      "better": "higher",
+      "method": "n*n*steps / sweep_seconds / 1e6, sweeps only (warm-up excluded)"
+    },
+    {
+      "name": "step_seconds",
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "better": "lower",
+      "method": "sweep_seconds / steps"
+    },
+    {
+      "name": "sweep_seconds",
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "better": "lower",
+      "method": "time.perf_counter over the measured sweeps, bracketed by torch.cuda.synchronize when the device is CUDA; this is the time-to-solution used for the device comparison"
+    },
+    {
+      "name": "field_sum",
+      "unit": "absolute",
+      "kind": "derived",
+      "aggregation": "median",
+      "method": "sum of the final interior field"
+    },
+    {
+      "name": "diffusion_number",
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "method": "alpha*dt/h^2"
+    },
+    {
+      "name": "total_time",
+      "unit": "seconds",
+      "kind": "derived",
+      "aggregation": "median",
+      "method": "steps*dt"
+    },
+    {
+      "name": "backend_cuda",
+      "unit": "boolean_as_float",
+      "kind": "measured",
+      "aggregation": "median",
+      "method": "1.0 when the measured sweeps ran on a CUDA device, 0.0 when they ran on the CPU"
+    }
+  ],
+  "acceptance": {
+    "criteria": [
+      {
+        "criterion_id": "max_rel_error_vs_analytic",
+        "metric": "max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.003,
+        "unit": "relative",
+        "rationale": "FTCS truncation is O(dt)+O(h^2); with h=1/96, dt=0.1*h^2/alpha the observed reference error is 1.737e-05, so 3.0e-3 is a ~170x margin that still rejects any implementation that loses the scheme. Fixed before the first run."
+      },
+      {
+        "criterion_id": "mean-conservation",
+        "metric": "conservation_drift",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "absolute",
+        "rationale": "A periodic five-point Laplacian annihilates constants, so the discrete mean is conserved up to float64 round-off."
+      }
+    ],
+    "reference": {
+      "kind": "analytic",
+      "source": "u(x,y,t) = A * exp(-2*alpha*k^2*t) * sin(k*x) * sin(k*y), k = 2*pi/L; exact solution of u_t = alpha*(u_xx + u_yy) on the periodic square",
+      "expected_max_rel_error_scale": "~1.7e-05 for the reference discretisation (benchmarks/reference/stencil2d5pt, n=96, steps=400); the criterion above is 3.0e-3"
+    }
+  },
+  "protocol": {
+    "warmup": 0,
+    "repetitions": 3
+  },
+  "execution": {
+    "timeout_seconds": 300
+  }
+}

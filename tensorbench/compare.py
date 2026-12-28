@@ -34,6 +34,7 @@ _HARD_CHECKS = (
 _SOFT_CHECKS = (
     ("environment.architecture", "architecture"),
     ("environment.os", "operating system"),
+    ("environment.device_type", "device type"),
     ("workload.repetitions", "repetition count"),
 )
 

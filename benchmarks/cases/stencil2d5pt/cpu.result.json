@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.2.0",
+  "run_id": "tb-a9710a29545c484a8c740a1ce9a6b73d",
+  "benchmark": {
+    "benchmark_id": "tensorbench.stencil2d5pt.dual-record",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorBench case stencil2d5pt (torch five-point FTCS, dual device record)",
+    "revision": "8bc8d7bbf0467862136726c2488ccc1d8c838b13",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "stencil2d5pt-torch",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "n": 96,
+      "steps": 400,
+      "alpha": 1.0,
+      "length": 1.0,
+      "amplitude": 1.0,
+      "dtype": "float64",
+      "warmup_sweeps": 5,
+      "backend_argument": "auto",
+      "scheme": "FTCS five-point, periodic (torch.roll) on a torch tensor",
+      "diffusion_number": 0.1
+    },
+    "repetitions": 3
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "float64",
+    "precision_mode": "float64",
+    "device_type": "cpu",
+    "device_model": "loongarch64",
+    "device_count": 1,
+    "device_memory_mb": "unknown",
+    "device_probe": "torch_cpu_only"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-28T12:37:16+00:00",
+    "ended_at": "2026-12-28T12:37:36+00:00",
+    "duration_seconds": 19.693090718239546,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/stencil2d5pt/stencil2d5pt_torch.py --backend auto --n 96 --steps 400 --alpha 1.0 --length 1.0 --amplitude 1.0 --warmup-sweeps 5 --dtype float64 --out runs/stencil2d5pt-torch/metrics.json",
+    "timeout_seconds": 300.0,
+    "notes": ""
+  },
+  "metrics": [
+    {
+      "name": "wall_time",
+      "value": 6.500294417142868,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        6.500294417142868,
+        6.268811669200659,
+        6.923984631896019
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "backend_cuda",
+      "value": 0.0,
+      "unit": "boolean_as_float",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "method": "1.0 when the measured sweeps ran on a CUDA device, 0.0 when they ran on the CPU"
+    },
+    {
+      "name": "conservation_drift",
+      "value": 3.4935403335644033e-19,
+      "unit": "absolute",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        3.4935403335644033e-19,
+        3.4935403335644033e-19,
+        3.4935403335644033e-19
+      ],
+      "better": "lower",
+      "method": "|mean(u_final) - mean(u_initial)|; a periodic Laplacian annihilates constants"
+    },
+    {
+      "name": "diffusion_number",
+      "value": 0.09999999999999999,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.09999999999999999,
+        0.09999999999999999,
+        0.09999999999999999
+      ],
+      "method": "alpha*dt/h^2"
+    },
+    {
+      "name": "field_sum",
+      "value": 3.774758283725532e-15,
+      "unit": "absolute",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        3.774758283725532e-15,
+        3.774758283725532e-15,
+        3.774758283725532e-15
+      ],
+      "method": "sum of the final interior field"
+    },
+    {
+      "name": "l2_rel_error",
+      "value": 2.446278425317782e-05,
+      "unit": "relative",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        2.446278425317782e-05,
+        2.446278425317782e-05,
+        2.446278425317782e-05
+      ],
+      "better": "lower",
+      "method": "||u_num - u_exact||_2 / ||u_exact||_2 over the interior"
+    },
+    {
+      "name": "max_rel_error",
+      "value": 1.7365028984972497e-05,
+      "unit": "relative",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        1.7365028984972497e-05,
+        1.7365028984972497e-05,
+        1.7365028984972497e-05
+      ],
+      "better": "lower",
+      "method": "max |u_num - u_exact| / amplitude at t = steps*dt against u(x,y,t) = A*exp(-2*alpha*k^2*t)*sin(kx)*sin(ky), k=2*pi/L"
+    },
+    {
+      "name": "step_seconds",
+      "value": 0.0003962484281510115,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        0.00040184027515351774,
+        0.00039514508098363875,
+        0.0003962484281510115
+      ],
+      "better": "lower",
+      "method": "sweep_seconds / steps"
+    },
+    {
+      "name": "sweep_seconds",
+      "value": 0.1584993712604046,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        0.1607361100614071,
+        0.1580580323934555,
+        0.1584993712604046
+      ],
+      "better": "lower",
+      "method": "time.perf_counter over the measured sweeps, bracketed by torch.cuda.synchronize when the device is CUDA; this is the time-to-solution used for the device comparison"
+    },
+    {
+      "name": "throughput_mlups",
+      "value": 23.25813642467688,
+      "unit": "MLUPS",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        22.93448559002492,
+        23.323079151228495,
+        23.25813642467688
+      ],
+      "better": "higher",
+      "method": "n*n*steps / sweep_seconds / 1e6, sweeps only (warm-up excluded)"
+    },
+    {
+      "name": "total_time",
+      "value": 0.004340277777777777,
+      "unit": "seconds",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.004340277777777777,
+        0.004340277777777777,
+        0.004340277777777777
+      ],
+      "method": "steps*dt"
+    }
+  ],
+  "acceptance": {
+    "status": "passed",
+    "criteria": [
+      {
+        "criterion_id": "max_rel_error_vs_analytic",
+        "metric": "max_rel_error",
+        "comparator": "<=",
+        "threshold": 0.003,
+        "unit": "relative",
+        "rationale": "FTCS truncation is O(dt)+O(h^2); with h=1/96, dt=0.1*h^2/alpha the observed reference error is 1.737e-05, so 3.0e-3 is a ~170x margin that still rejects any implementation that loses the scheme. Fixed before the first run.",
+        "value": 1.7365028984972497e-05,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "mean-conservation",
+        "metric": "conservation_drift",
+        "comparator": "<=",
+        "threshold": 1e-09,
+        "unit": "absolute",
+        "rationale": "A periodic five-point Laplacian annihilates constants, so the discrete mean is conserved up to float64 round-off.",
+        "value": 3.4935403335644033e-19,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "reference": {
+      "kind": "analytic",
+      "source": "u(x,y,t) = A * exp(-2*alpha*k^2*t) * sin(k*x) * sin(k*y), k = 2*pi/L; exact solution of u_t = alpha*(u_xx + u_yy) on the periodic square",
+      "expected_max_rel_error_scale": "~1.7e-05 for the reference discretisation (benchmarks/reference/stencil2d5pt, n=96, steps=400); the criterion above is 3.0e-3"
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 1.0,
+    "status": "passed",
+    "criteria_total": 2,
+    "criteria_passed": 2,
+    "primary_metric": {
+      "name": "throughput_mlups",
+      "value": 23.25813642467688,
+      "unit": "MLUPS",
+      "better": "higher"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction."
+  },
+  "artifacts": [
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r1.stdout.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r1.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "0c9a1805f69762f0ff0ebed6da783fc3a097eecfdf4c28638b3d47395a9e12b1",
+      "size_bytes": 115
+    },
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r1.stderr.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r1.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r2.stdout.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r2.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "81a4d86a014f6b4abba8109aa96cd611b86b047f27d9eaee2ff25d28925083c1",
+      "size_bytes": 115
+    },
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r2.stderr.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r2.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r3.stdout.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r3.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b688211b07b97a1465dd16019a994038402548786a6e2dbfbf8955b855511b52",
+      "size_bytes": 115
+    },
+    {
+      "name": "tb-a9710a29545c484a8c740a1ce9a6b73d.r3.stderr.log",
+      "uri": "tb-a9710a29545c484a8c740a1ce9a6b73d.r3.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "passed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "60c1a7b882b897a6972a4dbd9afdb5a667a76aa9fb40669a9f3058233b6a2376",
+    "configuration_sha256": "f25eb6b98b92aca8f2f6bb42577a78b5ab99f01b399875c4adc8b3a6f9c1a0b8",
+    "criteria_sha256": "3c18b72ac049718084609b49037007aee552d5e9f78361395f1b568fd8e10027",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 6.500294417142868
+      },
+      {
+        "repetition": 2,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 6.268811669200659
+      },
+      {
+        "repetition": 3,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 6.923984631896019
+      }
+    ]
+  }
+}
