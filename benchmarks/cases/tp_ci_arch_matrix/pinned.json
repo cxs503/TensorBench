@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "repository": "TensorPhysics",
+    "workflow": "tests.yml",
+    "run_id": 52408478767,
+    "head_sha": "32dd33c019661dd6125638ae058a1bbfa3b9c5e3",
+    "created_at": "2026-12-28T23:28:15Z",
+    "conclusion": "failure",
+    "event": "push",
+    "branch": "main"
+  },
+  "artifacts": [
+    {
+      "id": 18099774331,
+      "name": "ci-evidence-x86-64-py3.10",
+      "size_bytes": 401,
+      "expires_at": "2027-03-28T23:28:15Z"
+    },
+    {
+      "id": 18099331487,
+      "name": "ci-evidence-x86-64-py3.11",
+      "size_bytes": 401,
+      "expires_at": "2027-03-28T23:28:15Z"
+    },
+    {
+      "id": 18100455720,
+      "name": "ci-evidence-x86-64-py3.12",
+      "size_bytes": 401,
+      "expires_at": "2027-03-28T23:28:15Z"
+    },
+    {
+      "id": 18099217466,
+      "name": "ci-evidence-arm64-py3.11",
+      "size_bytes": 399,
+      "expires_at": "2027-03-28T23:28:15Z"
+    }
+  ],
+  "legs": {
+    "ci-evidence-arm64-py3.11.json": {
+      "sha256": "0b116400beb3cb450ed7143bab5721e08b7cb18de7b1b52b9182d1869e5091cd",
+      "size_bytes": 531
+    },
+    "ci-evidence-x86-64-py3.10.json": {
+      "sha256": "b30cd6459e112fd6b2887d398e5ff46f12737479a2ce8bbc2dc6c8bf5776549c",
+      "size_bytes": 532
+    },
+    "ci-evidence-x86-64-py3.11.json": {
+      "sha256": "b30cd6459e112fd6b2887d398e5ff46f12737479a2ce8bbc2dc6c8bf5776549c",
+      "size_bytes": 532
+    },
+    "ci-evidence-x86-64-py3.12.json": {
+      "sha256": "b30cd6459e112fd6b2887d398e5ff46f12737479a2ce8bbc2dc6c8bf5776549c",
+      "size_bytes": 532
+    }
+  },
+  "downloaded_at": "2026-12-29T01:35:05Z",
+  "note": "Artifact zip contents are the per-leg ci_evidence.json files; each leg file is stored byte-for-byte unchanged under evidence/legs/."
+}

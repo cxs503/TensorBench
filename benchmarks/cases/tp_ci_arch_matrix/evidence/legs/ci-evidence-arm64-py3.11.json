@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "records": [
+    {
+      "repo": "TensorPhysics",
+      "commit": "32dd33c019661dd6125638ae058a1bbfa3b9c5e3",
+      "arch": "arm64",
+      "tests_green": false,
+      "label": "run",
+      "kernel_path_probe": {
+        "generalized_eigenvalue": "scipy_eigh",
+        "inverse_gaussian_cdf": "scipy_invgauss"
+      },
+      "kernel_path_expected": {
+        "generalized_eigenvalue": "scipy_eigh",
+        "inverse_gaussian_cdf": "scipy_invgauss"
+      },
+      "workflow": "tests.yml"
+    }
+  ]
+}
