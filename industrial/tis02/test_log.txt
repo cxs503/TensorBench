@@ -1,0 +1,13 @@
+test_actual_archive (test_industrial_verified.VerifiedTest.test_actual_archive) ... ok
+test_actual_bem_failure_cannot_be_promoted (test_industrial_verified.VerifiedTest.test_actual_bem_failure_cannot_be_promoted) ... ok
+test_forged_metric (test_industrial_verified.VerifiedTest.test_forged_metric) ... ok
+test_hash_mismatch (test_industrial_verified.VerifiedTest.test_hash_mismatch) ... ok
+test_missing_binding (test_industrial_verified.VerifiedTest.test_missing_binding) ... ok
+test_path_escape (test_industrial_verified.VerifiedTest.test_path_escape) ... ok
+test_scope_mismatch (test_industrial_verified.VerifiedTest.test_scope_mismatch) ... ok
+test_stale_ci (test_industrial_verified.VerifiedTest.test_stale_ci) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+OK
