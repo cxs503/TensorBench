@@ -1,0 +1,59 @@
+{
+  "revision": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+  "kind": "independent_archived_metric_recheck",
+  "solver_rerun": false,
+  "limits": {
+    "nrms": 0.2,
+    "nmax": 0.4
+  },
+  "results": [
+    {
+      "hull": "III",
+      "panels": 264,
+      "trials": 13,
+      "nrms": 0.5032298046412449,
+      "nmax": 0.7454480766445774,
+      "verdict": "fail"
+    },
+    {
+      "hull": "III",
+      "panels": 480,
+      "trials": 13,
+      "nrms": 0.5007890201140273,
+      "nmax": 0.7425298683260915,
+      "verdict": "fail"
+    },
+    {
+      "hull": "III",
+      "panels": 760,
+      "trials": 13,
+      "nrms": 0.4997752066284999,
+      "nmax": 0.7412109870972937,
+      "verdict": "fail"
+    },
+    {
+      "hull": "IV",
+      "panels": 264,
+      "trials": 7,
+      "nrms": 0.4247562858756124,
+      "nmax": 0.86481577444257,
+      "verdict": "fail"
+    },
+    {
+      "hull": "IV",
+      "panels": 480,
+      "trials": 7,
+      "nrms": 0.4241747176567665,
+      "nmax": 0.8637612167695987,
+      "verdict": "fail"
+    },
+    {
+      "hull": "IV",
+      "panels": 760,
+      "trials": 7,
+      "nrms": 0.42395238893688175,
+      "nmax": 0.8633987367802716,
+      "verdict": "fail"
+    }
+  ]
+}
