@@ -1,0 +1,42 @@
+{
+  "case": "tensorbench.gemm.tp_gemm_d3q19_step_ad",
+  "run_id": "tb-88a104c3dc244fbfa12209617e89a07d",
+  "archive_recheck": "passed",
+  "criteria_count": 9,
+  "metrics": {
+    "forward_rel_diff_fp64::tensorlbm": 0.0,
+    "forward_rel_diff_fp64::tensordg": 0.0,
+    "forward_rel_diff_fp64::tensorfvm": 0.0,
+    "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
+    "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
+    "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
+    "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9507316355255783,
+    "step_wallclock_ratio_module_vs_native::tensordg": 0.8560454346329558,
+    "step_wallclock_ratio_module_vs_native::tensorfvm": 1.0319984618765106
+  },
+  "pin_drift": {
+    "TensorPhysics": {
+      "pin": "a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5",
+      "observed": "46b3dea375384ad44d3d1278cbc7b147c2065299",
+      "matches": false
+    },
+    "TensorLBM": {
+      "pin": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d",
+      "observed": "dd81c519e888142ceee4da0ee0395a175a432365",
+      "matches": false
+    },
+    "TensorDG": {
+      "pin": "523d3d55c0a61da73c102ae067900a3392fac30b",
+      "observed": "d2394aca1af7c3214396a3c6de9be6e4b8a0f963",
+      "matches": false
+    },
+    "TensorFVM": {
+      "pin": "ca7a91d8ae96634f5a2651de8b31d954044c28ee",
+      "observed": "93f8df54c60d3ff2d1197a1d5cae1623aae6de12",
+      "matches": false
+    }
+  },
+  "current_revision_evidence": false,
+  "new_timing_measurements": false,
+  "migration_authorized": false
+}
