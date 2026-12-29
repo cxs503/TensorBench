@@ -6,11 +6,11 @@
     "domain": "scientific",
     "version": "1.0.0",
     "owner": "TensorBench",
-    "description": "Spec-time case for TensorPhysics HPC agenda item AG-03 (2026-12). Hypothesis under test: if the mixed-precision VJP gate is expressed as two machine-checkable conditions (FP64 forward relative difference <= 1e-12 for the same trajectory; gradient relative error vs centred finite difference <= 1e-2), then the BF16 failure observed at L=40 (1.80e-2) is either repaired below 1e-2 or permanently rejected from the production path, and L in {8, 40, 60, 120} all pass or fail consistently across repeats. Acceptance per the agenda: for each L in {8, 40, 60} and 5 repeats, the FP64 forward difference is 0, the gradient vs centred FD is <= 1e-2 for bfloat16 and <= 1e-5 for float32, and the same gate rejects a deliberately corrupted backward (negative control). Falsified if bf16 is within tolerance at any L (then the 'exposed at L=40' narrative does not hold), or if the negative control is not rejected (the gate is empty). Status is pending: the workload (gate test plus the mixed-precision VJP runs) is delivered by the TensorPhysics implementation ticket; no result.json exists for this case until then, and the expected first run is red on the known-failing baseline (bf16 at L=40, 1.80e-2 > 1e-2).",
-    "status": "pending"
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-03 (2026-12). Hypothesis under test: if the mixed-precision VJP gate is expressed as two machine-checkable conditions (FP64 forward relative difference <= 1e-12 for the same trajectory; gradient relative error vs centred finite difference <= 1e-2), then the BF16 failure observed at L=40 (1.80e-2) is either repaired below 1e-2 or permanently rejected from the production path, and L in {8, 40, 60, 120} all pass or fail consistently across repeats. Acceptance per the agenda: for each L in {8, 40, 60} and 5 repeats, the FP64 forward difference is 0, the gradient vs centred FD is <= 1e-2 for bfloat16 and <= 1e-5 for float32, and the same gate rejects a deliberately corrupted backward (negative control). Falsified if bf16 is within tolerance at any L (then the 'exposed at L=40' narrative does not hold), or if the negative control is not rejected (the gate is empty). Status is experimental: the workload (gate test plus the mixed-precision VJP runs) is registered with a real result (see result.json); the bf16 criterion at L=40 is an honest FAIL (1.79e-2 > 1e-2, 5/5 repeats consistent), so the known-failing baseline is recorded as rejected by the gate.",
+    "status": "experimental"
   },
-  "status": "pending",
-  "status_reason": "pending: the workload (mixed-precision VJP gate test) is delivered by the TensorPhysics implementation ticket (agenda AG-03 wave-1 split: spec first in TensorBench, gate test later in TensorPhysics); until it lands, the runner refuses to execute this case and no result.json may be fabricated. The expected first run is red on the known-failing baseline (bf16 at L=40: 1.80e-2 vs the 1e-2 gate).",
+  "status": "experimental",
+  "status_reason": "experimental: the workload (mixed-precision VJP gate test) is delivered by the TensorPhysics implementation ticket (PR #813, merge e493dc95356a) and this registration run produced a real result (see result.json). The gate correctly rejects bf16 at L=40 (1.79e-2 > 1e-2, 5/5 repeats consistent) while admitting fp32/fp64 at every L and rejecting the negative control at every L; the case is registered as experimental because the bf16_grad_fd_l40 criterion is an honest FAIL on the known-failing baseline.",
   "anchor": {
     "anchor_id": "W1P-AG-03S",
     "case_id": "TP-MIXED-VJP-GATE-L40L60",
@@ -23,7 +23,7 @@
     "version": "1.0.0",
     "cwd": ".",
     "output": {
-      "metrics_file": "metrics.json"
+      "metrics_file": "tensorbench-runs/tp_mixed_vjp_gate_l40l60/metrics.json"
     },
     "configuration": {
       "trajectory": "SUBOFF hull trajectory, the same trajectory across all precision modes and all L (the trajectory files of the sibling phase-2 runs: suboff-smoke.json for L=8, suboff09.json for L=40, suboff09-l60.json for L=60); the implementation ticket pins the exact trajectory files next to the case",
@@ -58,7 +58,13 @@
       },
       "command_shape": "provided by the implementation ticket: one workload command that, for each L in {8, 40, 60} and each of the 5 repeats, runs the FP64 reference forward, the float32 and bfloat16 mixed-precision VJPs, the centred finite-difference reference, and the negative control, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>'"
     },
-    "primary_metric": "grad_rel_error_bf16_vs_centred_fd"
+    "primary_metric": "grad_rel_error_bf16_vs_centred_fd",
+    "command": [
+      "python3",
+      "benchmarks/cases/tp_mixed_vjp_gate_l40l60/workload.py",
+      "--metrics",
+      "tensorbench-runs/tp_mixed_vjp_gate_l40l60/metrics.json"
+    ]
   },
   "metrics": [
     {

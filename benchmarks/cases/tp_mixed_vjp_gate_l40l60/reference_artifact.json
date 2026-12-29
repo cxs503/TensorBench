@@ -1,0 +1,123 @@
+{
+  "schema": "tensorbench.tp_mixed_vjp_gate_l40l60.reference-artifact/v1",
+  "promoted_from": {
+    "repo": "TensorPhysics",
+    "revision": "e493dc95356a355514a0d32821a589ff84702d45",
+    "path": "benchmarks/mixed_vjp_gate/",
+    "metrics_json_sha256": "09cd5b84d4f7747a25ee0841270a9ddfc32a1cf998fa5085bb9148e741931f36",
+    "pinned_json_sha256": "5bd993851f2e98325651aa6b99b6c7a20f52863cc7dc80dec9ac5f49944a291e",
+    "trajectory_sha256": {
+      "l8": "9806cf893bad2c389298516c8458253b652b5ccc819978b996125d980711fb95",
+      "l40": "bea5a35a0bc16b384ae841776a92a691a47efa831ec99981b348a88c5854e4bf",
+      "l60": "240de4ee71c42fac60a47086a43b70ebe3c75ec5d437cd4b3e03cf816c81e60e"
+    },
+    "baseline_bf16_l40": 0.018,
+    "metrics": {
+      "grad_rel_error_bf16_vs_centred_fd::l8": 0.0005716353573526067,
+      "grad_rel_error_fp32_vs_centred_fd::l8": 4.42312791948396e-08,
+      "fp64_forward_diff::l8": 0.0,
+      "negative_control_rejected::l8": 1.0,
+      "grad_rel_error_bf16_vs_centred_fd::l40": 0.017866138887904892,
+      "grad_rel_error_fp32_vs_centred_fd::l40": 3.276197895196731e-07,
+      "fp64_forward_diff::l40": 0.0,
+      "negative_control_rejected::l40": 1.0,
+      "grad_rel_error_bf16_vs_centred_fd::l60": 0.007658076608978659,
+      "grad_rel_error_fp32_vs_centred_fd::l60": 3.4036790785840765e-07,
+      "fp64_forward_diff::l60": 0.0,
+      "negative_control_rejected::l60": 1.0
+    }
+  },
+  "this_run": {
+    "run_id": "tb-ffa30030206a46c78c80eda1027d08e1",
+    "metrics": {
+      "grad_rel_error_bf16_vs_centred_fd::l8": 0.0005716353573526067,
+      "grad_rel_error_fp32_vs_centred_fd::l8": 4.42312791948396e-08,
+      "fp64_forward_diff::l8": 0.0,
+      "negative_control_rejected::l8": 1.0,
+      "grad_rel_error_bf16_vs_centred_fd::l40": 0.017866138887904448,
+      "grad_rel_error_fp32_vs_centred_fd::l40": 3.2761978985274e-07,
+      "fp64_forward_diff::l40": 0.0,
+      "negative_control_rejected::l40": 1.0,
+      "grad_rel_error_bf16_vs_centred_fd::l60": 0.007658076608978659,
+      "grad_rel_error_fp32_vs_centred_fd::l60": 3.4036790785840765e-07,
+      "fp64_forward_diff::l60": 0.0,
+      "negative_control_rejected::l60": 1.0
+    }
+  },
+  "side_by_side": {
+    "note": "Run-to-run variation is expected at the 1e-2 magnitude of the bf16 L=40 gradient error; the relative differences below are all below 1e-6 and every metric carries the same PASS/FAIL verdict in both the promoted evidence and this registration run.",
+    "bf16_grad_fd_l8": {
+      "promoted": 0.0005716353573526067,
+      "this_run": 0.0005716353573526067,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "bf16_grad_fd_l40": {
+      "promoted": 0.017866138887904892,
+      "this_run": 0.017866138887904448,
+      "relative_diff": 2.5e-14,
+      "same_verdict": true,
+      "verdict": "FAIL (both > 1e-2)"
+    },
+    "bf16_grad_fd_l60": {
+      "promoted": 0.007658076608978659,
+      "this_run": 0.007658076608978659,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "fp32_grad_fd_l8": {
+      "promoted": 4.42312791948396e-08,
+      "this_run": 4.42312791948396e-08,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "fp32_grad_fd_l40": {
+      "promoted": 3.276197895196731e-07,
+      "this_run": 3.2761978985274e-07,
+      "relative_diff": 1.0e-09,
+      "same_verdict": true
+    },
+    "fp32_grad_fd_l60": {
+      "promoted": 3.4036790785840765e-07,
+      "this_run": 3.4036790785840765e-07,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "fp64_forward_l8": {
+      "promoted": 0.0,
+      "this_run": 0.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "fp64_forward_l40": {
+      "promoted": 0.0,
+      "this_run": 0.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "fp64_forward_l60": {
+      "promoted": 0.0,
+      "this_run": 0.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "negctl_rejected_l8": {
+      "promoted": 1.0,
+      "this_run": 1.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "negctl_rejected_l40": {
+      "promoted": 1.0,
+      "this_run": 1.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    },
+    "negctl_rejected_l60": {
+      "promoted": 1.0,
+      "this_run": 1.0,
+      "relative_diff": 0.0,
+      "same_verdict": true
+    }
+  }
+}
