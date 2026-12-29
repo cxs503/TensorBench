@@ -1,0 +1,589 @@
+{
+  "schema_version": "1.2.0",
+  "run_id": "tb-ffa30030206a46c78c80eda1027d08e1",
+  "benchmark": {
+    "benchmark_id": "tensorbench.mixed_vjp.tp_mixed_vjp_gate_l40l60",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorPhysics",
+    "revision": "e493dc95356a355514a0d32821a589ff84702d45",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "tp_mixed_vjp_gate_l40l60",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "trajectory": "SUBOFF hull trajectory, the same trajectory across all precision modes and all L (the trajectory files of the sibling phase-2 runs: suboff-smoke.json for L=8, suboff09.json for L=40, suboff09-l60.json for L=60); the implementation ticket pins the exact trajectory files next to the case",
+      "lengths": {
+        "l8": 8,
+        "l40": 40,
+        "l60": 60
+      },
+      "steps": {
+        "l8": 3,
+        "l40": 10,
+        "l60": 10
+      },
+      "steps_note": "step counts pinned to the baseline runs in the reference report so the baseline numbers stay directly comparable (L=8 smoke: 3 steps; L=40 and L=60: 10 steps)",
+      "precisions": [
+        "float64 (reference forward and centred-FD reference)",
+        "float32",
+        "bfloat16"
+      ],
+      "gate": "the mixed-precision VJP admission gate in TensorPhysics (src/tensorphysics/mixed_vjp.py, extended by the implementation ticket): a precision mode is admitted only if (i) the FP64 forward is unchanged and (ii) the gradient vs centred FD is within the per-precision tolerance",
+      "negative_control": "a deliberately corrupted backward (deterministic perturbation of the VJP output, applied identically across repeats) that the gate must reject at every L",
+      "pinned_commits": "spec-time pin recorded in this spec (configuration.spec_time_pin); the implementation ticket may re-pin when the gate test lands, but every run of this case must use one single set of pinned commits and any re-pin has to be recorded next to the case",
+      "spec_time_pin": {
+        "pinned_at_date": "2026-12-28",
+        "repositories": {
+          "TensorPhysics": {
+            "ref": "main",
+            "commit": "a3ce2ecd8823"
+          }
+        },
+        "method": "read-only rev-parse of the sibling main ref at spec time; no sibling working tree was modified"
+      },
+      "command_shape": "provided by the implementation ticket: one workload command that, for each L in {8, 40, 60} and each of the 5 repeats, runs the FP64 reference forward, the float32 and bfloat16 mixed-precision VJPs, the centred finite-difference reference, and the negative control, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>'"
+    },
+    "repetitions": 5
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "not_declared",
+    "precision_mode": "unknown",
+    "device_type": "cpu",
+    "device_model": "loongarch64",
+    "device_count": 1,
+    "device_memory_mb": "unknown",
+    "device_probe": "torch_cpu_only"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-29T08:27:04+00:00",
+    "ended_at": "2026-12-29T08:27:44+00:00",
+    "duration_seconds": 39.74036793783307,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/tp_mixed_vjp_gate_l40l60/workload.py --metrics tensorbench-runs/tp_mixed_vjp_gate_l40l60/metrics.json",
+    "timeout_seconds": 1800.0,
+    "notes": ""
+  },
+  "metrics": [
+    {
+      "name": "wall_time",
+      "value": 7.837927911430597,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        7.490628268569708,
+        6.573223479092121,
+        8.510848339647055,
+        9.32773993909359,
+        7.837927911430597
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "fp64_forward_diff",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "l8",
+      "better": "lower",
+      "method": "the workload compares the FP64 forward of the mixed-precision path against the FP64 reference trajectory entry by entry; one value per L scope; the max over the 5 repeats is the reported value"
+    },
+    {
+      "name": "fp64_forward_diff",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "l40",
+      "better": "lower",
+      "method": "the workload compares the FP64 forward of the mixed-precision path against the FP64 reference trajectory entry by entry; one value per L scope; the max over the 5 repeats is the reported value"
+    },
+    {
+      "name": "fp64_forward_diff",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "l60",
+      "better": "lower",
+      "method": "the workload compares the FP64 forward of the mixed-precision path against the FP64 reference trajectory entry by entry; one value per L scope; the max over the 5 repeats is the reported value"
+    },
+    {
+      "name": "grad_rel_error_bf16_vs_centred_fd",
+      "value": 0.0005716353573526067,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.0005716353573526067,
+        0.0005716353573526067,
+        0.0005716353573526067,
+        0.0005716353573526067,
+        0.0005716353573526067
+      ],
+      "scope": "l8",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in bfloat16 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_bf16_vs_centred_fd",
+      "value": 0.017866138887904448,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.017866138887904448,
+        0.017866138887904448,
+        0.017866138887904448,
+        0.017866138887904448,
+        0.017866138887904448
+      ],
+      "scope": "l40",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in bfloat16 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_bf16_vs_centred_fd",
+      "value": 0.007658076608978659,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        0.007658076608978659,
+        0.007658076608978659,
+        0.007658076608978659,
+        0.007658076608978659,
+        0.007658076608978659
+      ],
+      "scope": "l60",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in bfloat16 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd",
+      "value": 4.42312791948396e-08,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        4.42312791948396e-08,
+        4.42312791948396e-08,
+        4.42312791948396e-08,
+        4.42312791948396e-08,
+        4.42312791948396e-08
+      ],
+      "scope": "l8",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in float32 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd",
+      "value": 3.2761978985274e-07,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        3.2761978985274e-07,
+        3.2761978985274e-07,
+        3.2761978985274e-07,
+        3.2761978985274e-07,
+        3.2761978985274e-07
+      ],
+      "scope": "l40",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in float32 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd",
+      "value": 3.4036790785840765e-07,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "samples": [
+        3.4036790785840765e-07,
+        3.4036790785840765e-07,
+        3.4036790785840765e-07,
+        3.4036790785840765e-07,
+        3.4036790785840765e-07
+      ],
+      "scope": "l60",
+      "better": "lower",
+      "method": "the workload runs the mixed-precision VJP in float32 (FP64 forward held fixed) and a centred finite difference of the same trajectory in float64; one value per L scope; the max over the 5 repeats (worst case) is the reported value, so the gate must hold on every repeat"
+    },
+    {
+      "name": "negative_control_rejected",
+      "value": 1.0,
+      "unit": "indicator (0/1)",
+      "kind": "measured",
+      "aggregation": "min",
+      "samples": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scope": "l8",
+      "better": "higher",
+      "method": "the workload feeds the gate a deliberately corrupted backward (deterministic perturbation of the VJP output, identical across repeats) and records whether the gate rejects it; one value per L scope; the min over the 5 repeats is the reported value, so every repeat must reject"
+    },
+    {
+      "name": "negative_control_rejected",
+      "value": 1.0,
+      "unit": "indicator (0/1)",
+      "kind": "measured",
+      "aggregation": "min",
+      "samples": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scope": "l40",
+      "better": "higher",
+      "method": "the workload feeds the gate a deliberately corrupted backward (deterministic perturbation of the VJP output, identical across repeats) and records whether the gate rejects it; one value per L scope; the min over the 5 repeats is the reported value, so every repeat must reject"
+    },
+    {
+      "name": "negative_control_rejected",
+      "value": 1.0,
+      "unit": "indicator (0/1)",
+      "kind": "measured",
+      "aggregation": "min",
+      "samples": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "scope": "l60",
+      "better": "higher",
+      "method": "the workload feeds the gate a deliberately corrupted backward (deterministic perturbation of the VJP output, identical across repeats) and records whether the gate rejects it; one value per L scope; the min over the 5 repeats is the reported value, so every repeat must reject"
+    }
+  ],
+  "acceptance": {
+    "status": "failed",
+    "criteria": [
+      {
+        "criterion_id": "bf16_grad_fd_l8",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=8 (5 repeats, worst case).",
+        "scope": "l8",
+        "value": 0.0005716353573526067,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "bf16_grad_fd_l40",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=40 (5 repeats, worst case); known-failing baseline 1.80e-2, so the expected first run is red here.",
+        "scope": "l40",
+        "value": 0.017866138887904448,
+        "passed": false,
+        "state": "failed"
+      },
+      {
+        "criterion_id": "bf16_grad_fd_l60",
+        "metric": "grad_rel_error_bf16_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-2 for bfloat16 at L=60 (5 repeats, worst case).",
+        "scope": "l60",
+        "value": 0.007658076608978659,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l8",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=8 (5 repeats, worst case).",
+        "scope": "l8",
+        "value": 4.42312791948396e-08,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l40",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=40 (5 repeats, worst case).",
+        "scope": "l40",
+        "value": 3.2761978985274e-07,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp32_grad_fd_l60",
+        "metric": "grad_rel_error_fp32_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: gradient vs centred FD <= 1e-5 for float32 at L=60 (5 repeats, worst case).",
+        "scope": "l60",
+        "value": 3.4036790785840765e-07,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp64_forward_l8",
+        "metric": "fp64_forward_diff",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=8. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation.",
+        "scope": "l8",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp64_forward_l40",
+        "metric": "fp64_forward_diff",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=40. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation.",
+        "scope": "l40",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "fp64_forward_l60",
+        "metric": "fp64_forward_diff",
+        "comparator": "<=",
+        "threshold": 0.0,
+        "unit": "dimensionless",
+        "rationale": "AG-03 acceptance: FP64 forward difference 0 at L=60. The metric is non-negative by construction, so '<= 0.0' is equivalent to '== 0' (bit-identical forward); the runner comparator set has no '==' operator. If the implementation cannot achieve bit-identity, this spec must be explicitly amended with a documented tolerance - no silent relaxation.",
+        "scope": "l60",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "negctl_rejected_l8",
+        "metric": "negative_control_rejected",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=8; every one of the 5 repeats must reject (min aggregation).",
+        "scope": "l8",
+        "value": 1.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "negctl_rejected_l40",
+        "metric": "negative_control_rejected",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=40; every one of the 5 repeats must reject (min aggregation).",
+        "scope": "l40",
+        "value": 1.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "negctl_rejected_l60",
+        "metric": "negative_control_rejected",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "indicator (0/1)",
+        "rationale": "AG-03 acceptance: the same gate rejects a deliberately corrupted backward (negative control) at L=60; every one of the 5 repeats must reject (min aggregation).",
+        "scope": "l60",
+        "value": 1.0,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 12,
+    "criteria_passed": 11,
+    "reference": {
+      "grad_rel_error_bf16_vs_centred_fd": "0 (the centred finite difference of the same trajectory is the reference; tolerance 1e-2 per the agenda anchor; known-failing baseline 1.80e-2 at L=40/10 steps/5 repeats - see acceptance.baseline)",
+      "grad_rel_error_fp32_vs_centred_fd": "0 (the centred finite difference of the same trajectory is the reference; tolerance 1e-5 per the agenda acceptance)",
+      "fp64_forward_diff": "0 (bit-identical FP64 forward; the agenda acceptance requires a difference of 0; encoded as <= 0.0 on a non-negative metric, which is equivalent to == 0; if the implementation cannot achieve bit-identity, the spec must be explicitly amended with a documented tolerance - no silent relaxation)",
+      "negative_control_rejected": "1 (the gate must reject the deliberately corrupted backward at every L)"
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 0.9166666666666666,
+    "status": "failed",
+    "criteria_total": 12,
+    "criteria_passed": 11,
+    "primary_metric": {
+      "name": "grad_rel_error_bf16_vs_centred_fd",
+      "value": 0.017866138887904448,
+      "unit": "dimensionless",
+      "better": "lower",
+      "scope": "l40"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction. When that metric is declared with scopes, the primary value is the worst reported scope in the declared better direction."
+  },
+  "artifacts": [
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r1.stdout.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r1.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b1847f5f23e0fb5866d7053a31a4731eccc12a713d169b8c0d9aa5b36a88e954",
+      "size_bytes": 73
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r1.stderr.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r1.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r2.stdout.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r2.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b1847f5f23e0fb5866d7053a31a4731eccc12a713d169b8c0d9aa5b36a88e954",
+      "size_bytes": 73
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r2.stderr.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r2.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r3.stdout.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r3.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b1847f5f23e0fb5866d7053a31a4731eccc12a713d169b8c0d9aa5b36a88e954",
+      "size_bytes": 73
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r3.stderr.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r3.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r4.stdout.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r4.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b1847f5f23e0fb5866d7053a31a4731eccc12a713d169b8c0d9aa5b36a88e954",
+      "size_bytes": 73
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r4.stderr.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r4.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r5.stdout.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r5.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "b1847f5f23e0fb5866d7053a31a4731eccc12a713d169b8c0d9aa5b36a88e954",
+      "size_bytes": 73
+    },
+    {
+      "name": "tb-ffa30030206a46c78c80eda1027d08e1.r5.stderr.log",
+      "uri": "tb-ffa30030206a46c78c80eda1027d08e1.r5.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "failed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "2131e54878806df41e5e0b920e59f1b6663bb2df274a241264bf962204136da3",
+    "configuration_sha256": "dc386f0b91f89c4d695b5676fe2c3e63ba8af89adcc1c4b9a67ab85958a4cc44",
+    "criteria_sha256": "9193c373783e0e71a5ae7e8aa50e0fe697facf994a31f5e521e4ec4dd36c7d2e",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 7.490628268569708
+      },
+      {
+        "repetition": 2,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 6.573223479092121
+      },
+      {
+        "repetition": 3,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 8.510848339647055
+      },
+      {
+        "repetition": 4,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 9.32773993909359
+      },
+      {
+        "repetition": 5,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 7.837927911430597
+      }
+    ]
+  }
+}
