@@ -1,0 +1,35 @@
+{
+  "case_id": "TP-AD-SUBOFF-CT-GEOM-GRAD",
+  "pinned_at_utc": "2026-12-29T03:35:07Z",
+  "pinned_at_date": "2026-12-29",
+  "ref": "main",
+  "method": "Pin to the implementation's actual landing commit: TensorPhysics = 091d17946596 (PR #812 merge, 2026-12-29T01:50Z). The TensorLBM / TensorFEM / TensorFVM / TensorBench commits are copied verbatim from the pinned_commits recorded in TensorPhysics benchmarks/suboff_ct_geom_grad/pinned.json at 091d17946596 (the commits the implementation was verified against). The workload creates a temporary read-only worktree of TensorPhysics at the pinned commit from the shared object store of the sibling checkout and runs the sibling workload there (one fresh process per scope); the sibling solver sources are used read-only from their checkouts. No sibling working tree is modified.",
+  "repositories": {
+    "TensorPhysics": {
+      "repo": "cxs503/TensorPhysics",
+      "ref": "main",
+      "commit": "091d179465964399484197bbe78f400c62bd2d14"
+    },
+    "TensorLBM": {
+      "repo": "cxs503/TensorLBM",
+      "ref": "main",
+      "commit": "3691c2cf41586f7fa5289701f5efef9524e15e14"
+    },
+    "TensorFEM": {
+      "repo": "cxs503/TensorFEM",
+      "ref": "main",
+      "commit": "29282be8da3a2b6a9c4f76b16cf43a8d7ca4c53e"
+    },
+    "TensorFVM": {
+      "repo": "cxs503/TensorFVM",
+      "ref": "main",
+      "commit": "1107f61eee029561d790712405d261455885aae1"
+    },
+    "TensorBench": {
+      "repo": "cxs503/TensorBench",
+      "ref": "main",
+      "commit": "082828825d8d396993316bc81b727e0753d2bd5d"
+    }
+  },
+  "scope_note": "Run point (pinned, from the implementation's pinned.json): L = 60.0, n_steps = 4, Re = 1000 (u_in = 0.06, rho0 = 1.0), gemm-form differentiable step, SDF<0 hard voxelised hull, weight_dtype = float64, device = cpu; the smallest lattice whose hard voxelised hull passes the 5% geometry gate; AD + centred FD complete in ~8 min on the CPU runner. The seven differentiable SuboffConfig axes (r_over_l, sail_scale, fin_scale, l_over_d_mult, nose_len_mult, stern_len_mult, sail_x_mult) default to the mother geometry. Every run of this case uses this single set of pinned commits."
+}

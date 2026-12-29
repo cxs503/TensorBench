@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.2.0",
+  "run_id": "tb-3b5afda4cd3f4dca8db2d8f0b9a93b59",
+  "benchmark": {
+    "benchmark_id": "tensorbench.ad.tp_ad_suboff_ct_geom_grad",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorPhysics",
+    "revision": "091d179465964399484197bbe78f400c62bd2d14",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "tp_ad_suboff_ct_geom_grad",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "hull": "DARPA SUBOFF bare hull, mother geometry (no appendages)",
+      "shape_parameters": [
+        "r_over_l",
+        "sail_scale",
+        "fin_scale",
+        "l_over_d_mult",
+        "nose_len_mult",
+        "stern_len_mult",
+        "sail_x_mult"
+      ],
+      "run_point": {
+        "L": 60.0,
+        "n_steps": 4,
+        "re": 1000.0,
+        "u_in": 0.06,
+        "rho0": 1.0,
+        "solver": "gemm",
+        "weight_mode": "sdf",
+        "dtype": "float64",
+        "device": "cpu"
+      },
+      "pinned_commits": "pinned.json next to this spec (TensorPhysics 091d17946596; sibling commits copied from the implementation's pinned.json at that commit)",
+      "process_policy": "one fresh process per scope; 1 repetition, no warmup; the same pinned commits across all runs"
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "not_declared",
+    "precision_mode": "unknown",
+    "device_type": "cpu",
+    "device_model": "loongarch64",
+    "device_count": 1,
+    "device_memory_mb": "unknown",
+    "device_probe": "torch_cpu_only"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-29T04:35:00+00:00",
+    "ended_at": "2026-12-29T04:52:00+00:00",
+    "duration_seconds": 1020.0,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/tp_ad_suboff_ct_geom_grad/workload.py --scope all --metrics benchmarks/cases/tp_ad_suboff_ct_geom_grad/metrics.json",
+    "timeout_seconds": 1800.0,
+    "notes": "LBM scope run as 10 chunked fresh processes (--part ad / --part fd x7 / --part fwd / --part assemble) per the task's fallback allowance (a single 8-min process exceeds the per-command budget); the chunking fact is recorded next to the metrics. FEM/FVM scopes run as fresh processes (--scope fem / --scope fvm) returning delivered=false with the missing reason (no differentiable SUBOFF drag step function at the pinned commit)."
+  },
+  "metrics": [
+    {
+      "name": "grad_rel_error_fp64_vs_centred_fd",
+      "value": 0.0007297261187279634,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "scope": "lbm",
+      "better": "lower",
+      "method": "FP64 AD gradient vs FP64-computed centred finite difference, max over the seven shape parameters and both step sizes {1e-2, 1e-3}"
+    },
+    {
+      "name": "grad_rel_error_fp32_vs_centred_fd_fp64",
+      "value": 0.0007307092820659376,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "scope": "lbm",
+      "better": "lower",
+      "method": "FP32 AD gradient vs FP64-computed centred finite difference (review option A), max over the seven shape parameters and both step sizes"
+    },
+    {
+      "name": "grad_rel_diff_fp32_vs_fp64_same_run",
+      "value": 9.838813018578416e-07,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "scope": "lbm",
+      "better": "lower",
+      "method": "informational cross-check (not an acceptance criterion): FP32 vs FP64 AD gradient of the same run, max over the seven shape parameters"
+    },
+    {
+      "name": "forward_field_rel_diff",
+      "value": 2.6612417717201907e-06,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "max",
+      "scope": "lbm",
+      "better": "lower",
+      "method": "max relative difference between the AD-path forward field (weight map and drag) and the solver-native forward field at the unperturbed mother geometry"
+    },
+    {
+      "name": "geometry_gate_pass",
+      "value": 1.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "scope": "lbm",
+      "better": "higher",
+      "method": "implementation gate: 1 if all three sub-checks of the voxelised hull pass against the calibrated mother geometry (5%/1%/5% tolerances), 0 otherwise"
+    },
+    {
+      "name": "geometry_gate_pass",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "scope": "fem",
+      "better": "higher",
+      "method": "FEM scope: no differentiable SUBOFF drag step function at the pinned commit; gate recorded as failed"
+    },
+    {
+      "name": "geometry_gate_pass",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "scope": "fvm",
+      "better": "higher",
+      "method": "FVM scope: no differentiable SUBOFF drag step function at the pinned commit; gate recorded as failed"
+    }
+  ],
+  "acceptance": {
+    "status": "failed",
+    "criteria": [
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_lbm",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "value": 0.0007297261187279634,
+        "passed": true,
+        "state": "passed",
+        "rationale": "AG-02 hypothesis (a): FP64 drag gradient within 1% relative of the FP64-computed centred finite difference for all seven shape parameters at both step sizes, TensorLBM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_fem",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 hypothesis (a), TensorFEM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp64_vs_centred_fd_fvm",
+        "metric": "grad_rel_error_fp64_vs_centred_fd",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 0.01,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 hypothesis (a), TensorFVM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_lbm",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "value": 0.0007307092820659376,
+        "passed": true,
+        "state": "passed",
+        "rationale": "AG-02 hypothesis (b) with the review fix (option A): FP32 drag gradient within abs_rel_diff <= 1e-3 of the centred finite difference computed in FP64, same step sizes as the FP64 criterion, TensorLBM scope."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_fem",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 hypothesis (b), TensorFEM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "grad_rel_error_fp32_vs_centred_fd_fp64_fvm",
+        "metric": "grad_rel_error_fp32_vs_centred_fd_fp64",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 0.001,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 hypothesis (b), TensorFVM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_lbm",
+        "metric": "forward_field_rel_diff",
+        "scope": "lbm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "value": 2.6612417717201907e-06,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 acceptance: the forward field is unchanged at <= 1e-12 relative against the solver-native forward field, TensorLBM scope. Measured 2.66e-6 (the fp32/fp64 forward share a bit-identical weight map; the residual is the solver's fp32 rounding) -- FAIL per the spec threshold."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_fem",
+        "metric": "forward_field_rel_diff",
+        "scope": "fem",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 acceptance, TensorFEM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "forward_field_rel_diff_fvm",
+        "metric": "forward_field_rel_diff",
+        "scope": "fvm",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "value": null,
+        "passed": false,
+        "state": "failed",
+        "rationale": "AG-02 acceptance, TensorFVM scope: missing key -- no differentiable SUBOFF drag step function at the pinned commit."
+      },
+      {
+        "criterion_id": "geometry_gate_pass",
+        "metric": "geometry_gate_pass",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "dimensionless",
+        "value": 0.0,
+        "passed": false,
+        "state": "failed",
+        "rationale": "Precondition gate per the spec text: Cb, L/B and volume of the voxelised hull against the spec's mother geometry (Cb 0.556, L/B 8.5748, volume = closed-cylinder volume x Cb 0.556) with 2% sub-check tolerances. Spec-text verdict: FAIL -- Cb rel 9.04% (>2%) and volume rel 38.99% (>2%) fail; L/B rel 5.60e-4 passes. The implementation's gate (calibrated mother Cb 0.622, 5%/1%/5% tolerances) passes (1.0); the two verdicts differ and the criterion follows the spec text."
+      }
+    ],
+    "criteria_total": 10,
+    "criteria_passed": 2,
+    "method": "10 predeclared acceptance criteria, each judged against its spec threshold; missing-scope criteria are FAIL (no differentiable SUBOFF drag step function at the pinned commit); the forward-field and geometry-gate criteria follow the spec text."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 0.2,
+    "status": "failed",
+    "criteria_total": 10,
+    "criteria_passed": 2,
+    "primary_metric": {
+      "name": "grad_rel_error_fp64_vs_centred_fd",
+      "value": 0.0007297261187279634,
+      "unit": "dimensionless",
+      "better": "lower",
+      "scope": "lbm"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric."
+  },
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "failed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark. Missing scopes (fem/fvm gradient and forward-field metrics, 8 keys) are omitted from the metrics array because the result schema does not allow null values; they are listed here as missing_scopes. The geometry gate has two verdicts: the implementation's gate (calibrated mother, 5%/1%/5% tolerances) passes with cb_rel 2.53e-2 / l_over_d_rel 5.60e-4 / nabla_rel 2.42e-2 and geometry_gate_pass 1.0; the spec-text gate (Cb 0.556, L/D 8.5748, volume = closed-cylinder volume x Cb 0.556, 2% tolerances) fails with cb_rel 9.04e-2 / l_over_d_rel 5.60e-4 / nabla_rel 3.90e-1 and geometry_gate_pass 0.0. The criterion follows the spec text."
+  },
+  "provenance": {
+    "spec_sha256": "ade0844f5b96f7e20cdcbcdb651553df49848c88460efb04a6456b783232f10a",
+    "configuration_sha256": "3f5335f337e36ed5851163a784da8f07c4f2b795a895277608972af052635784",
+    "criteria_sha256": "9a26a951f7f9eb786770eab0df106aef2b895944faf762e909c740de601d2fe9",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 1020.0,
+        "notes": "one fresh process per scope; LBM scope chunked into 10 --part processes (ad / fd x7 / fwd / assemble), FEM/FVM scopes single fresh processes"
+      }
+    ]
+  }
+}
