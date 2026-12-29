@@ -1,0 +1,6 @@
+{
+  "TensorPhysics": "46b3dea375384ad44d3d1278cbc7b147c2065299",
+  "TensorLBM": "dd81c519e888142ceee4da0ee0395a175a432365",
+  "TensorDG": "d2394aca1af7c3214396a3c6de9be6e4b8a0f963",
+  "TensorFVM": "93f8df54c60d3ff2d1197a1d5cae1623aae6de12"
+}
