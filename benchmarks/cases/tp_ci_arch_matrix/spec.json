@@ -5,10 +5,10 @@
     "domain": "scientific_computing_infrastructure",
     "version": "1.0.0",
     "owner": "TensorBench",
-    "description": "Developability gate for the Tensor solver family: core test suites of three sibling repositories must be green on the same per-repository commit under at least two instruction-set architectures, and a compile-time probe must assert that the intended vectorised or hand-written kernel path is actually taken on each architecture instead of a silent scalar fallback. This case validates the CI evidence contract; the evidence itself is produced by the sibling CI-matrix implementation mission and is not fabricated here.",
+    "description": "Developability gate for the Tensor solver family: core test suites of three sibling repositories must be green on the same per-repository commit under at least two instruction-set architectures, and a compile-time probe must assert that the intended vectorised or hand-written kernel path is actually taken on each architecture instead of a silent scalar fallback. This case validates the CI evidence contract; the evidence itself is produced by the sibling CI-matrix implementation mission and is not fabricated here. Real CI evidence from TensorPhysics main (run 52408478767, head 32dd33c0) is registered: only TensorPhysics has legs and every leg reports tests_green=false (pre-existing unrelated failures on main), so the case is experimental with architectures_green and repositories_green failing.",
     "status": "proposed"
   },
-  "status": "pending",
+  "status": "experimental",
   "status_reason": "pending: the CI evidence file (ci_evidence.json) is produced by the sibling TensorPhysics CI-matrix implementation mission; until it lands, workload.py exits NOT-RUNNABLE and writes no metrics or result.",
   "anchor": {
     "anchor_id": "W1P-AG-10S",

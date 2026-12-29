@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "tp-ci-arch-matrix-cd411e4d83c4c7e5",
+  "benchmark": {
+    "benchmark_id": "tensorbench.developability.tp_ci_arch_matrix",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "cross-repository CI evidence set",
+    "revision": "sha256:cd411e4d83c4c7e56589262cf843d7bbae47fc4388e965d7338eb069aaf21069"
+  },
+  "workload": {
+    "workload_id": "ci_arch_matrix_evidence_check",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "case_id": "TP-CI-ARCH-MATRIX",
+      "primary_metric": "architectures_green",
+      "required_repositories": [
+        "TensorPhysics",
+        "TensorLBM",
+        "TensorFEM"
+      ],
+      "min_architectures": 2,
+      "evidence_file": "ci_evidence.json",
+      "allowed_labels": [
+        "run",
+        "compile-only"
+      ],
+      "fallback_path_tokens": [
+        "scalar",
+        "fallback",
+        "generic",
+        "portable",
+        "unvectorised",
+        "unvectorized"
+      ],
+      "cases_dir": "benchmarks/cases",
+      "index_file": "benchmarks/cases/index.json",
+      "note": "Evidence contract: ci_evidence.json holds a top-level records array; each record is one (repository, instruction-set architecture) CI leg with repo, commit, arch, tests_green, label and a kernel_path_probe mapping kernel name to the path actually taken plus kernel_path_expected giving the path that must be taken on that architecture. Hardware is named by instruction-set family only (x86-64, arm64); no site, vendor or device model identifiers are recorded."
+    },
+    "repetitions": 1
+  },
+  "environment": {
+    "architecture": "loongarch64",
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "not_applicable"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-29T01:35:56Z",
+    "ended_at": "2026-12-29T01:35:56Z",
+    "duration_seconds": 0.002827,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/tp_ci_arch_matrix/workload.py --spec spec.json --evidence ci_evidence.json",
+    "timeout_seconds": 60.0,
+    "notes": "Evidence validation only; no CI job is executed by this workload."
+  },
+  "metrics": [
+    {
+      "name": "architectures_green",
+      "value": 0.0,
+      "unit": "count",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "derived by workload.py from the validated CI evidence file and the case index",
+      "better": "higher"
+    },
+    {
+      "name": "case_index_complete",
+      "value": 1.0,
+      "unit": "bool_as_1_or_0",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "derived by workload.py from the validated CI evidence file and the case index",
+      "better": "higher"
+    },
+    {
+      "name": "kernel_path_asserted",
+      "value": 1.0,
+      "unit": "bool_as_1_or_0",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "derived by workload.py from the validated CI evidence file and the case index",
+      "better": "higher"
+    },
+    {
+      "name": "repositories_green",
+      "value": 0.0,
+      "unit": "count",
+      "kind": "derived",
+      "aggregation": "single_run",
+      "method": "derived by workload.py from the validated CI evidence file and the case index",
+      "better": "higher"
+    }
+  ],
+  "acceptance": {
+    "status": "failed",
+    "criteria": [
+      {
+        "criterion_id": "two_architectures_green",
+        "metric": "architectures_green",
+        "comparator": ">=",
+        "threshold": 2.0,
+        "unit": "count",
+        "rationale": "Agenda AG-10 reference value: at least two instruction-set architectures with green core tests on the same commit; baseline is one architecture (all CI jobs run on x86-64 software runners).",
+        "value": 0.0,
+        "passed": false,
+        "state": "failed"
+      },
+      {
+        "criterion_id": "kernel_path_asserted_on_target",
+        "metric": "kernel_path_asserted",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "bool_as_1_or_0",
+        "rationale": "Every probed kernel path must equal the expected path on its architecture and must not be a scalar or fallback path; the agenda is falsified if the assertion can be satisfied by the fallback.",
+        "value": 1.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "three_repositories_green",
+        "metric": "repositories_green",
+        "comparator": ">=",
+        "threshold": 3.0,
+        "unit": "count",
+        "rationale": "Agenda pass condition requires the core tests of at least three repositories to be green on the same commit under at least two architectures.",
+        "value": 0.0,
+        "passed": false,
+        "state": "failed"
+      },
+      {
+        "criterion_id": "case_index_complete",
+        "metric": "case_index_complete",
+        "comparator": ">=",
+        "threshold": 1.0,
+        "unit": "bool_as_1_or_0",
+        "rationale": "Agenda pass condition: the case index lists every anchor case with its status.",
+        "value": 1.0,
+        "passed": true,
+        "state": "passed"
+      }
+    ],
+    "criteria_total": 4,
+    "criteria_passed": 2,
+    "reference": {
+      "source": "TensorPhysics docs/research/hpc_agenda_2026-12.json item AG-10 benchmark_anchor.source: census on 2026-12-28 of TensorPhysics/.github/workflows/ — 12 workflows, all runs-on entries are ubuntu-latest, python matrix 3.10/3.11/3.12 (tests.yml); plus TensorPhysics/docs/infra751.md (pinned sibling revisions and a digest check of the loaded solver modules)",
+      "agenda_item": "AG-10",
+      "reference_value": 2,
+      "comparator": ">=",
+      "tolerance_pct": 0,
+      "baseline": "1 architecture (x86-64 hosted runners) across 12 workflows"
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 0.5,
+    "status": "failed",
+    "criteria_total": 4,
+    "criteria_passed": 2,
+    "primary_metric": {
+      "name": "architectures_green",
+      "value": 0.0,
+      "unit": "count",
+      "better": "higher"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction. When that metric is declared with scopes, the primary value is the worst reported scope in the declared better direction."
+  },
+  "artifacts": [
+    {
+      "name": "ci_evidence.json",
+      "uri": "ci_evidence.json",
+      "media_type": "application/json",
+      "sha256": "cd411e4d83c4c7e56589262cf843d7bbae47fc4388e965d7338eb069aaf21069",
+      "size_bytes": 2801
+    }
+  ],
+  "validation": {
+    "schema": "passed",
+    "execution": "passed",
+    "correctness": "failed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Schema state refers to this record matching benchmark-result.schema.json. Correctness reflects only the declared acceptance criteria; the evidence file originates from the sibling CI matrix and is not re-executed here."
+  },
+  "provenance": {
+    "spec_sha256": "c7bfa99cd7c762be3ccb3deb3ca5c25424e60058612972861ebc83912ddb0928",
+    "configuration_sha256": "2bbbdd9855d61cd3eeb7d836c7b5bd94bdd3f3a9f3d4877e9d333254c2765771",
+    "criteria_sha256": "1ce79f50a7f3df150fc0052d376c7b462d72ca391846f9dc3ae5b52b0127b578",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 0.002827
+      }
+    ],
+    "evidence_details": {
+      "required_repositories": [
+        "TensorPhysics",
+        "TensorLBM",
+        "TensorFEM"
+      ],
+      "min_architectures": 2,
+      "legs": [
+        {
+          "repo": "TensorPhysics",
+          "arch": "arm64",
+          "commit": "32dd33c019661dd6125638ae058a1bbfa3b9c5e3",
+          "label": "run",
+          "tests_green": false,
+          "probe_passed": true,
+          "probe_reasons": []
+        },
+        {
+          "repo": "TensorPhysics",
+          "arch": "x86-64",
+          "commit": "32dd33c019661dd6125638ae058a1bbfa3b9c5e3",
+          "label": "run",
+          "tests_green": false,
+          "probe_passed": true,
+          "probe_reasons": []
+        }
+      ],
+      "pinned_commits": {
+        "TensorPhysics": "32dd33c019661dd6125638ae058a1bbfa3b9c5e3"
+      },
+      "inconsistent_pins": {},
+      "architectures_green": [],
+      "repositories_green": [],
+      "case_index": {
+        "complete": true,
+        "reason": "",
+        "discovered": [
+          "adnum_wave1",
+          "CYLINDER-TRANSLATING-ADDED-MASS-64",
+          "dtmb5415_fr028",
+          "kvlcc2_fr0142",
+          "stencil2d5pt",
+          "suboff_fr02",
+          "TP-AD-SUBOFF-CT-GEOM-GRAD",
+          "TP-AMR-SPHERE-RE100-CD",
+          "TP-CI-ARCH-MATRIX",
+          "tp_gemm_d3q19_step_ad",
+          "TP-MIXED-VJP-GATE-L40L60",
+          "wigley3_wave_resistance"
+        ],
+        "indexed": [
+          "adnum_wave1",
+          "CYLINDER-TRANSLATING-ADDED-MASS-64",
+          "dtmb5415_fr028",
+          "kvlcc2_fr0142",
+          "stencil2d5pt",
+          "suboff_fr02",
+          "TP-AD-SUBOFF-CT-GEOM-GRAD",
+          "TP-AMR-SPHERE-RE100-CD",
+          "TP-CI-ARCH-MATRIX",
+          "tp_gemm_d3q19_step_ad",
+          "TP-MIXED-VJP-GATE-L40L60",
+          "wigley3_wave_resistance"
+        ]
+      }
+    }
+  }
+}
