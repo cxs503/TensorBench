@@ -1,0 +1,453 @@
+{
+  "schema_version": "1.2.0",
+  "run_id": "tb-6ed5114370a2482588d88abf6d5bf267",
+  "benchmark": {
+    "benchmark_id": "tensorbench.gemm.tp_gemm_d3q19_step_ad",
+    "version": "1.0.0"
+  },
+  "implementation": {
+    "project": "TensorPhysics",
+    "revision": "e618de5229cf81c22dfeceac7f20e6f93512a2f",
+    "dirty": false
+  },
+  "workload": {
+    "workload_id": "tp_gemm_d3q19_step_ad",
+    "version": "1.0.0",
+    "dataset_refs": [],
+    "configuration": {
+      "precision": "fp64",
+      "solvers": {
+        "tensorlbm": "collision product (small-k GEMM, split form) as in TensorLBM/src/tensorlbm/gemm_step.py",
+        "tensordg": "axis-contraction product as in TensorDG/tensordg/gemm.py (_FlatAxisAD)",
+        "tensorfvm": "local matrix product (batched dense) as in TensorFVM/src/tensorfvm/local_linalg.py"
+      },
+      "pinned_commits": "pinned.json next to this spec (spec-time pin of the four sibling main commits; the implementation ticket may re-pin but must record the new pin next to the case)",
+      "process_policy": "one fresh process per case: each solver configuration runs in its own fresh process, and every runner repetition is itself a fresh process; the same pinned commits across all runs",
+      "command_shape": "provided by the implementation ticket: one workload command that, for each of the three pinned solver configurations, spawns a fresh process, measures the three metrics for the shared-module path against the solver-native path, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>' (scopes: tensorlbm, tensordg, tensorfvm)"
+    },
+    "repetitions": 9
+  },
+  "environment": {
+    "os": "Linux-6.6.52-1.7.lns23.loongarch64-loongarch64-with-glibc2.38",
+    "architecture": "loongarch64",
+    "cpu": "loongarch64",
+    "cpu_cores": 128,
+    "runtime": {
+      "python": "3.11.6"
+    },
+    "precision": "not_declared",
+    "precision_mode": "unknown",
+    "device_type": "cpu",
+    "device_model": "loongarch64",
+    "device_count": 1,
+    "device_memory_mb": "unknown",
+    "device_probe": "torch_cpu_only"
+  },
+  "execution": {
+    "status": "success",
+    "started_at": "2026-12-28T23:33:25+00:00",
+    "ended_at": "2026-12-28T23:44:14+00:00",
+    "duration_seconds": 649.8600001335144,
+    "exit_code": 0,
+    "command": "python3 benchmarks/cases/tp_gemm_d3q19_step_ad/workload.py --metrics tensorbench-runs/tp_gemm_d3q19_step_ad/metrics.json",
+    "timeout_seconds": 1800.0,
+    "notes": "10 fresh-process invocations (1 warmup + 9 timed) of the pinned workload; each invocation spawns one fresh process per scope inside the sibling measurement; per-scope metric = median of the 9 timed repetitions."
+  },
+  "metrics": [
+    {
+      "name": "forward_rel_diff_fp64",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "tensordg",
+      "better": "lower",
+      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+    },
+    {
+      "name": "forward_rel_diff_fp64",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "tensorfvm",
+      "better": "lower",
+      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+    },
+    {
+      "name": "forward_rel_diff_fp64",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "tensorlbm",
+      "better": "lower",
+      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_l2_vs_centred_fd",
+      "value": 5.636273658039059e-10,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10,
+        5.636273658039059e-10
+      ],
+      "scope": "tensordg",
+      "better": "lower",
+      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_l2_vs_centred_fd",
+      "value": 3.0737302340590036e-10,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10,
+        3.0737302340590036e-10
+      ],
+      "scope": "tensorfvm",
+      "better": "lower",
+      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
+    },
+    {
+      "name": "grad_rel_l2_vs_centred_fd",
+      "value": 1.4094326561708982e-09,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09
+      ],
+      "scope": "tensorlbm",
+      "better": "lower",
+      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
+    },
+    {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "value": 0.8868116686445031,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        0.7834755694452792,
+        0.9263560899649927,
+        0.8868116686445031,
+        0.8513115747554324,
+        0.918346441081224,
+        0.894280811320224,
+        1.2007153286462742,
+        0.8841791485552387,
+        0.8220355786084211
+      ],
+      "scope": "tensordg",
+      "better": "lower",
+      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
+    },
+    {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "value": 1.4169392948018902,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        1.3962401480649655,
+        1.7461369091305814,
+        1.4169392948018902,
+        1.3958018605390792,
+        1.4202146352012543,
+        1.7403510231242723,
+        1.4295032213407166,
+        1.3968646206988176,
+        1.3789332527480829
+      ],
+      "scope": "tensorfvm",
+      "better": "lower",
+      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
+    },
+    {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "value": 0.9699247863481415,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        1.028907779019076,
+        0.914792876537603,
+        0.9531141985767536,
+        0.8351830627852216,
+        0.9975361776447106,
+        0.9862420398961066,
+        1.0169661293389503,
+        0.9373202092110998,
+        0.9699247863481415
+      ],
+      "scope": "tensorlbm",
+      "better": "lower",
+      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
+    }
+  ],
+  "acceptance": {
+    "status": "failed",
+    "criteria": [
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensorlbm",
+        "metric": "forward_rel_diff_fp64",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorLBM pinned configuration (collision product, small-k GEMM split form).",
+        "scope": "tensorlbm",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensordg",
+        "metric": "forward_rel_diff_fp64",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorDG pinned configuration (axis-contraction product).",
+        "scope": "tensordg",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "forward_rel_diff_fp64_tensorfvm",
+        "metric": "forward_rel_diff_fp64",
+        "comparator": "<=",
+        "threshold": 1e-12,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (a): FP64 forward relative difference against the solver-native product <= 1e-12 for the TensorFVM pinned configuration (local matrix product, batched dense).",
+        "scope": "tensorfvm",
+        "value": 0.0,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensorlbm",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorLBM pinned configuration.",
+        "scope": "tensorlbm",
+        "value": 1.4094326561708982e-09,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensordg",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorDG pinned configuration.",
+        "scope": "tensordg",
+        "value": 5.636273658039059e-10,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "grad_rel_l2_vs_centred_fd_tensorfvm",
+        "metric": "grad_rel_l2_vs_centred_fd",
+        "comparator": "<=",
+        "threshold": 1e-05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorFVM pinned configuration.",
+        "scope": "tensorfvm",
+        "value": 3.0737302340590036e-10,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensorlbm",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorLBM pinned configuration; current kernels already sit at 0.82x-0.98x of the default (TensorLBM/docs/small_k_gemm.md), so parity is reachable.",
+        "scope": "tensorlbm",
+        "value": 0.9699247863481415,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensordg",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorDG pinned configuration.",
+        "scope": "tensordg",
+        "value": 0.8868116686445031,
+        "passed": true,
+        "state": "passed"
+      },
+      {
+        "criterion_id": "step_wallclock_ratio_module_vs_native_tensorfvm",
+        "metric": "step_wallclock_ratio_module_vs_native",
+        "comparator": "<=",
+        "threshold": 1.05,
+        "unit": "dimensionless",
+        "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorFVM pinned configuration.",
+        "scope": "tensorfvm",
+        "value": 1.4169392948018902,
+        "passed": false,
+        "state": "failed"
+      }
+    ],
+    "criteria_total": 9,
+    "criteria_passed": 8,
+    "reference": {
+      "forward_rel_diff_fp64": "0 (the solver-native product is the reference; tolerance 1e-12 per TensorPhysics/docs/infra751.md)",
+      "grad_rel_l2_vs_centred_fd": "0 (the centred directional finite difference of the native product is the reference; tolerance 1e-5 per TensorPhysics/docs/infra751.md)",
+      "step_wallclock_ratio_module_vs_native": "1.0 (the native step wall clock is the reference; no-regression guard <= 1.05; TensorLBM/docs/small_k_gemm.md records step-level 0.82x-0.98x of the default for the small-k GEMM split form)"
+    },
+    "method": "Predeclared numeric comparisons in the benchmark specification; metrics are produced by the workload and never re-tuned after execution."
+  },
+  "score": {
+    "kind": "criteria_pass_ratio",
+    "value": 0.8888888888888888,
+    "status": "failed",
+    "criteria_total": 9,
+    "criteria_passed": 8,
+    "primary_metric": {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "value": 1.4169392948018902,
+      "unit": "dimensionless",
+      "better": "lower",
+      "scope": "tensorfvm"
+    },
+    "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction. When that metric is declared with scopes, the primary value is the worst reported scope in the declared better direction."
+  },
+  "artifacts": [],
+  "validation": {
+    "schema": "not_checked",
+    "execution": "passed",
+    "correctness": "failed",
+    "reproducibility": "not_checked",
+    "comparability": "not_checked",
+    "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
+  },
+  "provenance": {
+    "spec_sha256": "77f13c3cf327c96055fc3592dd36eb527f9d614aa448a8cf982591d229903395",
+    "configuration_sha256": "63c373de268fa6d1c18e4ac675afbbb037bd69e7ea3dc600c7fddfe19b91db3a",
+    "criteria_sha256": "b410a088df913c85fb5dc4f794f6b5ee4300fc5fc350a26fd822019d459a52e6",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 58.85599994659424
+      },
+      {
+        "repetition": 2,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 110.37600016593933
+      },
+      {
+        "repetition": 3,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 51.2279999256134
+      },
+      {
+        "repetition": 4,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 130.75200009346008
+      },
+      {
+        "repetition": 5,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 58.40399980545044
+      },
+      {
+        "repetition": 6,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 56.092000007629395
+      },
+      {
+        "repetition": 7,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 56.092000007629395
+      },
+      {
+        "repetition": 8,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 74.58400011062622
+      },
+      {
+        "repetition": 9,
+        "status": "success",
+        "exit_code": 0,
+        "duration_seconds": 53.4760000705719
+      }
+    ]
+  }
+}

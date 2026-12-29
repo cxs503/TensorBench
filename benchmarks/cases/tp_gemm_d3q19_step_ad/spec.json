@@ -6,15 +6,15 @@
     "domain": "scientific",
     "version": "1.0.0",
     "owner": "TensorBench",
-    "description": "Spec-time case for TensorPhysics HPC agenda item AG-01 (2026-12). Hypothesis under test: if the collision / axis-contraction / local-matrix products and their VJPs of TensorLBM, TensorDG and TensorFVM are routed through one device-agnostic module in TensorPhysics, then for each pinned solver configuration (a) the FP64 forward relative difference against the solver-native product is <= 1e-12, (b) the gradient relative L2 difference against a centred directional finite difference is <= 1e-5, and (c) the step-level wall clock is not worse than the native implementation by more than 5% (ratio <= 1.05). Falsified if any of (a)-(c) fails on any of the three solvers. Status is pending: the workload (shared module plus the three solver workloads) is delivered by the TensorPhysics implementation ticket; no result.json exists for this case until then.",
-    "status": "pending"
+    "description": "Spec-time case for TensorPhysics HPC agenda item AG-01 (2026-12). Hypothesis under test: if the collision / axis-contraction / local-matrix products and their VJPs of TensorLBM, TensorDG and TensorFVM are routed through one device-agnostic module in TensorPhysics, then for each pinned solver configuration (a) the FP64 forward relative difference against the solver-native product is <= 1e-12, (b) the gradient relative L2 difference against a centred directional finite difference is <= 1e-5, and (c) the step-level wall clock is not worse than the native implementation by more than 5% (ratio <= 1.05). Falsified if any of (a)-(c) fails on any of the three solvers. Status is experimental: the workload (shared module plus the three solver workloads) is registered with a real result (see result.json); criterion (c) for tensorfvm is an honest FAIL (step wall-clock ratio > 1.05), so the AG-01 hypothesis is falsified on the performance criterion.",
+    "status": "experimental"
   },
   "workload": {
     "workload_id": "tp_gemm_d3q19_step_ad",
     "version": "1.0.0",
     "cwd": ".",
     "output": {
-      "metrics_file": "metrics.json"
+      "metrics_file": "tensorbench-runs/tp_gemm_d3q19_step_ad/metrics.json"
     },
     "configuration": {
       "precision": "fp64",
@@ -27,7 +27,13 @@
       "process_policy": "one fresh process per case: each solver configuration runs in its own fresh process, and every runner repetition is itself a fresh process; the same pinned commits across all runs",
       "command_shape": "provided by the implementation ticket: one workload command that, for each of the three pinned solver configurations, spawns a fresh process, measures the three metrics for the shared-module path against the solver-native path, and emits metrics.json with scope-qualified flat keys '<metric>::<scope>' (scopes: tensorlbm, tensordg, tensorfvm)"
     },
-    "primary_metric": "step_wallclock_ratio_module_vs_native"
+    "primary_metric": "step_wallclock_ratio_module_vs_native",
+    "command": [
+      "python3",
+      "benchmarks/cases/tp_gemm_d3q19_step_ad/workload.py",
+      "--metrics",
+      "tensorbench-runs/tp_gemm_d3q19_step_ad/metrics.json"
+    ]
   },
   "metrics": [
     {
@@ -107,7 +113,7 @@
         "metric": "grad_rel_l2_vs_centred_fd",
         "scope": "tensorlbm",
         "comparator": "<=",
-        "threshold": 1e-5,
+        "threshold": 1e-05,
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorLBM pinned configuration."
       },
@@ -116,7 +122,7 @@
         "metric": "grad_rel_l2_vs_centred_fd",
         "scope": "tensordg",
         "comparator": "<=",
-        "threshold": 1e-5,
+        "threshold": 1e-05,
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorDG pinned configuration."
       },
@@ -125,7 +131,7 @@
         "metric": "grad_rel_l2_vs_centred_fd",
         "scope": "tensorfvm",
         "comparator": "<=",
-        "threshold": 1e-5,
+        "threshold": 1e-05,
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (b): gradient relative L2 difference against a centred directional finite difference <= 1e-5 for the TensorFVM pinned configuration."
       },

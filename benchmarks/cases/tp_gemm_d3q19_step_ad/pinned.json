@@ -1,14 +1,14 @@
 {
   "case_id": "TP-GEMM-D3Q19-STEP-AD",
-  "pinned_at_utc": "2026-12-28T12:40:42Z",
-  "pinned_at_date": "2026-12-28",
+  "pinned_at_utc": "2026-12-29T00:00:00Z",
+  "pinned_at_date": "2026-12-29",
   "ref": "main",
-  "method": "Read-only: `git -C <sibling checkout> rev-parse origin/main` for each sibling repository on the pin date, cross-checked against `GET https://api.github.com/repos/cxs503/<Repo>/commits/main`. No sibling working tree was modified.",
+  "method": "Re-pin to the implementation's actual commits: TensorPhysics = e618de5229cf (PR #807 merge, 2026-12-28T19:54Z); TensorLBM / TensorDG / TensorFVM = the native_entry_points commits recorded in TensorPhysics benchmarks/gemm_vjp_step/evidence/pinned_repin.json at e618de5229cf (TensorFVM re-pinned from the spec-time ddb2b022 to its descendant ca7a91d8 on the same main line because the spec-named native product src/tensorfvm/local_linalg.py does not exist at ddb2b022; see repin_note.md). The workload creates a temporary read-only worktree of TensorPhysics at the pinned commit from the shared object store of the sibling checkout and runs the sibling measurement there; the solver-native paths are extracted read-only via git archive by the sibling measurement. No sibling working tree is modified.",
   "repositories": {
     "TensorPhysics": {
       "repo": "cxs503/TensorPhysics",
       "ref": "main",
-      "commit": "87f491a290334dfdb10d929d20831ce7a886a42f"
+      "commit": "e618de5229cf81cb22dfeceac7f20e6f93512a2f"
     },
     "TensorLBM": {
       "repo": "cxs503/TensorLBM",
@@ -23,8 +23,8 @@
     "TensorFVM": {
       "repo": "cxs503/TensorFVM",
       "ref": "main",
-      "commit": "ddb2b022976d261ac6d4b398c2e8565269513f91"
+      "commit": "ca7a91d8ae96634f5a2651de8b31d954044c28ee"
     }
   },
-  "scope_note": "Spec-time pin. The implementation ticket may re-pin when the shared module lands, but every run of this case must use one single set of pinned commits, and any re-pin has to be recorded next to the case specification."
+  "scope_note": "Re-pin recorded next to the case (spec requirement: any re-pin has to be recorded next to the case specification). TensorFVM re-pinned from the spec-time ddb2b022976d to its descendant ca7a91d8ae966 (same main line) because the spec-named native product src/tensorfvm/local_linalg.py does not exist at ddb2b022; the re-pin is documented in TensorPhysics benchmarks/gemm_vjp_step/evidence/repin_note.md and pinned_repin.json at e618de5229cf. Every run of this case uses this single set of pinned commits."
 }
