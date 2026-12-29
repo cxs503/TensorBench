@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-29",
+  "scope": "initial commit-pinned snapshot; no absence inferred from empty run lists; private evidence not published",
+  "items": [
+    {
+      "method": "LBM",
+      "repository": "cxs503/TensorLBM",
+      "revision": "dd81c519e888142ceee4da0ee0395a175a432365",
+      "latest_pr": [
+        {
+          "number": 3982,
+          "title": "Fix FP64 pressure interface-source cancellation",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "be1c5cd213889e921c4b07777d32f5973c77ca96"
+        },
+        {
+          "number": 3981,
+          "title": "[锚点=W1-AG-04] feat(amr): add the 3-level nested shell AMR sphere drag capability contract with checkpoint-resume and conservation evidence",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "9c78bf5020b42910409c6514e8fdbf52de3b785d"
+        },
+        {
+          "number": 3980,
+          "title": "governance: register SUBOFF and AG-04 evidence and restore packaging checks",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "1b8a05239dff576bde997a76df6cf90e7f229afe"
+        }
+      ],
+      "main_push_runs": [
+        {
+          "id": 52536201962,
+          "name": "Numerical integrity (CPU)",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 52536201866,
+          "name": "CI",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 52536201973,
+          "name": "Repository governance",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 52536201958,
+          "name": "Model units",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "laminar-cylinder",
+          "state": "archived_benchmark_pass",
+          "note": "validation matrix: cylinder Re100 -2.55%; scope benchmark only",
+          "industrial_release": false
+        },
+        {
+          "scope": "ship-resistance-high-Re",
+          "state": "withheld",
+          "note": "SUBOFF Re1000 -1.15% correlation_only; not high-Re trial validation",
+          "industrial_release": false
+        },
+        {
+          "scope": "turbulence",
+          "state": "failed",
+          "note": "channel Re_tau180 missing anchor and profile gate",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "FEM",
+      "repository": "cxs503/TensorFEM",
+      "revision": "1f3ead05a43feb1af591f6060d6ed4123d25d474",
+      "latest_pr": [
+        {
+          "number": 1570,
+          "title": "Add a CPU MITC4 floating plate response for TensorShip",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "d921b4ec531a82b0d291d431379a885148264b35"
+        },
+        {
+          "number": 1569,
+          "title": "浏览器 CPU 变宽浮梁有限元与弯曲柔度求解",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "1e6074bc381bcb9b1afd2f030bfe1ed6f8bc7b2c"
+        },
+        {
+          "number": 1568,
+          "title": "Fix BK cohesive3D directional tangent during unloading (partial #1549)",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "beade871d4d6e0ee24998b9693c362f068800785"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "whole-building-structural",
+          "state": "withheld",
+          "note": "charter requires patch/convergence and independent application; PR #1570 floating plate is not building acceptance",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "FVM",
+      "repository": "cxs503/TensorFVM",
+      "revision": "93f8df54c60d3ff2d1197a1d5cae1623aae6de12",
+      "latest_pr": [
+        {
+          "number": 1639,
+          "title": "benchmarks: add 11 verified benchmark cases (2026-12 pack)",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "a95fa271696af4f4348dab01c2a8f631e469c1b2"
+        },
+        {
+          "number": 1638,
+          "title": "matured mission deliverables",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "f1fa11a0fd67fd74d089b7dbb7080494829b5a5a"
+        },
+        {
+          "number": 1637,
+          "title": "Add opt-in 1-D and 2-D periodic scalar finite-volume stepping and stage audits",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "a04a9f92f6026829cb5ffd5b9066bed4975eaa9e"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "conservation-and-flow",
+          "state": "archived_implementation",
+          "note": "PR #1639 eleven case records; case-by-case independent inspection pending",
+          "industrial_release": false
+        },
+        {
+          "scope": "ship-resistance",
+          "state": "withheld",
+          "note": "no new matched high-Re verification in this audit",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "DEM",
+      "repository": "cxs503/TensorDEM",
+      "revision": "0e4fa1e7d0b9ad34458b125deae67f06fa59e09d",
+      "latest_pr": [
+        {
+          "number": 2080,
+          "title": "Add implicit contact history and spatial polygonal ice dynamics",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "777111ffddff0313b9e3314526fed4a018a104d4"
+        },
+        {
+          "number": 2079,
+          "title": "CPU 多边形黏结损伤、逐边断裂与连通碎块追踪",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "e8f45213de537e92c67f2af67ccab44076d64fc4"
+        },
+        {
+          "number": 2078,
+          "title": "浏览器 CPU 凸多边形接触、刚体推进与守恒分裂",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "fbfb2cc305d8fbeb3743962ffee77bf8c2be14af"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "ice-bond-contact",
+          "state": "archived_implementation",
+          "note": "PR #2080 implicit contact history",
+          "industrial_release": false
+        },
+        {
+          "scope": "continuous-icebreaking",
+          "state": "withheld",
+          "note": "calibrated and coupled models not independent ice tank acceptance",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "BEM",
+      "repository": "cxs503/TensorBEM",
+      "revision": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+      "latest_pr": [
+        {
+          "number": 1459,
+          "title": "BEM-QTF-DRIFT-OFFDIAG R1: Independent verification audit — PASS. Rerun r",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "3fe4e62b894fa67eb4a53977ded724271f1b6412"
+        },
+        {
+          "number": 1458,
+          "title": "Fix near-field sliver triangle distance classification",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "ad92d279c588b1ec0ec3cc7dc45686cd4d047b1e"
+        },
+        {
+          "number": 1456,
+          "title": "TensorBEM 2D 平移圆柱附加质量验证：64/128/256 面板 ladder，相对误差分别为 0.32%/0.08%/0.02%，全",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "3597ef2bf5e7be1426b10f69b353a596d5c54e68"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "zero-speed-wave-drift",
+          "state": "failed",
+          "note": "six independently recomputed score rows fail; 760 panels III/IV NRMS 0.4998/0.4240",
+          "industrial_release": false
+        },
+        {
+          "scope": "RAO-forward-speed",
+          "state": "withheld",
+          "note": "documented WIGLEY short-wave mismatch and geometry-only prediction limits",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "SPH",
+      "repository": "cxs503/TensorSPH",
+      "revision": "ac3a48023869013c178720cd2262644370da1932",
+      "latest_pr": [
+        {
+          "number": 1329,
+          "title": "返修轮1（IN13W2-N07）：把原单 m10431 的物理交付补齐为机器可复核的 L2/L3/L4 证据链，并把「热-盐状态→强度」真正接进",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "c0563728d17c1213a468401f0752202b96c725ab"
+        },
+        {
+          "number": 1328,
+          "title": "TensorSPH Stokes Second Problem verification: SPH viscous operator valid",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "fc95a1f63884f6459f8b8643acd5d8dc35d37fd0"
+        },
+        {
+          "number": 1327,
+          "title": "m35546: BENCH-SPH-2D-SOLID-BODY-ROTATION R5 重设计 - 旋转参考系压力平衡方案，L2 误差 0.18",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "1e82255cb6aa50def6f2ee6e77383cf2cb81cd83"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "local-impact",
+          "state": "failed",
+          "note": "MARIN P1 peak 30.09 kPa vs 11.27 kPa; archived",
+          "industrial_release": false
+        },
+        {
+          "scope": "ice-wave-dispersion",
+          "state": "archived_experimental_comparison",
+          "note": "intact plate only; 0.27–7.35% errors, not fracture",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "DG",
+      "repository": "cxs503/TensorDG",
+      "revision": "d2394aca1af7c3214396a3c6de9be6e4b8a0f963",
+      "latest_pr": [
+        {
+          "number": 1092,
+          "title": "Fixed DG-NS-CONSISTENCY-2D benchmark: y-coordinate extraction bug (was c",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "e84c6205d111465261368aec35f2e71108961ce2"
+        },
+        {
+          "number": 1091,
+          "title": "TensorDG 1D heat equation sine mode EOC benchmark (m35886) completed. St",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "ad9cfdc9f79a0588deef9a563b7ac860aab0028b"
+        },
+        {
+          "number": 1090,
+          "title": "T1 Rework: 1D Euler Double Rarefaction Wave Riemann Solution - Honest FA",
+          "state": "closed",
+          "merged": true,
+          "head_sha": "19cd6446c6da8d1b969db8d2cd1c192524fa6e0a"
+        }
+      ],
+      "main_push_runs": [],
+      "main_pr_runs": [],
+      "open_pr_query_returned": 0,
+      "capabilities": [
+        {
+          "scope": "advection-poisson",
+          "state": "archived_benchmark_pass",
+          "note": "README 2D Poisson L2 0.380026%; independent rerun pending",
+          "industrial_release": false
+        },
+        {
+          "scope": "multidimensional-shocks",
+          "state": "withheld",
+          "note": "README excludes production-ready claim",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "FDM",
+      "repository": null,
+      "revision": null,
+      "latest_pr": null,
+      "main_push_runs": null,
+      "main_pr_runs": null,
+      "open_pr_query_returned": null,
+      "capabilities": [
+        {
+          "scope": "FDM operators",
+          "state": "withheld",
+          "note": "private evidence held in restricted audit",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "SEM",
+      "repository": null,
+      "revision": null,
+      "latest_pr": null,
+      "main_push_runs": null,
+      "main_pr_runs": null,
+      "open_pr_query_returned": null,
+      "capabilities": [
+        {
+          "scope": "GLL/1D Poisson",
+          "state": "withheld",
+          "note": "restricted audit records scope and CPU verification separately",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "MPM",
+      "repository": null,
+      "revision": null,
+      "latest_pr": null,
+      "main_push_runs": null,
+      "main_pr_runs": null,
+      "open_pr_query_returned": null,
+      "capabilities": [
+        {
+          "scope": "particle-grid transfer",
+          "state": "withheld",
+          "note": "private evidence held in restricted audit",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "Spectral",
+      "repository": null,
+      "revision": null,
+      "latest_pr": null,
+      "main_push_runs": null,
+      "main_pr_runs": null,
+      "open_pr_query_returned": null,
+      "capabilities": [
+        {
+          "scope": "spectral operators",
+          "state": "withheld",
+          "note": "private evidence held in restricted audit",
+          "industrial_release": false
+        }
+      ]
+    },
+    {
+      "method": "PD",
+      "repository": null,
+      "revision": null,
+      "latest_pr": null,
+      "main_push_runs": null,
+      "main_pr_runs": null,
+      "open_pr_query_returned": null,
+      "capabilities": [
+        {
+          "scope": "nonlocal kinematics",
+          "state": "withheld",
+          "note": "private evidence held in restricted audit",
+          "industrial_release": false
+        }
+      ]
+    }
+  ]
+}
