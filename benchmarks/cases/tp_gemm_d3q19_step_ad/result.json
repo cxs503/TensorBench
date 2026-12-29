@@ -1,13 +1,13 @@
 {
   "schema_version": "1.2.0",
-  "run_id": "tb-6ed5114370a2482588d88abf6d5bf267",
+  "run_id": "tb-88a104c3dc244fbfa12209617e89a07d",
   "benchmark": {
     "benchmark_id": "tensorbench.gemm.tp_gemm_d3q19_step_ad",
     "version": "1.0.0"
   },
   "implementation": {
     "project": "TensorPhysics",
-    "revision": "e618de5229cf81c22dfeceac7f20e6f93512a2f",
+    "revision": "a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5",
     "dirty": false
   },
   "workload": {
@@ -45,15 +45,55 @@
   },
   "execution": {
     "status": "success",
-    "started_at": "2026-12-28T23:33:25+00:00",
-    "ended_at": "2026-12-28T23:44:14+00:00",
-    "duration_seconds": 649.8600001335144,
+    "started_at": "2026-12-29T06:55:05+00:00",
+    "ended_at": "2026-12-29T07:00:42+00:00",
+    "duration_seconds": 336.6789386123419,
     "exit_code": 0,
     "command": "python3 benchmarks/cases/tp_gemm_d3q19_step_ad/workload.py --metrics tensorbench-runs/tp_gemm_d3q19_step_ad/metrics.json",
     "timeout_seconds": 1800.0,
-    "notes": "10 fresh-process invocations (1 warmup + 9 timed) of the pinned workload; each invocation spawns one fresh process per scope inside the sibling measurement; per-scope metric = median of the 9 timed repetitions."
+    "notes": ""
   },
   "metrics": [
+    {
+      "name": "wall_time",
+      "value": 37.437177281826735,
+      "unit": "seconds",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        36.95145279914141,
+        36.96610615029931,
+        38.05080400034785,
+        38.97912108153105,
+        37.47143870964646,
+        35.74827257171273,
+        39.162721049040556,
+        35.911844968795776,
+        37.437177281826735
+      ],
+      "method": "time.perf_counter around subprocess execution"
+    },
+    {
+      "name": "forward_rel_diff_fp64",
+      "value": 0.0,
+      "unit": "dimensionless",
+      "kind": "derived",
+      "aggregation": "median",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scope": "tensorlbm",
+      "better": "lower",
+      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+    },
     {
       "name": "forward_rel_diff_fp64",
       "value": 0.0,
@@ -97,25 +137,25 @@
       "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
     },
     {
-      "name": "forward_rel_diff_fp64",
-      "value": 0.0,
+      "name": "grad_rel_l2_vs_centred_fd",
+      "value": 1.4094326561708982e-09,
       "unit": "dimensionless",
       "kind": "derived",
       "aggregation": "median",
       "samples": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09,
+        1.4094326561708982e-09
       ],
       "scope": "tensorlbm",
       "better": "lower",
-      "method": "FP64; computed by the workload from the two product outputs; one value per solver scope"
+      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
     },
     {
       "name": "grad_rel_l2_vs_centred_fd",
@@ -160,42 +200,42 @@
       "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
     },
     {
-      "name": "grad_rel_l2_vs_centred_fd",
-      "value": 1.4094326561708982e-09,
-      "unit": "dimensionless",
-      "kind": "derived",
-      "aggregation": "median",
-      "samples": [
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09,
-        1.4094326561708982e-09
-      ],
-      "scope": "tensorlbm",
-      "better": "lower",
-      "method": "FP64; centred directional finite difference of the native product as the gradient reference; one value per solver scope"
-    },
-    {
       "name": "step_wallclock_ratio_module_vs_native",
-      "value": 0.8868116686445031,
+      "value": 0.9507316355255783,
       "unit": "dimensionless",
       "kind": "measured",
       "aggregation": "median",
       "samples": [
-        0.7834755694452792,
-        0.9263560899649927,
-        0.8868116686445031,
-        0.8513115747554324,
-        0.918346441081224,
-        0.894280811320224,
-        1.2007153286462742,
-        0.8841791485552387,
-        0.8220355786084211
+        0.9939365829235254,
+        0.9449516832056478,
+        0.9325248441974061,
+        1.0662979488132862,
+        0.9507316355255783,
+        0.8799959210467614,
+        0.9946307181458034,
+        0.9398165507089392,
+        0.9565157205023178
+      ],
+      "scope": "tensorlbm",
+      "better": "lower",
+      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
+    },
+    {
+      "name": "step_wallclock_ratio_module_vs_native",
+      "value": 0.8560454346329558,
+      "unit": "dimensionless",
+      "kind": "measured",
+      "aggregation": "median",
+      "samples": [
+        0.827476787750448,
+        0.8441081728968463,
+        0.8764672555638012,
+        0.8742483349505271,
+        0.9018866352921577,
+        0.8560454346329558,
+        0.7885156767498344,
+        0.8531449260940455,
+        0.8946729747165986
       ],
       "scope": "tensordg",
       "better": "lower",
@@ -203,49 +243,28 @@
     },
     {
       "name": "step_wallclock_ratio_module_vs_native",
-      "value": 1.4169392948018902,
+      "value": 1.0319984618765106,
       "unit": "dimensionless",
       "kind": "measured",
       "aggregation": "median",
       "samples": [
-        1.3962401480649655,
-        1.7461369091305814,
-        1.4169392948018902,
-        1.3958018605390792,
-        1.4202146352012543,
-        1.7403510231242723,
-        1.4295032213407166,
-        1.3968646206988176,
-        1.3789332527480829
+        1.011979997872114,
+        1.0285987261146496,
+        1.0303409120504206,
+        1.0319984618765106,
+        1.0475042259123,
+        1.0374387979064663,
+        1.0430386024853278,
+        1.0234909388200026,
+        1.0869644112777008
       ],
       "scope": "tensorfvm",
-      "better": "lower",
-      "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
-    },
-    {
-      "name": "step_wallclock_ratio_module_vs_native",
-      "value": 0.9699247863481415,
-      "unit": "dimensionless",
-      "kind": "measured",
-      "aggregation": "median",
-      "samples": [
-        1.028907779019076,
-        0.914792876537603,
-        0.9531141985767536,
-        0.8351830627852216,
-        0.9975361776447106,
-        0.9862420398961066,
-        1.0169661293389503,
-        0.9373202092110998,
-        0.9699247863481415
-      ],
-      "scope": "tensorlbm",
       "better": "lower",
       "method": "wall clock around one full solver step (forward plus VJP stage) on each path; nine timed samples per stage, median reported; one fresh process per case"
     }
   ],
   "acceptance": {
-    "status": "failed",
+    "status": "passed",
     "criteria": [
       {
         "criterion_id": "forward_rel_diff_fp64_tensorlbm",
@@ -327,7 +346,7 @@
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorLBM pinned configuration; current kernels already sit at 0.82x-0.98x of the default (TensorLBM/docs/small_k_gemm.md), so parity is reachable.",
         "scope": "tensorlbm",
-        "value": 0.9699247863481415,
+        "value": 0.9507316355255783,
         "passed": true,
         "state": "passed"
       },
@@ -339,7 +358,7 @@
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorDG pinned configuration.",
         "scope": "tensordg",
-        "value": 0.8868116686445031,
+        "value": 0.8560454346329558,
         "passed": true,
         "state": "passed"
       },
@@ -351,13 +370,13 @@
         "unit": "dimensionless",
         "rationale": "AG-01 hypothesis (c): step-level wall-clock ratio module/native <= 1.05 (reference 1.0, no-regression guard of 5%) for the TensorFVM pinned configuration.",
         "scope": "tensorfvm",
-        "value": 1.4169392948018902,
-        "passed": false,
-        "state": "failed"
+        "value": 1.0319984618765106,
+        "passed": true,
+        "state": "passed"
       }
     ],
     "criteria_total": 9,
-    "criteria_passed": 8,
+    "criteria_passed": 9,
     "reference": {
       "forward_rel_diff_fp64": "0 (the solver-native product is the reference; tolerance 1e-12 per TensorPhysics/docs/infra751.md)",
       "grad_rel_l2_vs_centred_fd": "0 (the centred directional finite difference of the native product is the reference; tolerance 1e-5 per TensorPhysics/docs/infra751.md)",
@@ -367,30 +386,157 @@
   },
   "score": {
     "kind": "criteria_pass_ratio",
-    "value": 0.8888888888888888,
-    "status": "failed",
+    "value": 1.0,
+    "status": "passed",
     "criteria_total": 9,
-    "criteria_passed": 8,
+    "criteria_passed": 9,
     "primary_metric": {
       "name": "step_wallclock_ratio_module_vs_native",
-      "value": 1.4169392948018902,
+      "value": 1.0319984618765106,
       "unit": "dimensionless",
       "better": "lower",
       "scope": "tensorfvm"
     },
     "method": "value = criteria_passed / criteria_total (null when no criteria are declared). Primary metric is the declared workload.primary_metric, otherwise the first declared metric with a better-direction. When that metric is declared with scopes, the primary value is the worst reported scope in the declared better direction."
   },
-  "artifacts": [],
+  "artifacts": [
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r1.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r1.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r1.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r1.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r2.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r2.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r2.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r2.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r3.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r3.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r3.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r3.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r4.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r4.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r4.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r4.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r5.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r5.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r5.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r5.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r6.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r6.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r6.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r6.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r7.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r7.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r7.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r7.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r8.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r8.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r8.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r8.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r9.stdout.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r9.stdout.log",
+      "media_type": "text/plain",
+      "sha256": "135e6567f9d97d6c66b6173de73f8bfba4ac41afa9bc94040396177b4652baad",
+      "size_bytes": 69
+    },
+    {
+      "name": "tb-88a104c3dc244fbfa12209617e89a07d.r9.stderr.log",
+      "uri": "tb-88a104c3dc244fbfa12209617e89a07d.r9.stderr.log",
+      "media_type": "text/plain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
   "validation": {
     "schema": "not_checked",
     "execution": "passed",
-    "correctness": "failed",
+    "correctness": "passed",
     "reproducibility": "not_checked",
     "comparability": "not_checked",
     "details": "Execution status is not a scientific correctness or reproducibility verdict. Correctness reflects only the declared acceptance criteria of this benchmark."
   },
   "provenance": {
-    "spec_sha256": "77f13c3cf327c96055fc3592dd36eb527f9d614aa448a8cf982591d229903395",
+    "spec_sha256": "cd049785b2695fc83abc1c042bd42c67e04090f90348017b40a86a5d9fa7b6f3",
     "configuration_sha256": "63c373de268fa6d1c18e4ac675afbbb037bd69e7ea3dc600c7fddfe19b91db3a",
     "criteria_sha256": "b410a088df913c85fb5dc4f794f6b5ee4300fc5fc350a26fd822019d459a52e6",
     "repetitions": [
@@ -398,55 +544,55 @@
         "repetition": 1,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 58.85599994659424
+        "duration_seconds": 36.95145279914141
       },
       {
         "repetition": 2,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 110.37600016593933
+        "duration_seconds": 36.96610615029931
       },
       {
         "repetition": 3,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 51.2279999256134
+        "duration_seconds": 38.05080400034785
       },
       {
         "repetition": 4,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 130.75200009346008
+        "duration_seconds": 38.97912108153105
       },
       {
         "repetition": 5,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 58.40399980545044
+        "duration_seconds": 37.47143870964646
       },
       {
         "repetition": 6,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 56.092000007629395
+        "duration_seconds": 35.74827257171273
       },
       {
         "repetition": 7,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 56.092000007629395
+        "duration_seconds": 39.162721049040556
       },
       {
         "repetition": 8,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 74.58400011062622
+        "duration_seconds": 35.911844968795776
       },
       {
         "repetition": 9,
         "status": "success",
         "exit_code": 0,
-        "duration_seconds": 53.4760000705719
+        "duration_seconds": 37.437177281826735
       }
     ]
   }

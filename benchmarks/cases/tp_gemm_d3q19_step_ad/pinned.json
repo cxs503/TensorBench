@@ -1,14 +1,14 @@
 {
   "case_id": "TP-GEMM-D3Q19-STEP-AD",
-  "pinned_at_utc": "2026-12-29T00:00:00Z",
+  "pinned_at_utc": "2026-12-29T06:30:00Z",
   "pinned_at_date": "2026-12-29",
   "ref": "main",
-  "method": "Re-pin to the implementation's actual commits: TensorPhysics = e618de5229cf (PR #807 merge, 2026-12-28T19:54Z); TensorLBM / TensorDG / TensorFVM = the native_entry_points commits recorded in TensorPhysics benchmarks/gemm_vjp_step/evidence/pinned_repin.json at e618de5229cf (TensorFVM re-pinned from the spec-time ddb2b022 to its descendant ca7a91d8 on the same main line because the spec-named native product src/tensorfvm/local_linalg.py does not exist at ddb2b022; see repin_note.md). The workload creates a temporary read-only worktree of TensorPhysics at the pinned commit from the shared object store of the sibling checkout and runs the sibling measurement there; the solver-native paths are extracted read-only via git archive by the sibling measurement. No sibling working tree is modified.",
+  "method": "Re-pin to the optimized TensorPhysics module (PR #815, merge a6bb5632b371, 2026-12-29): TensorPhysics = a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5 (the merge commit of PR #815, verified by git rev-parse in the sibling checkout; do not pin to the moving main head). TensorLBM / TensorDG / TensorFVM = the pinned_commits recorded in TensorPhysics benchmarks/gemm_vjp_step/evidence/opt/run1/run_manifest.json at a6bb5632b371 (fb02d683 / 523d3d55 / ca7a91d8), which are unchanged from the #62 registration pin (evidence/pinned_repin.json at e618de5229cf); the TensorFVM re-pin from the spec-time ddb2b022 to its descendant ca7a91d8 on the same main line is retained (see repin_note.md). The workload creates a temporary read-only worktree of TensorPhysics at the pinned commit from the shared object store of the sibling checkout and runs the sibling measurement there; the solver-native paths are extracted read-only via git archive by the sibling measurement. No sibling working tree is modified.",
   "repositories": {
     "TensorPhysics": {
       "repo": "cxs503/TensorPhysics",
       "ref": "main",
-      "commit": "e618de5229cf81cb22dfeceac7f20e6f93512a2f"
+      "commit": "a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5"
     },
     "TensorLBM": {
       "repo": "cxs503/TensorLBM",
@@ -26,5 +26,5 @@
       "commit": "ca7a91d8ae96634f5a2651de8b31d954044c28ee"
     }
   },
-  "scope_note": "Re-pin recorded next to the case (spec requirement: any re-pin has to be recorded next to the case specification). TensorFVM re-pinned from the spec-time ddb2b022976d to its descendant ca7a91d8ae966 (same main line) because the spec-named native product src/tensorfvm/local_linalg.py does not exist at ddb2b022; the re-pin is documented in TensorPhysics benchmarks/gemm_vjp_step/evidence/repin_note.md and pinned_repin.json at e618de5229cf. Every run of this case uses this single set of pinned commits."
+  "scope_note": "Re-pin recorded next to the case (spec requirement: any re-pin has to be recorded next to the case specification). This is the fourth ticket (W1-AG-01R2): the case is re-pinned from the #62 registration commit e618de5229cf (PR #807) to the optimized TensorPhysics module at the PR #815 merge commit a6bb5632b371, where src/tensorphysics/gemm_vjp.py registers the local matrix product as a plain bmm (collision_split / axis_contraction registration unchanged) and the step-level wall-clock ratio was re-measured in two fresh-process runs (evidence/opt/run1 and run2) at or below 1.05 on all three scopes. The sibling solver pins are unchanged from #62 (run_manifest.json at a6bb5632b371 records the same three commits as evidence/pinned_repin.json at e618de5229cf). Every run of this case uses this single set of pinned commits."
 }

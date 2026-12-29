@@ -2,104 +2,238 @@
   "schema": "tensorbench.tp_gemm_d3q19_step_ad.reference-artifact/v1",
   "promoted_from": {
     "repo": "TensorPhysics",
-    "revision": "e618de5229cf81c22dfeceac7f20e6f93512a2f",
-    "path": "benchmarks/gemm_vjp_step/evidence/",
-    "metrics_json_sha256": "36b10b0e30472777c5305c8b8fcf7ca5cba14a214196a95f00dee6f634eb1526",
-    "metrics": {
-      "forward_rel_diff_fp64::tensorlbm": 0.0,
-      "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
-      "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9345339602851251,
-      "forward_rel_diff_fp64::tensordg": 0.0,
-      "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
-      "step_wallclock_ratio_module_vs_native::tensordg": 0.8967172219309821,
-      "forward_rel_diff_fp64::tensorfvm": 0.0,
-      "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
-      "step_wallclock_ratio_module_vs_native::tensorfvm": 1.3706404505106424
-    },
-    "run_manifest": {
-      "seed": 20261229,
-      "fd_step": 1e-05,
-      "timing": {
-        "samples_per_stage": 9,
-        "warmup_per_path": 1,
-        "aggregation": "median",
-        "interleaved": true
+    "revision": "a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5",
+    "path": "benchmarks/gemm_vjp_step/evidence/opt/",
+    "runs": {
+      "run1": {
+        "path": "benchmarks/gemm_vjp_step/evidence/opt/run1/metrics.json",
+        "metrics_json_sha256": "d58b1a6499f4f95beed7bec796201eded92841c6ea0a495246b0ee159e771301",
+        "metrics": {
+          "forward_rel_diff_fp64::tensorlbm": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
+          "step_wallclock_ratio_module_vs_native::tensorlbm": 0.942802311270573,
+          "forward_rel_diff_fp64::tensordg": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
+          "step_wallclock_ratio_module_vs_native::tensordg": 0.9547318397827563,
+          "forward_rel_diff_fp64::tensorfvm": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
+          "step_wallclock_ratio_module_vs_native::tensorfvm": 1.0256466104002178
+        },
+        "run_manifest": {
+          "seed": 20261229,
+          "fd_step": 1e-05,
+          "timing": {
+            "samples_per_stage": 9,
+            "warmup_per_path": 1,
+            "aggregation": "median",
+            "interleaved": true
+          },
+          "pinned_commits": {
+            "tensorlbm": {
+              "repo": "TensorLBM",
+              "commit": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d"
+            },
+            "tensordg": {
+              "repo": "TensorDG",
+              "commit": "523d3d55c0a61da73c102ae067900a3392fac30b"
+            },
+            "tensorfvm": {
+              "repo": "TensorFVM",
+              "commit": "ca7a91d8ae96634f5a2651de8b31d954044c28ee"
+            }
+          }
+        }
+      },
+      "run2": {
+        "path": "benchmarks/gemm_vjp_step/evidence/opt/run2/metrics.json",
+        "metrics_json_sha256": "499e568f01284f6e200b4f1d5055d9cf2e51a1e452d9fe533e530633debdfb04",
+        "metrics": {
+          "forward_rel_diff_fp64::tensorlbm": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
+          "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9766275428367747,
+          "forward_rel_diff_fp64::tensordg": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
+          "step_wallclock_ratio_module_vs_native::tensordg": 0.9070363156069056,
+          "forward_rel_diff_fp64::tensorfvm": 0.0,
+          "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
+          "step_wallclock_ratio_module_vs_native::tensorfvm": 0.959702209414025
+        },
+        "run_manifest": {
+          "seed": 20261229,
+          "fd_step": 1e-05,
+          "timing": {
+            "samples_per_stage": 9,
+            "warmup_per_path": 1,
+            "aggregation": "median",
+            "interleaved": true
+          },
+          "pinned_commits": {
+            "tensorlbm": {
+              "repo": "TensorLBM",
+              "commit": "fb02d68305eb8d877ec5bfafa2ad9ce580327c9d"
+            },
+            "tensordg": {
+              "repo": "TensorDG",
+              "commit": "523d3d55c0a61da73c102ae067900a3392fac30b"
+            },
+            "tensorfvm": {
+              "repo": "TensorFVM",
+              "commit": "ca7a91d8ae96634f5a2651de8b31d954044c28ee"
+            }
+          }
+        }
       }
-    },
-    "repin_note": "TensorFVM re-pinned from the spec-time ddb2b022976d to its descendant ca7a91d8ae966 (same main line) because the spec-named native product src/tensorfvm/local_linalg.py does not exist at ddb2b022; see benchmarks/gemm_vjp_step/evidence/repin_note.md and pinned_repin.json at e618de5229cf."
+    }
+  },
+  "history": {
+    "first_registration": {
+      "ticket": "W1-AG-01R (first registration)",
+      "revision": "e618de5229cf81c22dfeceac7f20e6f93512a2f",
+      "path": "benchmarks/gemm_vjp_step/evidence/",
+      "metrics_json_sha256": "36b10b0e30472777c5305c8b8fcf7ca5cba14a214196a95f00dee6f634eb1526",
+      "metrics": {
+        "forward_rel_diff_fp64::tensorlbm": 0.0,
+        "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
+        "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9345339602851251,
+        "forward_rel_diff_fp64::tensordg": 0.0,
+        "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
+        "step_wallclock_ratio_module_vs_native::tensordg": 0.8967172219309821,
+        "forward_rel_diff_fp64::tensorfvm": 0.0,
+        "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
+        "step_wallclock_ratio_module_vs_native::tensorfvm": 1.3706404505106424
+      },
+      "run_manifest": {
+        "seed": 20261229,
+        "fd_step": 1e-05,
+        "timing": {
+          "samples_per_stage": 9,
+          "warmup_per_path": 1,
+          "aggregation": "median",
+          "interleaved": true
+        }
+      },
+      "verdict": "8 PASS / 1 FAIL: forward and gradient metrics pass on all three scopes; step_wallclock_ratio_module_vs_native::tensorfvm = 1.417 > 1.05 (sibling evidence 1.371) -> honest FAIL on criterion (c) for tensorfvm."
+    }
   },
   "this_run": {
+    "run_id": "tb-88a104c3dc244fbfa12209617e89a07d",
+    "revision": "a6bb5632b371b2217c1ac1f0b5991c1b774b3ee5",
     "metrics": {
       "forward_rel_diff_fp64::tensorlbm": 0.0,
-      "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
-      "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9699247863481415,
       "forward_rel_diff_fp64::tensordg": 0.0,
-      "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
-      "step_wallclock_ratio_module_vs_native::tensordg": 0.8868116686445031,
       "forward_rel_diff_fp64::tensorfvm": 0.0,
+      "grad_rel_l2_vs_centred_fd::tensorlbm": 1.4094326561708982e-09,
+      "grad_rel_l2_vs_centred_fd::tensordg": 5.636273658039059e-10,
       "grad_rel_l2_vs_centred_fd::tensorfvm": 3.0737302340590036e-10,
-      "step_wallclock_ratio_module_vs_native::tensorfvm": 1.4169392948018902
+      "step_wallclock_ratio_module_vs_native::tensorlbm": 0.9507316355255783,
+      "step_wallclock_ratio_module_vs_native::tensordg": 0.8560454346329558,
+      "step_wallclock_ratio_module_vs_native::tensorfvm": 1.0319984618765106
     }
   },
   "side_by_side": [
     {
       "metric": "forward_rel_diff_fp64::tensorlbm",
-      "evidence": 0.0,
+      "run1": 0.0,
+      "run2": 0.0,
       "this_run": 0.0,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "forward_rel_diff_fp64::tensordg",
-      "evidence": 0.0,
+      "run1": 0.0,
+      "run2": 0.0,
       "this_run": 0.0,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "forward_rel_diff_fp64::tensorfvm",
-      "evidence": 0.0,
+      "run1": 0.0,
+      "run2": 0.0,
       "this_run": 0.0,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "grad_rel_l2_vs_centred_fd::tensorlbm",
-      "evidence": 1.4094326561708982e-09,
+      "run1": 1.4094326561708982e-09,
+      "run2": 1.4094326561708982e-09,
       "this_run": 1.4094326561708982e-09,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "grad_rel_l2_vs_centred_fd::tensordg",
-      "evidence": 5.636273658039059e-10,
+      "run1": 5.636273658039059e-10,
+      "run2": 5.636273658039059e-10,
       "this_run": 5.636273658039059e-10,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "grad_rel_l2_vs_centred_fd::tensorfvm",
-      "evidence": 3.0737302340590036e-10,
+      "run1": 3.0737302340590036e-10,
+      "run2": 3.0737302340590036e-10,
       "this_run": 3.0737302340590036e-10,
-      "consistent": true
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": true
     },
     {
       "metric": "step_wallclock_ratio_module_vs_native::tensorlbm",
-      "evidence": 0.9345339602851251,
-      "this_run": 0.9699247863481415,
-      "consistent": true
+      "run1": 0.942802311270573,
+      "run2": 0.9766275428367747,
+      "this_run": 0.9507316355255783,
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": false
     },
     {
       "metric": "step_wallclock_ratio_module_vs_native::tensordg",
-      "evidence": 0.8967172219309821,
-      "this_run": 0.8868116686445031,
-      "consistent": true
+      "run1": 0.9547318397827563,
+      "run2": 0.9070363156069056,
+      "this_run": 0.8560454346329558,
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": false
     },
     {
       "metric": "step_wallclock_ratio_module_vs_native::tensorfvm",
-      "evidence": 1.3706404505106424,
-      "this_run": 1.4169392948018902,
-      "consistent": true
+      "run1": 1.0256466104002178,
+      "run2": 0.959702209414025,
+      "this_run": 1.0319984618765106,
+      "verdict_run1": "PASS",
+      "verdict_run2": "PASS",
+      "verdict_this_run": "PASS",
+      "consistent": true,
+      "bit_identical": false
     }
   ],
   "consistency": {
-    "forward_rel_diff_fp64": "all three scopes identical (0.0) between the TensorPhysics evidence and this registration run; both satisfy the <= 1e-12 criterion (PASS).",
-    "grad_rel_l2_vs_centred_fd": "all three scopes bit-identical (1.409e-09 / 5.636e-10 / 3.074e-10) between the TensorPhysics evidence and this registration run; both satisfy the <= 1e-5 criterion (PASS).",
-    "step_wallclock_ratio_module_vs_native": "tensorfvm > 1.05 in both the TensorPhysics evidence (1.3706) and this registration run (1.4169) -> consistent FAIL on criterion (c) for tensorfvm; tensorlbm and tensordg <= 1.05 in both -> consistent PASS. The wall-clock ratios vary with timing noise (same order of magnitude), which is expected for a fresh-process timing measurement."
+    "forward_rel_diff_fp64": "all three scopes 0.0 (bit-identical) in run1, run2 and this registration run; all <= 1e-12 -> PASS in all three runs.",
+    "grad_rel_l2_vs_centred_fd": "all three scopes bit-identical across run1, run2 and this registration run (1.409e-09 / 5.636e-10 / 3.074e-10); all <= 1e-5 -> PASS in all three runs.",
+    "step_wallclock_ratio_module_vs_native": "all three scopes <= 1.05 in run1, run2 and this registration run -> consistent PASS. Medians (run1 / run2 / this run): tensorlbm 0.9428 / 0.9766 / 0.9507; tensordg 0.9547 / 0.9070 / 0.8560; tensorfvm 1.0256 / 0.9597 / 1.0320. The wall-clock ratio is a timing quantity and varies with fresh-process timing noise; this registration run sits under the 1.05 line for tensorfvm (margin 0.018), so the PASS there is within the expected noise band."
   }
 }

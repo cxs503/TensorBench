@@ -8,7 +8,7 @@ TensorPhysics commit (``pinned.json``), creates a temporary read-only worktree
 at that commit from the shared object store of the sibling checkout, runs the
 sibling measurement::
 
-    python3 benchmarks/gemm_vjp_step/measure.py
+    python3 benchmarks/gemm_vjp_step/measure.py --evidence-dir <private-tmp>
 
 (which itself spawns one fresh process per scope -- tensorlbm / tensordg /
 tensorfvm -- and extracts the solver-native paths read-only via ``git
@@ -16,9 +16,12 @@ archive`` into a private temporary directory), and then converts the sibling
 ``metrics.json`` into the flat scope-qualified metrics file read by the
 TensorBench runner.
 
-The temporary worktree is removed after the run; the sibling checkout is
-treated as read-only (only its ``src`` tree is put on ``PYTHONPATH`` and the
-measurement writes into a private temporary directory).
+The ``--evidence-dir`` argument (added by the optimization ticket PR #815) is
+passed to a private temporary directory so the sibling measurement never
+writes into the read-only worktree; the temporary worktree and the evidence
+directory are removed after the run.  The sibling checkout is treated as
+read-only (only its ``src`` tree is put on ``PYTHONPATH`` and the measurement
+writes into a private temporary directory).
 
 Sibling ecosystem discovery (first hit wins):
     --ecosystem-root PATH, $TENSOR_ECOSYSTEM_ROOT, and finally the sibling
@@ -37,7 +40,6 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 MEASURE_SOURCE = Path("benchmarks") / "gemm_vjp_step" / "measure.py"
-EVIDENCE_METRICS = Path("benchmarks") / "gemm_vjp_step" / "evidence" / "metrics.json"
 #: pinned.json lives in this TensorBench case directory (next to workload.py).
 PINNED_FILE = Path(__file__).resolve().parent / "pinned.json"
 
@@ -131,14 +133,26 @@ def run_measurement(
     *,
     timeout: float = 600.0,
 ) -> dict[str, float]:
-    """Run the sibling measurement; return the flat scope-qualified metrics."""
+    """Run the sibling measurement; return the flat scope-qualified metrics.
+
+    The measurement's ``--evidence-dir`` (added by PR #815) is pointed at a
+    private temporary directory so the sibling measurement never writes into
+    the read-only worktree; the merged ``metrics.json`` is read back from that
+    directory.
+    """
+    ev_dir = Path(tempfile.mkdtemp(prefix="tp_ev_"))
     env = dict(os.environ)
     env["TENSOR_ECOSYSTEM_ROOT"] = str(ecosystem_root)
     # never leave the measurement's own byte-code caches inside the read-only
     # sibling worktree (the sibling measurement already sets this for its
     # worker processes; set it here too for the orchestrator)
     env["PYTHONDONTWRITEBYTECODE"] = "1"
-    command = [sys.executable, str(worktree / MEASURE_SOURCE)]
+    command = [
+        sys.executable,
+        str(worktree / MEASURE_SOURCE),
+        "--evidence-dir",
+        str(ev_dir),
+    ]
     started = time.perf_counter()
     completed = subprocess.run(
         command,
@@ -150,13 +164,17 @@ def run_measurement(
         check=False,
     )
     wall_seconds = time.perf_counter() - started
-    metrics_path = worktree / EVIDENCE_METRICS
+    metrics_path = ev_dir / "metrics.json"
     if completed.returncode != 0 or not metrics_path.is_file():
         tail = (completed.stderr or completed.stdout or "")[-1500:]
         raise RuntimeError(
             f"sibling measurement failed (exit {completed.returncode}); tail: {tail}"
         )
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    try:
+        ev_dir.rmdir()
+    except OSError:
+        pass
     return metrics
 
 
