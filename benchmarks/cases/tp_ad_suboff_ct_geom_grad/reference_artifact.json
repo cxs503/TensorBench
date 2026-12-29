@@ -1,0 +1,240 @@
+{
+  "schema": "tensorbench.tp_ad_suboff_ct_geom_grad.reference-artifact/v1",
+  "promoted_from": {
+    "repo": "TensorPhysics",
+    "revision": "091d179465964399484197bbe78f400c62bd2d14",
+    "path": "benchmarks/suboff_ct_geom_grad/",
+    "metrics_json_sha256": "7fa91c7f8b9bc27152760db5096ee85c54f6259b2285fa0e2dc5a9fe07ddcc6a",
+    "metrics": {
+      "grad_rel_error_fp64_vs_centred_fd::lbm": 0.0007297261187279634,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::lbm": 0.0007307092820659376,
+      "grad_rel_diff_fp32_vs_fp64_same_run::lbm": 9.838813018578416e-07,
+      "forward_field_rel_diff::lbm": 2.6612417717201907e-06,
+      "geometry_gate_pass::lbm": 1.0,
+      "grad_rel_error_fp64_vs_centred_fd::fem": null,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::fem": null,
+      "grad_rel_diff_fp32_vs_fp64_same_run::fem": null,
+      "forward_field_rel_diff::fem": null,
+      "geometry_gate_pass::fem": 0.0,
+      "grad_rel_error_fp64_vs_centred_fd::fvm": null,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::fvm": null,
+      "grad_rel_diff_fp32_vs_fp64_same_run::fvm": null,
+      "forward_field_rel_diff::fvm": null,
+      "geometry_gate_pass::fvm": 0.0
+    },
+    "evidence_sha256": {
+      "lbm.json": "982a97a0511fa89884b7c38c725a53965734e092e37ab31058fdc7ff65d225c0",
+      "fem.json": "e6283b80025c6bccce1a05f66003666238648cf75aaf9dc5b8929fc480957ad1",
+      "fvm.json": "764dc77e67267b364ddbcefc3414f381cae7767ec2902cbd0d26602dad579cdf"
+    },
+    "run_point": {
+      "lbm": {
+        "solver": "gemm",
+        "L": 60.0,
+        "n_steps": 4,
+        "re": 1000.0,
+        "u_in": 0.06,
+        "rho0": 1.0,
+        "epsilon": 0.5,
+        "form": "split",
+        "weight_mode": "sdf",
+        "checkpoint": false,
+        "device": "cpu",
+        "weight_dtype": "float64",
+        "note": "smallest lattice whose hard voxelised hull (SDF<0 solid) passes the 5% geometry gate"
+      },
+      "fem": {
+        "deliverable": false,
+        "missing": "no SUBOFF drag step function in the pinned TensorFEM"
+      },
+      "fvm": {
+        "deliverable": false,
+        "missing": "no SUBOFF drag step function in the pinned TensorFVM"
+      }
+    },
+    "geometry_gate": {
+      "mother": {
+        "source": "tensorphysics.geometry_fidelity.hulls.suboff_hull (calibrated DARPA SUBOFF)",
+        "L_m": 4.356,
+        "D_m": 0.508,
+        "cb": 0.622004411368254,
+        "l_over_d": 8.574803149606298,
+        "nabla_m3": 0.6992118185852084
+      },
+      "tolerances": {
+        "cb_rel": 0.05,
+        "l_over_d_rel": 0.01,
+        "nabla_rel": 0.05
+      },
+      "measure": "hard SDF<0 solid fraction on the solver's own voxel grid, scaled to the mother's physical frame"
+    },
+    "pinned_commits": {
+      "TensorPhysics": "091d179465964399484197bbe78f400c62bd2d14",
+      "TensorLBM": "3691c2cf41586f7fa5289701f5efef9524e15e14",
+      "TensorFEM": "29282be8da3a2b6a9c4f76b16cf43a8d7ca4c53e",
+      "TensorFVM": "1107f61eee029561d790712405d261455885aae1",
+      "TensorBench": "082828825d8d396993316bc81b727e0753d2bd5d"
+    }
+  },
+  "this_run": {
+    "metrics": {
+      "grad_rel_error_fp64_vs_centred_fd::lbm": 0.0007297261187279634,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::lbm": 0.0007307092820659376,
+      "grad_rel_diff_fp32_vs_fp64_same_run::lbm": 9.838813018578416e-07,
+      "forward_field_rel_diff::lbm": 2.6612417717201907e-06,
+      "geometry_gate_pass::lbm": 1.0,
+      "grad_rel_error_fp64_vs_centred_fd::fem": null,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::fem": null,
+      "grad_rel_diff_fp32_vs_fp64_same_run::fem": null,
+      "forward_field_rel_diff::fem": null,
+      "geometry_gate_pass::fem": 0.0,
+      "grad_rel_error_fp64_vs_centred_fd::fvm": null,
+      "grad_rel_error_fp32_vs_centred_fd_fp64::fvm": null,
+      "grad_rel_diff_fp32_vs_fp64_same_run::fvm": null,
+      "forward_field_rel_diff::fvm": null,
+      "geometry_gate_pass::fvm": 0.0
+    }
+  },
+  "side_by_side": [
+    {
+      "metric": "forward_field_rel_diff::fem",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "forward_field_rel_diff::fvm",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "forward_field_rel_diff::lbm",
+      "evidence": 2.6612417717201907e-06,
+      "this_run": 2.6612417717201907e-06,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "geometry_gate_pass::fem",
+      "evidence": 0.0,
+      "this_run": 0.0,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "geometry_gate_pass::fvm",
+      "evidence": 0.0,
+      "this_run": 0.0,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "geometry_gate_pass::lbm",
+      "evidence": 1.0,
+      "this_run": 1.0,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "grad_rel_diff_fp32_vs_fp64_same_run::fem",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_diff_fp32_vs_fp64_same_run::fvm",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_diff_fp32_vs_fp64_same_run::lbm",
+      "evidence": 9.838813018578416e-07,
+      "this_run": 9.838813018578416e-07,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "grad_rel_error_fp32_vs_centred_fd_fp64::fem",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_error_fp32_vs_centred_fd_fp64::fvm",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_error_fp32_vs_centred_fd_fp64::lbm",
+      "evidence": 0.0007307092820659376,
+      "this_run": 0.0007307092820659376,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    },
+    {
+      "metric": "grad_rel_error_fp64_vs_centred_fd::fem",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_error_fp64_vs_centred_fd::fvm",
+      "evidence": null,
+      "this_run": null,
+      "abs_diff": null,
+      "rel_diff": null,
+      "consistent": true,
+      "note": "both null (missing key)"
+    },
+    {
+      "metric": "grad_rel_error_fp64_vs_centred_fd::lbm",
+      "evidence": 0.0007297261187279634,
+      "this_run": 0.0007297261187279634,
+      "abs_diff": 0.0,
+      "rel_diff": 0.0,
+      "consistent": true,
+      "note": "bit-identical"
+    }
+  ],
+  "consistency": {
+    "lbm_scope": "all five LBM metrics bit-identical between the TensorPhysics evidence and this registration run (fp64 7.297e-4, fp32 7.307e-4, fp32-vs-fp64 9.839e-7, forward 2.661e-6, gate 1.0); the LBM scope is fully reproduced.",
+    "fem_fvm_scope": "both sides record the same missing keys (gradient and forward-field metrics null) and the same geometry_gate_pass 0.0 for the FEM/FVM scopes; consistent.",
+    "geometry_gate": "the implementation's gate (calibrated mother, 5%/1%/5% tolerances) passes in both the evidence and this run (1.0); the spec-text gate (Cb 0.556, L/D 8.5748, volume = closed-cylinder volume x Cb 0.556, 2% tolerances) fails in both (0.0). The two verdicts differ; the criterion follows the spec text."
+  }
+}
