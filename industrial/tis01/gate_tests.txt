@@ -1,0 +1,11 @@
+test_archived_failure_retained (test_industrial_gate.IndustrialGateTest.test_archived_failure_retained) ... ok
+test_correlation_not_experiment (test_industrial_gate.IndustrialGateTest.test_correlation_not_experiment) ... ok
+test_false_pass_cannot_override_actual_metrics (test_industrial_gate.IndustrialGateTest.test_false_pass_cannot_override_actual_metrics) ... ok
+test_missing_and_duplicate (test_industrial_gate.IndustrialGateTest.test_missing_and_duplicate) ... ok
+test_nonfinite (test_industrial_gate.IndustrialGateTest.test_nonfinite) ... ok
+test_stale_evidence (test_industrial_gate.IndustrialGateTest.test_stale_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
