@@ -103,7 +103,7 @@ def test_spec_respects_benchmark_contract_and_workload_contracts():
         "repositories_green",
     }
     assert spec["benchmark"]["status"] in {"proposed", "experimental", "validated", "deprecated"}
-    assert spec["status"] == "pending"
+    assert spec["status"] == "experimental"
     assert spec["anchor"]["case_id"] == "TP-CI-ARCH-MATRIX"
     assert spec["anchor"]["anchor_id"] == "W1P-AG-10S"
     criteria = {c["criterion_id"]: c for c in spec["acceptance"]["criteria"]}
@@ -116,9 +116,18 @@ def test_spec_respects_benchmark_contract_and_workload_contracts():
     assert spec["workload"]["configuration"]["required_repositories"] == list(REQUIRED_REPOS)
 
 
-def test_no_evidence_file_is_committed_and_case_stays_pending():
-    assert not (CASE_DIR / "ci_evidence.json").exists()
-    assert not (CASE_DIR / "result.json").exists()
+def test_registered_case_has_real_artifacts():
+    """The case is registered as experimental with real result artifacts."""
+    assert (CASE_DIR / "result.json").exists()
+    result = json.loads((CASE_DIR / "result.json").read_text(encoding="utf-8"))
+    _assert_schema_valid(result)
+    spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
+    assert len(result["acceptance"]["criteria"]) == len(spec["acceptance"]["criteria"])
+    for criterion in result["acceptance"]["criteria"]:
+        assert criterion["state"] in {"passed", "failed"}
+    assert (CASE_DIR / "pinned.json").exists()
+    json.loads((CASE_DIR / "pinned.json").read_text(encoding="utf-8"))
+    assert (CASE_DIR / "evidence" / "ci_evidence.json").exists()
 
 
 def test_missing_evidence_exits_not_runnable(tmp_path, monkeypatch):
@@ -259,7 +268,7 @@ def test_index_entry_fields_and_status_distribution():
         "case_id": "TP-CI-ARCH-MATRIX",
         "target_repo": "TensorPhysics",
     }
-    assert our["status"] == "pending"
+    assert our["status"] == "experimental"
     assert our["metrics"] == [
         "architectures_green",
         "kernel_path_asserted",
