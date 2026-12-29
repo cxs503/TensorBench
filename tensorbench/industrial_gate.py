@@ -21,6 +21,16 @@ LEVELS = {
 SHA = re.compile(r"^[0-9a-f]{40}$")
 
 
+def _nonblank_text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _distinct_identities(reviewer: object, producer: object) -> bool:
+    # Conservative alias check only; identity authentication remains external.
+    return (_nonblank_text(reviewer) and _nonblank_text(producer)
+            and reviewer.strip().casefold() != producer.strip().casefold())
+
+
 def screen(policy: dict, reviews: list[dict], ci: str) -> dict:
     """Return highest contiguous evidence level, with explicit blockers.
 
@@ -55,9 +65,11 @@ def screen(policy: dict, reviews: list[dict], ci: str) -> dict:
             reason = "wrong_protocol"
         elif item.get("verdict") != "pass":
             reason = item.get("verdict") if item.get("verdict") in ("fail", "withheld") else "unreviewed"
-        elif not item.get("reviewer") or item.get("reviewer") == item.get("producer") or not item.get("producer"):
+        elif not _distinct_identities(item.get("reviewer"), item.get("producer")):
             reason = "independence_missing"
-        elif not item.get("evidence_uri") or not re.fullmatch(r"[0-9a-f]{64}", item.get("evidence_sha256", "")):
+        elif (not _nonblank_text(item.get("evidence_uri"))
+              or not isinstance(item.get("evidence_sha256"), str)
+              or not re.fullmatch(r"[0-9a-f]{64}", item["evidence_sha256"])):
             reason = "untraceable"
         elif key in ("external_validation", "blind_validation") and item.get("reference_kind") != "experiment":
             reason = "not_experimental_validation"
