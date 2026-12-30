@@ -1,33 +1,191 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TensorBench Engineering Defect Registry",
+  "description": "Protocol-compatible defect records with explicit scenario-card metadata retained for traceability.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "defects"],
+  "required": [
+    "defects"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "defects": {
+    "schema_version": {
+      "description": "Registry schema version; existing cards may retain a patch-level suffix.",
+      "type": "string",
+      "pattern": "^1\\.0(?:\\.0+)?$"
+    },
+    "schema": {
+      "description": "Legacy scenario-card schema identifier retained for provenance.",
+      "type": "string"
+    },
+    "revision": {
+      "description": "Legacy scenario-card revision number.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "scenario": {
+      "description": "Scenario namespace copied onto every defect record.",
+      "type": "string",
+      "minLength": 1
+    },
+    "ordering": {
+      "description": "Declared defect ordering rationale retained by scenario cards.",
+      "type": "string"
+    },
+    "status_values": {
+      "description": "Legacy explicit list of allowed defect states.",
       "type": "array",
-      "items": {"$ref": "#/$defs/defect"}
+      "items": {
+        "enum": [
+          "open",
+          "diagnosed",
+          "fixed-pending-verification",
+          "closed"
+        ]
+      }
+    },
+    "safety_statement": {
+      "description": "Safety-scope statement retained by safety-related scenario cards.",
+      "type": "string"
+    },
+    "defects_note": {
+      "description": "Scenario-card note describing defect ordering or closure authority.",
+      "type": "string"
+    },
+    "registered_at_utc": {
+      "description": "Legacy UTC registration timestamp retained for provenance.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "registered_by": {
+      "description": "Legacy registrar role retained for provenance.",
+      "type": "string"
+    },
+    "defects": {
+      "description": "Defect records; only an independent verification record may close a defect.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/defect"
+      }
     }
   },
   "$defs": {
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repo", "sha256"],
-      "anyOf": [
-        {"required": ["path"]},
-        {"required": ["url"]}
-      ],
       "properties": {
-        "repo": {"type": "string", "minLength": 1},
-        "path": {"type": "string", "minLength": 1},
-        "url": {"type": "string", "format": "uri"},
-        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-        "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
-        "description": {"type": "string"}
-      }
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "literature": {
+          "type": "string"
+        },
+        "observation": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "digest_scope": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "sha256",
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "sha256",
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "observation"
+          ]
+        }
+      ]
+    },
+    "impact": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "target": {
+              "type": "string",
+              "minLength": 1
+            },
+            "related_targets": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "magnitude": {
+              "type": "string",
+              "minLength": 1
+            },
+            "severity": {
+              "type": "string",
+              "minLength": 1
+            },
+            "metric": {
+              "type": "string",
+              "minLength": 1
+            },
+            "estimate": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
     },
     "defect": {
       "type": "object",
@@ -35,53 +193,166 @@
       "required": [
         "id",
         "scenario",
-        "repo",
-        "capability",
-        "condition",
         "impact",
         "evidence",
         "status"
       ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
-        "scenario": {"type": "string", "minLength": 1},
-        "repo": {"type": "string", "minLength": 1},
-        "capability": {"type": "string", "minLength": 1},
-        "condition": {"type": "string", "minLength": 1},
+        "id": {
+          "description": "Stable defect identifier within the engineering tree.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "scenario": {
+          "description": "Scenario card namespace for this defect.",
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "description": "Optional primary repository associated with the defect.",
+          "type": "string",
+          "minLength": 1
+        },
+        "capability": {
+          "description": "Optional capability label associated with the defect.",
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "description": "Optional operating-condition label associated with the defect.",
+          "type": "string",
+          "minLength": 1
+        },
         "impact": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["metric", "estimate", "description"],
-          "properties": {
-            "metric": {"type": "string", "minLength": 1},
-            "estimate": {"type": "string", "minLength": 1},
-            "description": {"type": "string", "minLength": 1}
-          }
+          "description": "Affected pre-registered metric and magnitude estimate, expressed as text or a structured record.",
+          "$ref": "#/$defs/impact"
         },
         "evidence": {
-          "type": "array",
-          "minItems": 1,
-          "items": {"$ref": "#/$defs/evidence"}
+          "description": "Evidence objects or descriptive evidence pointers retained by the scenario card.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/evidence"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/evidence"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              }
+            }
+          ]
         },
         "status": {
-          "enum": ["open", "diagnosed", "fixed-pending-verification", "closed"]
+          "description": "Protocol defect state; only verification may move fixed-pending-verification to closed.",
+          "enum": [
+            "open",
+            "diagnosed",
+            "fixed-pending-verification",
+            "closed"
+          ]
         },
         "closure": {
+          "description": "Independent verification record required for a closed defect.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["verdict", "verified_by", "verified_at"],
+          "required": [
+            "verdict",
+            "verified_by",
+            "verified_at"
+          ],
           "properties": {
-            "verdict": {"$ref": "#/$defs/evidence"},
-            "verified_by": {"type": "string", "minLength": 1},
-            "verified_at": {"type": "string", "format": "date-time"}
+            "verdict": {
+              "$ref": "#/$defs/evidence"
+            },
+            "verified_by": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verified_at": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         },
-        "notes": {"type": "string"}
+        "title": {
+          "description": "Scenario-card defect title retained for readability.",
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ids": {
+          "description": "Pre-registered target identifiers affected by this defect.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rank": {
+          "description": "Scenario-card impact rank.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "severity": {
+          "description": "Scenario-card severity label.",
+          "type": "string"
+        },
+        "likelihood": {
+          "description": "Scenario-card likelihood label.",
+          "type": "string"
+        },
+        "remediation": {
+          "description": "Scenario-card remediation description.",
+          "type": "string"
+        },
+        "hypothesis": {
+          "description": "Scenario-card causal hypothesis associated with the defect.",
+          "type": "string"
+        },
+        "round_1_experiment": {
+          "description": "Scenario-card experiment identifier associated with the defect.",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Additional defect notes that do not alter status or acceptance criteria.",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
       },
       "allOf": [
         {
-          "if": {"properties": {"status": {"const": "closed"}}},
-          "then": {"required": ["closure"]}
+          "if": {
+            "properties": {
+              "status": {
+                "const": "closed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "closure"
+            ]
+          }
         }
       ]
     }

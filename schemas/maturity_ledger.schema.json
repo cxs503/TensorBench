@@ -3,55 +3,164 @@
   "title": "TensorBench Engineering Maturity Ledger",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "entries"],
+  "required": [
+    "schema_version",
+    "entries"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "updated_at": {"type": "string", "format": "date-time"},
+    "schema_version": {
+      "const": "1.0"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "entries": {
       "type": "array",
-      "items": {"anyOf": [{"$ref": "#/$defs/entry"}, {"$ref": "#/$defs/scenario_baseline_entry"}]}
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/entry"
+          },
+          {
+            "$ref": "#/$defs/scenario_baseline_entry"
+          }
+        ]
+      }
     }
   },
   "$defs": {
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repo", "sha256"],
+      "required": [
+        "repo",
+        "sha256"
+      ],
       "anyOf": [
-        {"required": ["path"]},
-        {"required": ["url"]}
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
       ],
       "properties": {
-        "repo": {"type": "string", "minLength": 1},
-        "path": {"type": "string", "minLength": 1},
-        "url": {"type": "string", "format": "uri"},
-        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-        "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
-        "description": {"type": "string"}
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "dataset",
+            "ci",
+            "verdict",
+            "url"
+          ]
+        },
+        "description": {
+          "type": "string"
+        }
       }
     },
     "source_evidence": {
       "type": "object",
       "anyOf": [
-        {"required": ["sha256", "path"]},
-        {"required": ["sha256", "url"]},
-        {"required": ["observation"]}
+        {
+          "required": [
+            "sha256",
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "sha256",
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "observation"
+          ]
+        }
       ],
       "properties": {
-        "repo": {"type": "string", "minLength": 1},
-        "repository": {"type": "string", "minLength": 1},
-        "path": {"type": "string", "minLength": 1},
-        "url": {"type": "string", "format": "uri"},
-        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-        "kind": {"type": "string"},
-        "commit": {"type": "string"},
-        "description": {"type": "string"},
-        "note": {"type": "string"},
-        "literature": {"type": "string"},
-        "observation": {"type": "string"},
-        "type": {"type": "string"}
+        "repo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repository containing the evidence."
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legacy alias for repo retained by scenario cards."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Repository-relative evidence path."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Evidence URL used when no local repository path is available."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$",
+          "description": "SHA-256 digest of the evidence artifact."
+        },
+        "kind": {
+          "type": "string",
+          "description": "Evidence artifact kind."
+        },
+        "commit": {
+          "type": "string",
+          "description": "Source commit for committed evidence."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable evidence description."
+        },
+        "note": {
+          "type": "string",
+          "description": "Evidence qualification note."
+        },
+        "literature": {
+          "type": "string",
+          "description": "Literature citation associated with the evidence."
+        },
+        "observation": {
+          "type": "string",
+          "description": "Observation-only evidence used for audit gaps."
+        },
+        "type": {
+          "type": "string",
+          "description": "Legacy evidence type retained for provenance."
+        },
+        "digest_scope": {
+          "type": "string",
+          "description": "Scope of the recorded digest when it is not a file-content hash."
+        }
       },
-      "additionalProperties": true
+      "additionalProperties": false
     },
     "scenario_baseline_entry": {
       "type": "object",
@@ -69,49 +178,194 @@
         "status"
       ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
-        "repo": {"type": "string", "minLength": 1},
-        "solver": {"type": "string", "minLength": 1},
-        "capability": {"type": "string", "minLength": 1},
-        "condition": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "description": "Stable ledger entry identifier."
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary repository for the capability."
+        },
+        "solver": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Solver or solver combination."
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Capability being assessed."
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Operating condition and geometry scope."
+        },
         "precision": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["metric", "criterion"],
+          "required": [
+            "metric",
+            "criterion"
+          ],
           "properties": {
-            "metric": {"type": "string", "minLength": 1},
-            "criterion": {"type": "string", "minLength": 1},
-            "reference": {"type": "string"},
-            "deviation": {"type": "string"},
-            "qualification": {"type": "string"}
-          }
+            "metric": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Precision metric name."
+            },
+            "criterion": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Registered acceptance criterion."
+            },
+            "reference": {
+              "type": "string",
+              "description": "Qualified reference identity."
+            },
+            "deviation": {
+              "type": "string",
+              "description": "Observed deviation from the reference."
+            },
+            "qualification": {
+              "type": "string",
+              "description": "Reference qualification and uncertainty statement."
+            }
+          },
+          "description": "Registered precision metric and criterion."
         },
-        "scenario": {"type": "string", "minLength": 1},
-        "level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
-        "previous_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
+        "scenario": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Scenario-card namespace, or null for cross-scenario entries."
+        },
+        "level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            null
+          ],
+          "description": "Maturity level L0-L5; scenario baseline gaps may use null."
+        },
+        "previous_level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            null
+          ],
+          "description": "Previous maturity level before the current claim."
+        },
         "evidence": {
           "oneOf": [
-            {"$ref": "#/$defs/source_evidence"},
-            {"type": "array", "items": {"$ref": "#/$defs/source_evidence"}}
-          ]
+            {
+              "$ref": "#/$defs/source_evidence"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source_evidence"
+              }
+            }
+          ],
+          "description": "Evidence artifacts supporting the entry."
         },
-        "verified_by": {"type": ["string", "null"]},
-        "verified_at": {"type": ["string", "null"], "format": "date-time"},
-        "status": {"enum": ["claimed", "verified"]},
-        "notes": {"type": "string"}
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Independent verification task key, or null when unverified."
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Independent verification timestamp, or null when unverified."
+        },
+        "status": {
+          "enum": [
+            "claimed",
+            "verified"
+          ],
+          "description": "Protocol ledger status: claimed or verified."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional ledger notes that do not alter the maturity claim."
+        }
       },
       "allOf": [
         {
-          "if": {"properties": {"level": {"enum": ["L3", "L4", "L5"]}}},
-          "then": {"required": ["verified_by"]}
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "L3",
+                  "L4",
+                  "L5"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by"
+            ]
+          }
         },
         {
-          "if": {"properties": {"status": {"const": "verified"}}},
-          "then": {"required": ["verified_by", "verified_at"]}
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by",
+              "verified_at"
+            ]
+          }
         },
         {
-          "if": {"properties": {"level": {"enum": ["L2", "L3", "L4", "L5"]}}},
-          "then": {"properties": {"evidence": {"not": {"enum": [null, [], {}]}}}}
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "L2",
+                  "L3",
+                  "L4",
+                  "L5"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "not": {
+                  "enum": [
+                    null,
+                    [],
+                    {}
+                  ]
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -131,70 +385,207 @@
         "status"
       ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
-        "repo": {"type": "string", "minLength": 1},
-        "solver": {"type": "string", "minLength": 1},
-        "capability": {"type": "string", "minLength": 1},
-        "condition": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$",
+          "description": "Stable ledger entry identifier."
+        },
+        "repo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary repository for the capability."
+        },
+        "solver": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Solver or solver combination."
+        },
+        "capability": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Capability being assessed."
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Operating condition and geometry scope."
+        },
         "precision": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["metric", "criterion"],
+          "required": [
+            "metric",
+            "criterion"
+          ],
           "properties": {
-            "metric": {"type": "string", "minLength": 1},
-            "criterion": {"type": "string", "minLength": 1},
-            "reference": {"type": "string"},
-            "deviation": {"type": "string"},
-            "qualification": {"type": "string"}
-          }
+            "metric": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Precision metric name."
+            },
+            "criterion": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Registered acceptance criterion."
+            },
+            "reference": {
+              "type": "string",
+              "description": "Qualified reference identity."
+            },
+            "deviation": {
+              "type": "string",
+              "description": "Observed deviation from the reference."
+            },
+            "qualification": {
+              "type": "string",
+              "description": "Reference qualification and uncertainty statement."
+            }
+          },
+          "description": "Registered precision metric and criterion."
         },
-        "scenario": {"type": ["string", "null"]},
-        "level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
-        "previous_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
+        "scenario": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Scenario-card namespace, or null for cross-scenario entries."
+        },
+        "level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5"
+          ],
+          "description": "Maturity level L0-L5; scenario baseline gaps may use null."
+        },
+        "previous_level": {
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            null
+          ],
+          "description": "Previous maturity level before the current claim."
+        },
         "evidence": {
           "type": "array",
-          "items": {"$ref": "#/$defs/evidence"}
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "description": "Evidence artifacts supporting the entry."
         },
-        "verified_by": {"type": ["string", "null"]},
-        "verified_at": {"type": ["string", "null"], "format": "date-time"},
-        "status": {"enum": ["claimed", "verified"]},
-        "notes": {"type": "string"}
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Independent verification task key, or null when unverified."
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Independent verification timestamp, or null when unverified."
+        },
+        "status": {
+          "enum": [
+            "claimed",
+            "verified"
+          ],
+          "description": "Protocol ledger status: claimed or verified."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional ledger notes that do not alter the maturity claim."
+        }
       },
       "allOf": [
         {
-          "if": {"properties": {"level": {"enum": ["L3", "L4", "L5"]}}},
-          "then": {"required": ["verified_by"]}
-        },
-        {
-          "if": {"properties": {"status": {"const": "verified"}}},
-          "then": {"required": ["verified_by", "verified_at"]}
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "L3",
+                  "L4",
+                  "L5"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by"
+            ]
+          }
         },
         {
           "if": {
             "properties": {
-              "level": {"enum": ["L2", "L3", "L4", "L5"]}
+              "status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by",
+              "verified_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "L2",
+                  "L3",
+                  "L4",
+                  "L5"
+                ]
+              }
             }
           },
           "then": {
             "properties": {
-              "evidence": {"minItems": 1}
+              "evidence": {
+                "minItems": 1
+              }
             }
           }
         },
         {
           "if": {
             "properties": {
-              "level": {"enum": ["L0", "L1"]},
-              "evidence": {"maxItems": 0}
+              "level": {
+                "enum": [
+                  "L0",
+                  "L1"
+                ]
+              },
+              "evidence": {
+                "maxItems": 0
+              }
             }
           },
           "then": {
             "properties": {
-              "status": {"const": "claimed"}
+              "status": {
+                "const": "claimed"
+              }
             }
           }
         }
       ]
     }
-  }
+  },
+  "description": "Protocol-compatible maturity ledger with explicit evidence provenance and one-to-one scenario-baseline registration."
 }

@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TensorBench Engineering Round Registration",
+  "description": "Canonical round pre-registration fields from the engineering protocol, with explicit legacy aliases used by existing scenario cards.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,91 +17,359 @@
     "created_at"
   ],
   "properties": {
-    "round": {"type": "integer", "minimum": 1},
-    "scenario": {"type": "string", "minLength": 1},
-    "hypothesis": {"type": "string", "minLength": 1},
+    "round": {
+      "description": "Round identifier; scenario cards may use an integer or a stable scenario-qualified string.",
+      "oneOf": [
+        {"type": "integer", "minimum": 1},
+        {"type": "string", "minLength": 1}
+      ]
+    },
+    "scenario": {
+      "description": "Scenario card namespace for this pre-registration.",
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "description": "Falsifiable round hypothesis, or the registered hypothesis list for cards that pre-register multiple hypotheses.",
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/hypothesis"}}
+      ]
+    },
+    "hypotheses": {
+      "description": "Optional detailed hypothesis list retained by scenario cards that discriminate multiple causal explanations.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/hypothesis"}
+    },
     "targets": {
+      "description": "Pre-registered acceptance target identifiers or full target records; records must retain metric, comparator, and condition or value.",
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["metric", "comparator", "value", "condition", "acceptance_ref"],
-        "properties": {
-          "metric": {"type": "string", "minLength": 1},
-          "comparator": {"enum": ["<", "<=", ">", ">=", "=="]},
-          "value": {"type": "number"},
-          "condition": {"type": "string", "minLength": 1},
-          "acceptance_ref": {"type": "string", "minLength": 1}
-        }
+        "oneOf": [
+          {"type": "string", "minLength": 1},
+          {"$ref": "#/$defs/target"}
+        ]
       }
     },
     "dev_repos": {
+      "description": "Repositories responsible for development work in this round.",
       "type": "array",
       "minItems": 1,
       "items": {"type": "string", "minLength": 1}
+    },
+    "diagnostic_repos": {
+      "description": "Optional repositories used only for diagnosis or supporting audits.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "compute_plan": {
+      "description": "Pre-registered workload and core-hour ceiling, plus explicit card-specific execution details.",
+      "$ref": "#/$defs/compute_plan"
+    },
+    "verification": {
+      "description": "Independent verification contract; the verification family must differ from the development family and review must be blind.",
+      "$ref": "#/$defs/verification"
+    },
+    "stop_rule": {
+      "description": "Stop rule or ordered stop-rule list; no stop rule may relax a pre-registered acceptance target.",
+      "oneOf": [
+        {"type": "string", "minLength": 1},
+        {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+      ]
+    },
+    "stop_rules": {
+      "description": "Optional detailed stop-rule list retained alongside the canonical stop_rule field.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "status": {
+      "description": "Lifecycle state of the pre-registered round.",
+      "enum": ["planned", "in_progress", "running", "verification", "closed", "failed", "inconclusive"]
+    },
+    "created_at": {
+      "description": "Creation timestamp of this round registration.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "closed_at": {
+      "description": "Timestamp when the round was closed.",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "verified_at": {
+      "description": "Timestamp of the independent verification verdict.",
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "verdict": {
+      "description": "Independent round verdict, when one has been issued.",
+      "enum": ["PASS", "FAIL", "INCONCLUSIVE", null]
+    },
+    "evidence": {
+      "description": "Evidence objects supporting round closure or verdicts.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "defect_ids": {
+      "description": "Defect identifiers addressed by this round.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "ledger_entry_ids": {
+      "description": "Maturity-ledger entry identifiers affected by this round.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "notes": {
+      "description": "Additional round notes that do not alter acceptance criteria.",
+      "type": "string"
+    },
+    "schema": {
+      "description": "Legacy scenario-card schema identifier retained for provenance.",
+      "type": "string"
+    },
+    "schema_version": {
+      "description": "Legacy scenario-card schema version retained for provenance.",
+      "type": "string"
+    },
+    "task_key": {
+      "description": "Legacy task key recorded by the scenario card.",
+      "type": "string"
+    },
+    "task_key_family": {
+      "description": "Legacy task-key family recorded by the scenario card.",
+      "type": "string"
+    },
+    "objective": {
+      "description": "Scenario-specific round objective.",
+      "type": "string"
+    },
+    "required_evidence": {
+      "description": "Artifact checklist required before round closure.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "safety_statement": {
+      "description": "Safety-scope statement retained by safety-related scenario cards.",
+      "type": "string"
+    },
+    "experiments": {
+      "description": "Pre-registered experiment records retained by cards that decompose the round into discriminating runs.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/experiment"}
+    },
+    "defects_addressed": {
+      "description": "Legacy alias for defect identifiers addressed by this round.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "round_first_item": {
+      "description": "First required activity before any accuracy run may start.",
+      "type": "string"
+    },
+    "registered_at": {
+      "description": "Legacy registration timestamp retained for provenance.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "registered_at_utc": {
+      "description": "Legacy UTC registration timestamp retained for provenance.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "registered_by": {
+      "description": "Legacy registrar role retained for provenance.",
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "comparator"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "metric": {"type": "string", "minLength": 1},
+        "comparator": {"enum": ["<", "<=", ">", ">=", "=", "=="]},
+        "value": {"type": "number"},
+        "condition": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "number"}
+          ]
+        },
+        "acceptance_ref": {"type": "string", "minLength": 1},
+        "reference": {"type": "string", "minLength": 1},
+        "case": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [
+        {"required": ["condition"]},
+        {"required": ["value"]}
+      ]
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "statement": {"type": "string", "minLength": 1},
+        "falsified_if": {"type": "string", "minLength": 1},
+        "falsifiable_prediction": {"type": "string", "minLength": 1},
+        "if_falsified": {"type": "string", "minLength": 1},
+        "discriminating_experiment": {"type": "string", "minLength": 1},
+        "targets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "defect_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "anyOf": [
+        {"required": ["falsified_if"]},
+        {"required": ["falsifiable_prediction"]}
+      ]
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "discriminates": {"type": "string"},
+        "targets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "job_scale": {"type": "string"},
+        "est_core_hours": {"type": "number", "exclusiveMinimum": 0},
+        "artifact": {"type": "string"}
+      }
     },
     "compute_plan": {
       "type": "object",
       "additionalProperties": false,
       "required": ["workload", "core_hours_limit"],
       "properties": {
-        "workload": {"type": "string", "minLength": 1},
-        "core_hours_limit": {"type": "number", "exclusiveMinimum": 0},
+        "workload": {
+          "description": "Human-readable workload scope derived from the registered experiments or waves.",
+          "type": "string",
+          "minLength": 1
+        },
+        "core_hours_limit": {
+          "description": "Core-hour ceiling; null is accepted only for a legacy in-progress record whose source did not register a numeric cap.",
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0
+        },
         "mesh_or_step_ladder": {"type": "array", "items": {"type": "string"}},
-        "resource_description": {"type": "string"}
+        "resource_description": {"type": "string"},
+        "jobs": {"type": "integer", "minimum": 1},
+        "cores_per_job": {"type": "integer", "minimum": 1},
+        "wall_time_per_job_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "total_core_hour_ceiling": {"type": "number", "exclusiveMinimum": 0},
+        "storage_ceiling_gib": {"type": "number", "exclusiveMinimum": 0},
+        "queue_policy": {"type": "string"},
+        "experiments": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": "string"},
+        "wave_a": {"type": "array", "items": {"type": "string"}},
+        "wave_b": {"type": "array", "items": {"type": "string"}},
+        "multisolver_six": {"type": "array", "items": {"type": "string"}},
+        "pending_rule": {"type": "string"},
+        "design": {"type": "string"},
+        "core_hour_cap": {"type": "number", "exclusiveMinimum": 0},
+        "per_job_wall_hour_cap": {"type": "number", "exclusiveMinimum": 0},
+        "checkpoint_interval_hour_max": {"type": "number", "exclusiveMinimum": 0},
+        "budget_stop_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "resource_rule": {"type": "string"},
+        "total_est_core_hours": {"type": "number", "exclusiveMinimum": 0},
+        "hard_cap_core_hours": {"type": "number", "exclusiveMinimum": 0},
+        "note": {"type": "string"},
+        "stop_rule_on_budget": {"type": "string"}
       }
     },
     "verification": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["model_family", "blind", "standard_ref"],
+      "required": ["verification_model_family", "blind", "standard_ref"],
       "properties": {
-        "model_family": {"type": "string", "minLength": 1},
-        "blind": {"const": true},
-        "standard_ref": {"type": "string", "minLength": 1},
-        "reviewer": {"type": "string"}
-      }
+        "model_family": {
+          "description": "Canonical alias for the verification model family.",
+          "type": "string",
+          "minLength": 1
+        },
+        "dev_model_family": {
+          "description": "Development model family; must differ from verification_model_family.",
+          "type": "string",
+          "minLength": 1
+        },
+        "development_model_family": {
+          "description": "Legacy alias for the development model family.",
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_model_family": {
+          "description": "Independent verification model family.",
+          "type": "string",
+          "minLength": 1
+        },
+        "blind": {
+          "description": "Whether verification is blind to development self-evaluation.",
+          "const": true
+        },
+        "standard_ref": {
+          "description": "Pre-registered acceptance and reference standard used by the verifier.",
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer": {"type": "string"},
+        "blind_to_dev_self_evaluation": {
+          "description": "Legacy explicit blind-review flag.",
+          "const": true
+        },
+        "families_must_differ": {
+          "description": "Legacy explicit independence flag.",
+          "const": true
+        },
+        "allowed_inputs": {"type": "array", "items": {"type": "string"}},
+        "forbidden_inputs_before_verdict": {"type": "array", "items": {"type": "string"}},
+        "allowed_verdicts": {
+          "type": "array",
+          "items": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]}
+        },
+        "may_modify_targets": {"const": false},
+        "may_modify_references": {"const": false},
+        "may_modify_solver_code": {"const": false},
+        "allowed_writes": {"type": "array", "items": {"type": "string"}},
+        "forbidden_writes": {"type": "array", "items": {"type": "string"}},
+        "inputs": {"type": "array", "items": {"type": "string"}},
+        "development_repos": {"type": "array", "items": {"type": "string"}},
+        "verification_repos": {"type": "array", "items": {"type": "string"}},
+        "blind_review_rule": {"type": "string"},
+        "independence_check": {"type": "string"}
+      },
+      "anyOf": [
+        {"required": ["dev_model_family"]},
+        {"required": ["development_model_family"]}
+      ]
     },
-    "stop_rule": {"type": "string", "minLength": 1},
-    "status": {
-      "enum": ["planned", "running", "verification", "closed", "failed", "inconclusive"]
-    },
-    "created_at": {"type": "string", "format": "date-time"},
-    "closed_at": {"type": ["string", "null"], "format": "date-time"},
-    "verified_at": {"type": ["string", "null"], "format": "date-time"},
-    "verdict": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", null]},
-    "evidence": {
-      "type": "array",
-      "items": {"$ref": "#/$defs/evidence"}
-    },
-    "defect_ids": {
-      "type": "array",
-      "items": {"type": "string"}
-    },
-    "ledger_entry_ids": {
-      "type": "array",
-      "items": {"type": "string"}
-    },
-    "notes": {"type": "string"}
-  },
-  "$defs": {
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repo", "sha256"],
-      "anyOf": [
-        {"required": ["path"]},
-        {"required": ["url"]}
-      ],
       "properties": {
         "repo": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "minLength": 1},
         "path": {"type": "string", "minLength": 1},
         "url": {"type": "string", "format": "uri"},
         "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-        "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
-        "description": {"type": "string"}
-      }
+        "kind": {"type": "string"},
+        "commit": {"type": "string"},
+        "description": {"type": "string"},
+        "note": {"type": "string"},
+        "literature": {"type": "string"},
+        "observation": {"type": "string"},
+        "type": {"type": "string"},
+        "digest_scope": {"type": "string"}
+      },
+      "anyOf": [
+        {"required": ["sha256", "path"]},
+        {"required": ["sha256", "url"]},
+        {"required": ["observation"]}
+      ]
     }
   },
   "allOf": [
@@ -115,6 +384,18 @@
       "if": {"properties": {"verdict": {"const": "PASS"}}},
       "then": {
         "properties": {"evidence": {"minItems": 1}}
+      }
+    },
+    {
+      "if": {"properties": {"status": {"enum": ["planned", "running", "verification"]}}},
+      "then": {
+        "properties": {
+          "compute_plan": {
+            "properties": {
+              "core_hours_limit": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
       }
     }
   ]

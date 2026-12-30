@@ -3,9 +3,29 @@
   "scenario": "seakeeping",
   "status": "planned",
   "objective": "Close the evidence and geometry gaps, reproduce the zero-speed and forward-speed baselines, discriminate the leading RAO error hypotheses, and produce a reproducible L4 workflow prototype without relaxing any pre-registered gate.",
-  "targets": ["G0", "R1", "R2", "R3", "R4", "R5", "C1", "GEN1", "Q1", "Q2", "Q3", "Q4", "P1"],
-  "dev_repos": ["TensorBEM", "TensorShip"],
-  "diagnostic_repos": ["TensorBench", "TensorViz"],
+  "targets": [
+    "G0",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "C1",
+    "GEN1",
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "P1"
+  ],
+  "dev_repos": [
+    "TensorBEM",
+    "TensorShip"
+  ],
+  "diagnostic_repos": [
+    "TensorBench",
+    "TensorViz"
+  ],
   "hypotheses": [
     {
       "id": "H1",
@@ -13,7 +33,12 @@
       "falsifiable_prediction": "After E0-E2, using the qualified model-III geometry/loading and the declared exp(-i omega t) convention reduces pitch amplitude RMS to <=0.10 and max to <=0.20 over all 13 trials while changing heave RMS by <=0.01; refinement alone changes pitch by <=0.02.",
       "if_falsified": "The geometry/convention explanation is rejected; the next diagnosis must compare excitation and radiation error using measured coefficients.",
       "discriminating_experiment": "E2",
-      "targets": ["G0", "R1", "R2", "R5"]
+      "targets": [
+        "G0",
+        "R1",
+        "R2",
+        "R5"
+      ]
     },
     {
       "id": "H2",
@@ -21,7 +46,11 @@
       "falsifiable_prediction": "In the matched 19-case subset, replacing all radiation entries with measured values reduces heave and pitch amplitude RMS by at least 50% relative to native predictions, and the residual error correlates with A55/B55 error more strongly than with excitation-only substitution.",
       "if_falsified": "Radiation is not the dominant contributor; excitation, encounter-frequency or rigid-body loading hypotheses move ahead.",
       "discriminating_experiment": "E4",
-      "targets": ["GEN1", "Q1", "Q3"]
+      "targets": [
+        "GEN1",
+        "Q1",
+        "Q3"
+      ]
     },
     {
       "id": "H3",
@@ -29,7 +58,13 @@
       "falsifiable_prediction": "After E3, a reciprocity- and scaling-corrected export has symmetry_A<=1e-3, symmetry_B<=1e-3 and power residual<=1e-4, while the corrected heave/pitch RAO changes by <=1% relative to the current export.",
       "if_falsified": "The residual is not explained by export scaling or asymmetry; matrix assembly and the underlying radiation solve must be diagnosed.",
       "discriminating_experiment": "E3",
-      "targets": ["Q1", "Q2", "Q3", "R1", "R2"]
+      "targets": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "R1",
+        "R2"
+      ]
     },
     {
       "id": "H4",
@@ -37,7 +72,12 @@
       "falsifiable_prediction": "For every R1-R5 and GEN1 case, three or more panel levels give max finest-pair amplitude change<=0.02 and max phase change<=2 deg; any violating case is reported as non-converged and excluded from no accuracy claim.",
       "if_falsified": "The affected accuracy result is not yet meaningful and must be re-run on a refined ladder before model diagnosis.",
       "discriminating_experiment": "E1, E4, E5",
-      "targets": ["C1", "R1", "R2", "GEN1"]
+      "targets": [
+        "C1",
+        "R1",
+        "R2",
+        "GEN1"
+      ]
     },
     {
       "id": "H5",
@@ -45,7 +85,9 @@
       "falsifiable_prediction": "E6 produces four required artifacts with zero manual steps; a clean rerun has max relative difference<=1e-12; a declared draft or heading perturbation changes the output hash and records zero stale-cache hits.",
       "if_falsified": "The product-closure gap remains open and is assigned to the platform/integration domain rather than the solver accuracy domain.",
       "discriminating_experiment": "E6",
-      "targets": ["P1"]
+      "targets": [
+        "P1"
+      ]
     }
   ],
   "experiments": [
@@ -53,7 +95,10 @@
       "id": "E0",
       "name": "Reference and geometry provenance audit",
       "discriminates": "Qualified-reference availability and geometry identity before any accuracy run",
-      "targets": ["G0", "GEN1"],
+      "targets": [
+        "G0",
+        "GEN1"
+      ],
       "job_scale": "16 cores, <=2 h",
       "est_core_hours": 32,
       "artifact": "registered oblique reference or explicit gap verdict; geometry/loading manifest with Cb, L/B, alpha, volume and source hashes"
@@ -62,7 +107,14 @@
       "id": "E1",
       "name": "Zero-speed full-band and short-wave refinement rerun",
       "discriminates": "H1 refinement component and H4 mesh adequacy",
-      "targets": ["R1", "R2", "R3", "R4", "R5", "C1"],
+      "targets": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "C1"
+      ],
       "job_scale": "32 cores, <=3 h",
       "est_core_hours": 96,
       "artifact": "all 13 trials on 264/480/760 panels plus 760/1104/1512 short-wave rows; signed amplitude and wrapped-phase errors; no excluded rows"
@@ -71,7 +123,12 @@
       "id": "E2",
       "name": "Geometry/loading/convention ablation",
       "discriminates": "H1 geometry, mass/CG/inertia/restoring and phase-convention explanations",
-      "targets": ["G0", "R1", "R2", "R5"],
+      "targets": [
+        "G0",
+        "R1",
+        "R2",
+        "R5"
+      ],
       "job_scale": "16 cores, <=2 h",
       "est_core_hours": 32,
       "artifact": "one-factor-at-a-time table with heave/pitch RMS and max; valid-control bit-identity check"
@@ -80,7 +137,11 @@
       "id": "E3",
       "name": "Coefficient reciprocity, damping and power-balance audit",
       "discriminates": "H3 export scaling/asymmetry versus matrix-assembly error",
-      "targets": ["Q1", "Q2", "Q3"],
+      "targets": [
+        "Q1",
+        "Q2",
+        "Q3"
+      ],
       "job_scale": "8 cores, <=1 h",
       "est_core_hours": 8,
       "artifact": "A/B/F exports, symmetry and eigenvalue residuals, power balance, and comparison with an independent same-mesh diagnostic code"
@@ -89,7 +150,12 @@
       "id": "E4",
       "name": "Forward-speed head-sea rerun and measured-coefficient substitution",
       "discriminates": "H2 radiation contribution and H4 forward-speed mesh adequacy",
-      "targets": ["GEN1", "C1", "Q1", "Q3"],
+      "targets": [
+        "GEN1",
+        "C1",
+        "Q1",
+        "Q3"
+      ],
       "job_scale": "32 cores, <=4 h",
       "est_core_hours": 128,
       "artifact": "Fr=0.20/0.40 head-sea results on >=3 meshes; native, excitation-only, radiation-only and combined substitution tables; all failed cases retained"
@@ -98,7 +164,10 @@
       "id": "E5",
       "name": "Oblique and head-sea generalization matrix",
       "discriminates": "H4 across the full 2x2 condition matrix after E0 establishes a qualified reference",
-      "targets": ["GEN1", "C1"],
+      "targets": [
+        "GEN1",
+        "C1"
+      ],
       "job_scale": "32 cores, <=4 h",
       "est_core_hours": 128,
       "artifact": "Fr={0.20,0.40} x beta={180,135} deg per-condition scores on >=3 meshes; INCONCLUSIVE for any cell lacking a qualified reference"
@@ -107,7 +176,9 @@
       "id": "E6",
       "name": "L4 workflow prototype and changed-input rerun",
       "discriminates": "H5 product reproducibility and cache/input-hash sensitivity",
-      "targets": ["P1"],
+      "targets": [
+        "P1"
+      ],
       "job_scale": "8 cores, <=2 h",
       "est_core_hours": 16,
       "artifact": "versioned geometry/config, RAO CSV, score table, report, evidence manifest, clean-rerun diff and changed-input diff"
@@ -116,7 +187,10 @@
       "id": "E7",
       "name": "Evidence-integrity audit of ledger and stale artifacts",
       "discriminates": "Cherry-picked summary and stale capability claims",
-      "targets": ["GEN1", "P1"],
+      "targets": [
+        "GEN1",
+        "P1"
+      ],
       "job_scale": "4 cores, <=1 h",
       "est_core_hours": 4,
       "artifact": "full catamaran worst-case table, corrected ledger wording, and stale-artifact disposition"
@@ -125,7 +199,9 @@
       "id": "E8",
       "name": "TensorViz capability audit",
       "discriminates": "Whether visualisation/report interfaces can participate in P1",
-      "targets": ["P1"],
+      "targets": [
+        "P1"
+      ],
       "job_scale": "4 cores, <=1 h",
       "est_core_hours": 4,
       "artifact": "capability inventory and, if supported, one real RAO plot/report export; otherwise explicit NOT_SUPPORTED or WITHHELD record"
@@ -135,15 +211,27 @@
     "total_est_core_hours": 448,
     "hard_cap_core_hours": 640,
     "queue_policy": "All heavy computation is submitted to the cluster queue without node pinning. Queue wait is normal. No mock, shrunken run or discarded failure may be used as acceptance evidence.",
-    "stop_rule_on_budget": "If the 640 core-hour cap is reached before the round's gates are judged, stop and re-plan; do not relax a target."
+    "stop_rule_on_budget": "If the 640 core-hour cap is reached before the round's gates are judged, stop and re-plan; do not relax a target.",
+    "workload": "E0-E8: reference qualification, mesh convergence, ablations, physics audits, generalization, workflow, and evidence audits",
+    "core_hours_limit": 640
   },
   "verification": {
     "development_model_family": "three-dimensional frequency-domain boundary-element potential-flow implementation with uniform-flow forward-speed terms",
     "verification_model_family": "blind experimental-data adjudication plus analytical/invariant checks; a finite-volume free-surface implementation may provide an additional different-family numerical check, while BEM-to-BEM comparison remains diagnostic only",
-    "verification_repos": ["TensorBench", "TensorFVM"],
+    "verification_repos": [
+      "TensorBench",
+      "TensorFVM"
+    ],
     "blind_review_rule": "Blind review rule: the verification single receives only acceptance.json, qualified references and frozen run artifacts. It does not receive developer self-assessments or developer tests.",
     "independence_check": "A verdict that reuses the development BEM model as its sole basis is rejected. BEM-to-BEM comparison, including Capytaine same-mesh comparison, is useful diagnostics but is not the independent acceptance verdict.",
-    "allowed_verdicts": ["PASS", "FAIL", "INCONCLUSIVE"]
+    "allowed_verdicts": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE"
+    ],
+    "model_family": "blind experimental-data adjudication plus analytical/invariant checks; a finite-volume free-surface implementation may provide an additional different-family numerical check, while BEM-to-BEM comparison remains diagnostic only",
+    "blind": true,
+    "standard_ref": "acceptance.json and references.json"
   },
   "stop_rules": [
     "Reference gap: if E0 cannot register a qualified oblique reference, the oblique GEN1 cells remain INCONCLUSIVE and cannot be counted as PASS.",
@@ -165,5 +253,8 @@
     "SEAKEEP-DEF-007",
     "SEAKEEP-DEF-008",
     "SEAKEEP-DEF-009"
-  ]
+  ],
+  "created_at": "2026-12-30T00:00:00Z",
+  "hypothesis": "The zero-speed short-wave pitch discrepancy is caused primarily by a geometry, loading or response-convention mismatch rather than by panel resolution.",
+  "stop_rule": "All stop_rules in this registration apply; none permits relaxing a pre-registered target."
 }

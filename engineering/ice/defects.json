@@ -14,12 +14,14 @@
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
         "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
-        "detail": "three-way comparison UIK-05/ODN-04: R_DEM 143.9/84.6 kN vs R_measured 240/140 kN; the source paper (Hu & Zhou 2016) notes thin-ice/low-speed may involve elastic buckling rather than the assumed bending failure"
+        "detail": "three-way comparison UIK-05/ODN-04: R_DEM 143.9/84.6 kN vs R_measured 240/140 kN; the source paper (Hu & Zhou 2016) notes thin-ice/low-speed may involve elastic buckling rather than the assumed bending failure",
+        "repo": "TensorDEM"
       },
       "status": "open",
-      "hypothesis": "The DEM bond-failure model assumes bending-failure-only; adding a buckling-aware failure criterion should recover the thin-ice corner without disturbing the thick-ice agreement (see ROUND_01 H1)"
+      "hypothesis": "The DEM bond-failure model assumes bending-failure-only; adding a buckling-aware failure criterion should recover the thin-ice corner without disturbing the thick-ice agreement (see ROUND_01 H1)",
+      "scenario": "ice"
     },
     {
       "id": "D2",
@@ -30,12 +32,14 @@
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
         "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
-        "detail": "self-claimed status upgrade; verified_by = null in baseline.json"
+        "detail": "self-claimed status upgrade; verified_by = null in baseline.json",
+        "repo": "TensorDEM"
       },
       "status": "open",
-      "hypothesis": "An independent verification (analytical plate + empirical Lindqvist family, blind to the DEM run) will either confirm or refute the L2 claim"
+      "hypothesis": "An independent verification (analytical plate + empirical Lindqvist family, blind to the DEM run) will either confirm or refute the L2 claim",
+      "scenario": "ice"
     },
     {
       "id": "D3",
@@ -46,12 +50,14 @@
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorIce/runs/demo1_lindqvist/results.json",
+        "path": "runs/demo1_lindqvist/results.json",
         "sha256": "a18d1431b66312f69a559b317ba1b572340d134d5821b1a856a7db015f54c6e4",
-        "detail": "honest-FAIL recorded on validation set (TensorIce board P1); calibration MAE 10.9% vs validation MAE 22.3%"
+        "detail": "honest-FAIL recorded on validation set (TensorIce board P1); calibration MAE 10.9% vs validation MAE 22.3%",
+        "repo": "TensorIce"
       },
       "status": "open",
-      "hypothesis": "The empirical formula's coefficient set is over-fit to the calibration sheets; re-scoping the calibration/validation split or adding a strength-regime term should close the validation gap"
+      "hypothesis": "The empirical formula's coefficient set is over-fit to the calibration sheets; re-scoping the calibration/validation split or adding a strength-regime term should close the validation gap",
+      "scenario": "ice"
     },
     {
       "id": "D4",
@@ -64,10 +70,12 @@
       "evidence": {
         "path": "engineering/ice/acceptance.json",
         "sha256": "7f25870529b29aa90df022d4ddfab765049cd1e3d1089cfcbfea7be6f6743257",
-        "detail": "M1/M2 declared 'none (gap declared)' — no qualified reference in-repo"
+        "detail": "M1/M2 declared 'none (gap declared)' — no qualified reference in-repo",
+        "repo": "TensorBench"
       },
       "status": "open",
-      "hypothesis": "A published model-test fragment-size statistic (or in-repo imagery) can be transcribed into a qualified reference with stated uncertainty"
+      "hypothesis": "A published model-test fragment-size statistic (or in-repo imagery) can be transcribed into a qualified reference with stated uncertainty",
+      "scenario": "ice"
     },
     {
       "id": "D5",
@@ -78,12 +86,14 @@
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorLBM/docs/assets/ice-coupling/dry.json",
+        "path": "docs/assets/ice-coupling/dry.json",
         "sha256": "344b53d97245e0db1686c6b02773eff410c80de3d36c0843c95bbe4241a6f243",
-        "detail": "duration_s = 0.15, steps = 300, dem_substeps = 1 — control-run scale only"
+        "detail": "duration_s = 0.15, steps = 300, dem_substeps = 1 — control-run scale only",
+        "repo": "TensorLBM"
       },
       "status": "open",
-      "hypothesis": "A full-window coupled run will either pass the conservation gates or expose a coupling-instability defect (mass/momentum drift or NaN)"
+      "hypothesis": "A full-window coupled run will either pass the conservation gates or expose a coupling-instability defect (mass/momentum drift or NaN)",
+      "scenario": "ice"
     },
     {
       "id": "D6",
@@ -94,12 +104,14 @@
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
         "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
-        "detail": "no convergence section in the self-claimed study; the MT Uikku validation protocol explicitly requires 'repeat the baseline at two finer time steps and at least two particle resolutions'"
+        "detail": "no convergence section in the self-claimed study; the MT Uikku validation protocol explicitly requires 'repeat the baseline at two finer time steps and at least two particle resolutions'",
+        "repo": "TensorDEM"
       },
       "status": "open",
-      "hypothesis": "The current particle spacing is converged for the mean resistance (change < 5% on refinement); if not, the R1 gate is not yet meaningful"
+      "hypothesis": "The current particle spacing is converged for the mean resistance (change < 5% on refinement); if not, the R1 gate is not yet meaningful",
+      "scenario": "ice"
     }
   ]
 }

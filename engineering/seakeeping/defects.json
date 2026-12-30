@@ -10,133 +10,170 @@
       "title": "Zero-speed pitch amplitude fails the tank-data gate, dominated by the short-wave row",
       "impact": {
         "target": "R2",
-        "related_targets": ["R5", "C1"],
+        "related_targets": [
+          "R5",
+          "C1"
+        ],
         "magnitude": "760-panel pitch amplitude RMS=0.11067 (>0.10) and max=0.35544 (>0.20); at lambda/L=0.50 measured pitch=0.51 and TensorBEM=0.15456",
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorBEM/benchmarks/journee_wigley3_zero_speed/scores.json",
+        "path": "benchmarks/journee_wigley3_zero_speed/scores.json",
         "sha256": "5e25480580aa44605d37fe794c6766e80c0ed6ecb347c11a82703da58d9d1f4a",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "Both pitch amplitude gates fail while pitch phase passes. The maximum error is retained in the primary score."
+        "detail": "Both pitch amplitude gates fail while pitch phase passes. The maximum error is retained in the primary score.",
+        "repo": "TensorBEM"
       },
       "status": "open",
       "hypothesis": "The discrepancy may arise from excitation, radiation, geometry/loading definition or experimental-condition mismatch; Round 1 H1-H3 discriminate these without deleting the short-wave rows.",
-      "round_1_experiment": "E1, E2, E3"
+      "round_1_experiment": "E1, E2, E3",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-002",
       "title": "Forward-speed native heave and pitch RAO fail at every benchmark speed",
       "impact": {
         "target": "GEN1",
-        "related_targets": ["C1", "Q1", "Q3"],
+        "related_targets": [
+          "C1",
+          "Q1",
+          "Q3"
+        ],
         "magnitude": "heave amplitude RMS=0.191/0.380/0.467 and pitch RMS=0.165/0.322/0.416 at Fr=0.20/0.30/0.40; all exceed 0.10 and several maxima exceed 0.20",
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorBEM/benchmarks/journee_wigley3_forward_speed/README.md",
+        "path": "benchmarks/journee_wigley3_forward_speed/README.md",
         "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "The benchmark reports 64 motion runs over 37 wave/speed pairs. Replacing all radiation entries with measurements lowers heave/pitch RMS to 0.0893/0.1683, implicating radiation modelling but not closing the gate."
+        "detail": "The benchmark reports 64 motion runs over 37 wave/speed pairs. Replacing all radiation entries with measurements lowers heave/pitch RMS to 0.0893/0.1683, implicating radiation modelling but not closing the gate.",
+        "repo": "TensorBEM"
       },
       "status": "open",
       "hypothesis": "Radiation-coefficient error is a major contributor, but excitation and encounter-frequency conventions may interact with it.",
-      "round_1_experiment": "E4, E5"
+      "round_1_experiment": "E4, E5",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-003",
       "title": "Zero-speed coefficient power balance exceeds the pre-registered residual",
       "impact": {
         "target": "Q3",
-        "related_targets": ["Q1", "R1", "R2"],
+        "related_targets": [
+          "Q1",
+          "R1",
+          "R2"
+        ],
         "magnitude": "maximum power-balance residual=1.746e-4 at 760 panels versus the 1e-4 gate; symmetry residuals are 8.76e-4 for A and 3.72e-4 for B",
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorBEM/benchmarks/journee_wigley3_zero_speed/tensorbem.csv",
+        "path": "benchmarks/journee_wigley3_zero_speed/tensorbem.csv",
         "sha256": "343a85c7273d41b47b83f168da340e094f9f0e37cbcebfcba497f560ce21170c",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "Derived using P_in=0.5 Re(F^H v), P_rad=0.5 omega^2 xi^H B xi and v=-i omega xi, with pitch converted from the table normalisation. The residual is not roundoff-level."
+        "detail": "Derived using P_in=0.5 Re(F^H v), P_rad=0.5 omega^2 xi^H B xi and v=-i omega xi, with pitch converted from the table normalisation. The residual is not roundoff-level.",
+        "repo": "TensorBEM"
       },
       "status": "open",
       "hypothesis": "Matrix asymmetry, DOF scaling or a phase/normalisation mismatch may break the expected power identity.",
-      "round_1_experiment": "E3"
+      "round_1_experiment": "E3",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-004",
       "title": "Legacy Cb=0.543 artifacts are geometrically mismatched to the Journee model-III tank reference",
       "impact": {
         "target": "G0",
-        "related_targets": ["R1", "R2", "R3", "R4", "R5"],
+        "related_targets": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
         "magnitude": "legacy alpha=1.10875 and Cb=0.543 versus model-III alpha=0.2 and Cb=0.462222; displaced volume 0.09163125 m^3 versus 0.078 m^3, a 17.48% mismatch",
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorBEM/papers/artifacts/w25/seakeeping-truncation/journee_rao_truncation.json",
+        "path": "papers/artifacts/w25/seakeeping-truncation/journee_rao_truncation.json",
         "sha256": "25dd19639d38d216a41ee7162867d20bd7088ecbac6644d5cc3c8bbfd68dc461",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "The artifact labels the hull Journee model geometry but records legacy parameters. SEAKEEPING_VERIFICATION_REPORT.md repeats the legacy geometry and cannot serve as tank-data acceptance evidence."
+        "detail": "The artifact labels the hull Journee model geometry but records legacy parameters. SEAKEEPING_VERIFICATION_REPORT.md repeats the legacy geometry and cannot serve as tank-data acceptance evidence.",
+        "repo": "TensorBEM"
       },
       "status": "open",
       "hypothesis": "Older verification work used a legacy hull constructor and never reconciled it with the later qualified model-III tank transcription.",
-      "round_1_experiment": "E0"
+      "round_1_experiment": "E0",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-005",
       "title": "No qualified oblique forward-speed reference is registered",
       "impact": {
         "target": "GEN1",
-        "related_targets": ["C1"],
+        "related_targets": [
+          "C1"
+        ],
         "magnitude": "two of the four required Fr/beta cells cannot be judged; the existing forward-speed benchmark is head-sea only",
         "severity": "high"
       },
       "evidence": {
-        "path": "TensorBEM/benchmarks/journee_wigley3_forward_speed/README.md",
+        "path": "benchmarks/journee_wigley3_forward_speed/README.md",
         "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "The registered experiment covers beta=180 deg at Fr=0.20/0.30/0.40. No qualified beta=135 deg forward-speed dataset was found in the inspected evidence set."
+        "detail": "The registered experiment covers beta=180 deg at Fr=0.20/0.30/0.40. No qualified beta=135 deg forward-speed dataset was found in the inspected evidence set.",
+        "repo": "TensorBEM"
       },
       "status": "open",
       "hypothesis": "A qualified oblique dataset can be imported from the same experimental programme or generated by an independently verified high-fidelity reference with stated uncertainty.",
-      "round_1_experiment": "E0"
+      "round_1_experiment": "E0",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-006",
       "title": "TensorShip seakeeping product path and DTMB 5415 provenance are not demonstrated",
       "impact": {
         "target": "P1",
-        "related_targets": ["G0"],
+        "related_targets": [
+          "G0"
+        ],
         "magnitude": "the inspected hull asset has no DTMB 5415 identifier and the platform contract lists no seakeeping analysis kind; no geometry-to-RAO-to-report workflow is registered",
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorShip/apps/tensor-ship-design/docs/PLATFORM.md",
+        "path": "apps/tensor-ship-design/docs/PLATFORM.md",
         "sha256": "804c6f12ebdff7037d87779d35ff760c09c4a29642ef5d871c5fa485144183ed",
         "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
-        "detail": "PLATFORM.md lists stability/resistance/propulsion/structure. hull_basis.json is a generic normalised TensorCAD-derived asset with no DTMB identifier."
+        "detail": "PLATFORM.md lists stability/resistance/propulsion/structure. hull_basis.json is a generic normalised TensorCAD-derived asset with no DTMB identifier.",
+        "repo": "TensorShip"
       },
       "status": "open",
       "hypothesis": "A versioned geometry adapter and explicit seakeeping run kind can close the product path if input hashes, solver commits and report artifacts are carried end to end.",
-      "round_1_experiment": "E6"
+      "round_1_experiment": "E6",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-007",
       "title": "TensorBench catamaran ledger statement cherry-picks a favourable period",
       "impact": {
         "target": "GEN1",
-        "related_targets": ["P1"],
+        "related_targets": [
+          "P1"
+        ],
         "magnitude": "ledger states worst heading gap 0.233% at 960 panels, but the source JSON contains a 39.7072% gap at period 3.0 s and 960 panels",
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorBench/engineering/maturity_ledger.json",
+        "path": "engineering/maturity_ledger.json",
         "sha256": "cca63cf8315511ac238f917339052510197ccb99e188c8192791f70b81f13550",
         "commit": "e6bff39933bf189d04a3955a5577d8851ff83741",
-        "detail": "The 0.233% value is the worst heading only at period 6.0 s and 960 panels. The full same-mesh dataset includes larger errors at shorter periods."
+        "detail": "The 0.233% value is the worst heading only at period 6.0 s and 960 panels. The full same-mesh dataset includes larger errors at shorter periods.",
+        "repo": "TensorBench"
       },
       "status": "diagnosed",
       "hypothesis": "The ledger summary was extracted from a single period rather than the full result set.",
-      "round_1_experiment": "E7"
+      "round_1_experiment": "E7",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-008",
@@ -148,33 +185,40 @@
         "severity": "medium"
       },
       "evidence": {
-        "path": "https://github.com/cxs503/TensorViz.git",
         "sha256": "168923dbf9e5a213edeb2817c75623b983bc2cfee03d13bbefc6a2993c7f0040",
         "commit": "84b71b6db981f8cfa442e4c87fa5bd8f9625db94",
-        "detail": "Git transport confirms the repository exists. Content was not cloned or assessed, so it must not be described as nonexistent or as supporting seakeeping."
+        "detail": "Git transport confirms the repository exists. Content was not cloned or assessed, so it must not be described as nonexistent or as supporting seakeeping.",
+        "url": "https://github.com/cxs503/TensorViz.git",
+        "repo": "TensorViz"
       },
       "status": "open",
       "hypothesis": "A separate capability audit can determine whether TensorViz provides RAO plots, motion animation and report export interfaces.",
-      "round_1_experiment": "E8"
+      "round_1_experiment": "E8",
+      "scenario": "seakeeping"
     },
     {
       "id": "SEAKEEP-DEF-009",
       "title": "Stale W25 capability and reference statements contradict the current repository",
       "impact": {
         "target": "GEN1",
-        "related_targets": ["R1", "R2"],
+        "related_targets": [
+          "R1",
+          "R2"
+        ],
         "magnitude": "the artifact states forward-speed RAO is NOT_SUPPORTED and no experimental anchor is available, while the current repository contains forward_speed.py and qualified Journee tank benchmarks",
         "severity": "medium"
       },
       "evidence": {
-        "path": "TensorBEM/papers/artifacts/w25/seakeeping-truncation/journee_rao_truncation.json",
+        "path": "papers/artifacts/w25/seakeeping-truncation/journee_rao_truncation.json",
         "sha256": "25dd19639d38d216a41ee7162867d20bd7088ecbac6644d5cc3c8bbfd68dc461",
         "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
-        "detail": "The artifact was generated on 2026-11-12 from base commit 9a7470c4. Its limitations are historical and must not be used as the current capability baseline."
+        "detail": "The artifact was generated on 2026-11-12 from base commit 9a7470c4. Its limitations are historical and must not be used as the current capability baseline.",
+        "repo": "TensorBEM"
       },
       "status": "diagnosed",
       "hypothesis": "The artifact was not refreshed after the forward-speed and tank-benchmark work merged.",
-      "round_1_experiment": "E7"
+      "round_1_experiment": "E7",
+      "scenario": "seakeeping"
     }
   ]
 }

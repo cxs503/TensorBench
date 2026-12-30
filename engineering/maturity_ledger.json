@@ -1603,6 +1603,285 @@
       "verified_at": null,
       "status": "claimed",
       "notes": "Registered from engineering/suboff/baseline.json. No three-speed acceptance bundle exists; current evidence is concentrated at the main anchor."
+    },
+    {
+      "id": "SEAKEEP-B01",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "zero-speed head-sea heave RAO",
+      "condition": "Journee Wigley III model III, beta=180 deg, lambda/L=0.417...2.00, 760 panels, all 13 tank trials",
+      "precision": {
+        "metric": "zero-speed head-sea heave RAO",
+        "criterion": "amplitude RMS=0.04321 and max=0.10929; eligible phase RMS=7.14 deg and max=18.17 deg; meets R1/R3 project limits"
+      },
+      "scenario": "seakeeping",
+      "level": "L2",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/README.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "337be020f233c621ce5834f45fb354fabe20f6729379dc547c333084e45f3b27"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/scores.json",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "5e25480580aa44605d37fe794c6766e80c0ed6ecb347c11a82703da58d9d1f4a"
+        },
+        {
+          "kind": "dataset",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/table10.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "8f4abf6296cc77e58e3ce5c6d6263892e0d1014697f82884b3d40af087f70600"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The heave tuple meets the registered project limits, but the evidence is self-reported and has no independent verification single. Pitch is rated separately and does not inherit this level."
+    },
+    {
+      "id": "SEAKEEP-B02",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "zero-speed head-sea pitch RAO",
+      "condition": "Journee Wigley III model III, beta=180 deg, lambda/L=0.417...2.00, 760 panels, all 13 tank trials",
+      "precision": {
+        "metric": "zero-speed head-sea pitch RAO",
+        "criterion": "amplitude RMS=0.11067 and max=0.35544; eligible phase RMS=7.15 deg and max=15.27 deg; amplitude fails R2 while phase meets R4"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/scores.json",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "5e25480580aa44605d37fe794c6766e80c0ed6ecb347c11a82703da58d9d1f4a"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/errors.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "2dc5c66116509df689379b361fea4311e7e5dcc9c106c1295b81918fc406502a"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "A failed quantitative benchmark blocks L2 for this tuple. The phase pass is retained but does not compensate for the amplitude failure."
+    },
+    {
+      "id": "SEAKEEP-B03",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "zero-speed short-wave pitch RAO",
+      "condition": "Journee Wigley III model III, beta=180 deg, lambda/L=0.417...0.55, refinements at 760/1104/1512 panels",
+      "precision": {
+        "metric": "zero-speed short-wave pitch RAO",
+        "criterion": "at lambda/L=0.50 measured pitch=0.51, TensorBEM=0.15456/0.15477/0.15493; 760-panel signed error=-0.35544"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/tensorbem_half_length.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "0de7909082a1429803659b7b025e55b53a31a5891ed728eaeb4c51653cbaa7f6"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/capytaine_half_length.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "8679d903e96be3d17a8b061b4b467ae2c2e1b3907b0e6b48cb05be00dba7a256"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Refinement is stable but the discrepancy remains. Code agreement narrows the investigation; it does not establish the cause or close R5."
+    },
+    {
+      "id": "SEAKEEP-B04",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "forward-speed head-sea heave RAO",
+      "condition": "Journee Wigley III model III, beta=180 deg, Fr=0.20/0.30/0.40, 264/480/760 panels",
+      "precision": {
+        "metric": "forward-speed head-sea heave RAO",
+        "criterion": "native amplitude RMS=0.191/0.380/0.467 at Fr=0.20/0.30/0.40; phase RMS=25.2/17.5/17.0 deg; fails the motion gates at all three speeds"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/README.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/scores.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "6dcf1ec9374ae9990545c157c34af0a7ef87a41c7b93f7016e8cf60893810492"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The capability is implemented, contradicting the stale W25 NOT_SUPPORTED note, but it is not quantitatively accepted. Substitution studies point to radiation coefficients as a major error source."
+    },
+    {
+      "id": "SEAKEEP-B05",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "forward-speed head-sea pitch RAO",
+      "condition": "Journee Wigley III model III, beta=180 deg, Fr=0.20/0.30/0.40, 264/480/760 panels",
+      "precision": {
+        "metric": "forward-speed head-sea pitch RAO",
+        "criterion": "native amplitude RMS=0.165/0.322/0.416 at Fr=0.20/0.30/0.40; phase RMS=8.2/17.7/27.2 deg; fails the motion gates at all three speeds"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/README.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/errors.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "e5fd761a48d52df6f4b26ee8860133927686d82155f577defee96322d744eee7"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Measured pitch peak location is not reproduced at the upper speeds. Replacing all radiation entries with measurements reduces pitch RMS to 0.1683 but still does not meet the 0.10 gate."
+    },
+    {
+      "id": "SEAKEEP-B06",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "RAO coefficient reciprocity and power balance",
+      "condition": "zero-speed Journee Wigley III, 760 panels, all 11 wavelengths",
+      "precision": {
+        "metric": "RAO coefficient reciprocity and power balance",
+        "criterion": "max symmetry_A=8.76e-4 and symmetry_B=3.72e-4; max power-balance residual=1.75e-4"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/tensorbem.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "343a85c7273d41b47b83f168da340e094f9f0e37cbcebfcba497f560ce21170c"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Symmetry meets Q1 at the finest mesh but fails on coarser meshes. Power balance fails Q3. The residual is derived from committed coefficients and response values, not an independent run."
+    },
+    {
+      "id": "SEAKEEP-B07",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM",
+      "capability": "RAO public-API input validation",
+      "condition": "malformed mass, frequency, CG, inertia and damping inputs; valid-input bit-identity control",
+      "precision": {
+        "metric": "RAO public-API input validation",
+        "criterion": "13/14 malformed single-frequency cases and 4/5 malformed sweeps rejected; 44 regression tests reported"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "docs/rao_input_validation/scan.json",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "7459a390875e9552943146c9d86e155e99c69b2ab07d22f1e4430cd6b8fcb968"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "docs/rao_input_validation.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "5bdcdcc5deb50a27d056b5cfb28632ff674e1d8a22e0bbba725fb16d38c2c61e"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Useful robustness evidence, but it is self-tested and says nothing about physical RAO accuracy."
+    },
+    {
+      "id": "SEAKEEP-B08",
+      "repo": "TensorShip",
+      "solver": "TensorShip + TensorBEM",
+      "capability": "22 m catamaran zero-speed heave RAO code-to-code comparison",
+      "condition": "zero speed, heave only, headings 90/135/180 deg, identical reduced meshes, periods 3.0/3.5/6.0/9.0 s",
+      "precision": {
+        "metric": "22 m catamaran zero-speed heave RAO code-to-code comparison",
+        "criterion": "worst absolute same-mesh gap=39.7072% at period 3.0 s and 960 panels; the ledger's 0.233% figure is only the period 6.0 s, 960-panel worst heading"
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/ship-tensorbem-capytaine-comparison.json",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "77b55c1f12e59a4e03d7319200605307af3db191f755793b2f6d033594bd66e3"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/README.md",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "f44c9519b385aa60a93a4f413a7b060fbdb64f8a3589b32f0433d75cc243eca3"
+        },
+        {
+          "kind": "file",
+          "repository": "TensorBench",
+          "path": "engineering/maturity_ledger.json",
+          "commit": "e6bff39933bf189d04a3955a5577d8851ff83741",
+          "sha256": "cca63cf8315511ac238f917339052510197ccb99e188c8192791f70b81f13550"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Independent-code comparison only; no experiment, no pitch, no forward speed. The TensorBench ledger summary is not a worst-case statement and is tracked as a defect."
     }
   ]
 }

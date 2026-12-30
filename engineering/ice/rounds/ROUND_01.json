@@ -109,7 +109,9 @@
     "total_est_core_hours": 5000,
     "hard_cap_core_hours": 5000,
     "note": "All heavy computation submitted to the cluster queue (no node pinning; scheduler dispatch, queue-wait is normal). No mock / shrunken runs; every experiment archives its run record and, on failure, its status:failed artifact.",
-    "stop_rule_on_budget": "If the 5000 core-hour cap is reached without closing a gate, the round stops and the engineering chief re-plans."
+    "stop_rule_on_budget": "If the 5000 core-hour cap is reached without closing a gate, the round stops and the engineering chief re-plans.",
+    "workload": "E1-E4: resistance sweep, convergence sweep, independent verification, and coupled conservation audit",
+    "core_hours_limit": 5000
   },
   "verification": {
     "development_model_family": "discrete-element / particle (bonded DEM, particle-fluid exchange)",
@@ -124,7 +126,10 @@
       "TensorBench"
     ],
     "blind_review_rule": "Verification single receives only the pre-registered acceptance.json, the qualified reference data, and the DEM run artifacts - blind to the developer's self-assessment and the developer's test suite.",
-    "independence_check": "A verification run that reuses the developer's DEM model is not independent and is rejected at the gate."
+    "independence_check": "A verification run that reuses the developer's DEM model is not independent and is rejected at the gate.",
+    "model_family": "analytical + empirical (elastic-foundation plate / Kelvin anchor; Lindqvist-Riska-Jeong-Keinonen formula family; experimental MT Uikku table)",
+    "blind": true,
+    "standard_ref": "acceptance.json and references.json"
   },
   "stop_rules": [
     "Two-round no-improvement: if R1 MAPE does not improve across two consecutive rounds, the next round is a diagnosis round comparing >= 2 competing attribution hypotheses.",
@@ -133,5 +138,17 @@
     "Budget exhaustion: 5000 core-hour cap -> stop and re-plan.",
     "Reference-gap: if no qualified morphology reference can be established in Round 1, M1/M2 remain pre-registered-pending-reference and are reported, not gated."
   ],
-  "round_first_item": "Establish / import a qualified reference dataset for (1) failure morphology (broken length / fracture angle) and (2) full-window FSI - per CHARTER section 3, where no qualified reference exists in-repo."
+  "round_first_item": "Establish / import a qualified reference dataset for (1) failure morphology (broken length / fracture angle) and (2) full-window FSI - per CHARTER section 3, where no qualified reference exists in-repo.",
+  "created_at": "2026-12-30T00:00:00Z",
+  "status": "planned",
+  "hypothesis": "The two thin-ice/low-speed outliers (UIK-05 -40.1%, ODN-04 -39.6%, both h <= 0.6 m, V = 2 m/s) are caused by the DEM bond-failure model assuming bending-failure-only; the thin-ice corner may involve elastic buckling instead.",
+  "targets": [
+    "R1",
+    "GEN1",
+    "A2",
+    "A1",
+    "C1",
+    "C2"
+  ],
+  "stop_rule": "All stop_rules in this registration apply; none permits relaxing a pre-registered target."
 }

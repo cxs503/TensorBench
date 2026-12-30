@@ -5,9 +5,11 @@ solver repository unless TENSOR_ECOSYSTEM_ROOT is supplied, in which case the
 registered repository evidence hashes are also checked.
 """
 
+import hashlib
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -273,8 +275,18 @@ def test_registered_repository_evidence_hashes(card):
         if repo not in roots or "path" not in source:
             continue
         path = roots[repo] / source["path"]
-        assert path.is_file(), path
-        import hashlib
-
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        commit = source.get("commit")
+        if commit:
+            completed = subprocess.run(
+                ["git", "-C", str(roots[repo]), "show", f"{commit}:{source['path']}"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                check=False,
+            )
+            assert completed.returncode == 0, (repo, source["path"], completed.stderr.decode())
+            data = completed.stdout
+        else:
+            assert path.is_file(), path
+            data = path.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
         assert digest == source["sha256"], (repo, source["path"], digest, source["sha256"])

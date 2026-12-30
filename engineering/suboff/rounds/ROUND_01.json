@@ -47,7 +47,9 @@
       "O-grid-459k-737k",
       "LBM-reference-band-conversion"
     ],
-    "pending_rule": "Pending lanes are recorded as pending; no result is predicted."
+    "pending_rule": "Pending lanes are recorded as pending; no result is predicted.",
+    "workload": "wave_a, wave_b, and multisolver_six diagnostic lanes",
+    "core_hours_limit": null
   },
   "verification": {
     "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
@@ -63,9 +65,13 @@
       "engineering/suboff/references.json",
       "solver repositories",
       "development tests"
-    ]
+    ],
+    "model_family": "VERIFY_FAMILY_PLACEHOLDER",
+    "blind": true,
+    "standard_ref": "acceptance.json and references.json"
   },
   "stop_rule": "A lane closes only with raw artifacts plus an independent PASS, FAIL or INCONCLUSIVE verdict; pending or blocked lanes remain pending and cannot be counted as mature.",
   "status": "in_progress",
-  "registered_at": "2026-12-30T00:00:00Z"
+  "registered_at": "2026-12-30T00:00:00Z",
+  "created_at": "2026-12-30T00:00:00Z"
 }
