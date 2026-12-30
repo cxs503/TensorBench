@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-30T01:44:41.027720Z",
+  "updated_at": "2026-12-30T10:01:37.437421+00:00",
   "entries": [
     {
       "id": "tensorlbm-cylinder-re20-drag",
@@ -586,6 +586,1023 @@
       "verified_at": null,
       "status": "claimed",
       "notes": "The same-mesh cross-check is useful numerical evidence but is not a qualified experimental benchmark, so it is not promoted to L2."
+    },
+    {
+      "id": "B01",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "2D frame static analysis",
+      "condition": "Linear elastic Euler-Bernoulli frame; small displacement; three DOFs per node",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Cantilever tip and uniform-load references; relative error limit 0.03"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/frame2d.py",
+          "sha256": "7b80a74b7b43ae03854cc12397a6308da0b83ea3971d6fc972570f7f8d1880a9"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/frame_benchmarks.py",
+          "sha256": "06c748cd4ebece0997c69ab028cf4a0a7ee2ecec9781f42a4e5e67ffde04fe00"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/frame-benchmarks.md",
+          "sha256": "ec2ff49a5a8b2d5383ba2542c3772b4e6757d04922f10528b00f55076b8601aa"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. No whole-building load-case orchestration is shown. No independent building-scenario verification record was found."
+    },
+    {
+      "id": "B02",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Modal and effective-mass primitives",
+      "condition": "Beam and plate modal benchmarks; influence-vector effective mass",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Closed-form modal roots and mass-participation identities; selected cases within 0.03 relative error"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/modal_participation.py",
+          "sha256": "85e9eac2a759e7feb4493a7f10616311b1d78f472f5d114687343ef90b91ec1f"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/modal-participation-effective-mass.md",
+          "sha256": "a802f3bd54dda32450678196865085c89dff8c2aaac54a60e539199ca948c494"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/verification/STRUCTURAL_LADDER.md",
+          "sha256": "cea497cda59fc9299f9e2306798398cb6f42e84fd1cefa0c50ca318ddb8ca435"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Primitives are not a building-level modal workflow. The source report retains failed coarse-mesh and free-free cases; those failures are not converted to passes here."
+    },
+    {
+      "id": "B03",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Generic multistep analysis workflow",
+      "condition": "Versioned model and plan; linear, thermal, modal and sequential thermoelastic steps",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Deterministic job, checkpoint and ResultDB behavior; no building accuracy reference"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/analysis_workflow.py",
+          "sha256": "53d78f678e125a98c5a96affdeaa0c3c6de84eb13b5fd92c58c54582c302b31c"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. The documented stable subset is generic and does not establish gravity-wind-seismic building analysis."
+    },
+    {
+      "id": "B04",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Whole-building global analysis",
+      "condition": "Gravity, wind and seismic; periods, participating mass, storey drift, base shear and member actions",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No whole-building analysis example or production module was found in the audited source, tests, benchmarks and docs."
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/PROJECT_CHARTER.md",
+          "sha256": "7978e94c852f1a014462378c3767ae5d657168ad68f273e8555f5d12dd2ad299",
+          "observation": "The charter owns finite-element kernels and benchmarks, not a complete building-design product."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Primitive frame and modal kernels do not satisfy the whole-building capability definition."
+    },
+    {
+      "id": "B05",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Building code checks",
+      "condition": "Member checks with code edition, clause number, units and demand-resistance traceability",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No GB 50010 member-check module or clause registry was found."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Ship-rule and fatigue references in the repository are not building code checks."
+    },
+    {
+      "id": "B06",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Reinforcement design and scheduling",
+      "condition": "Member action to bar schedule to drawing lineage",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No reinforced-concrete bar design or schedule module was found."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Fracture and fatigue modules are not reinforcement design."
+    },
+    {
+      "id": "B07",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "Construction-drawing production",
+      "condition": "Structural drawing directory with source revision, units, scales and hashes",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "Plotting and report figures exist, but no construction-drawing production module was found."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Scientific plots are not construction drawings."
+    },
+    {
+      "id": "B08",
+      "repo": "TensorCAD",
+      "solver": "TensorCAD",
+      "capability": "Generic geometry, mesh and solver handoff",
+      "condition": "Parametric geometry, mesh validation, STL/STEP facets and FEM handoff",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Analytic geometry and mesh round-trip checks; no building accuracy reference"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "README.md",
+          "sha256": "416fa976b3d26e3a4c211971496f8e1ac9c67fbdb139672d0e5d213c796615d5"
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/export.py",
+          "sha256": "df926affb327907ba54713c8e81486537092cb56f86ed8888e093d08794b9ae1"
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/exchange.py",
+          "sha256": "c5ff4b2066a4eb564d1093ec79bee8f1331ea44010f4e2354c248fd065f5ebce"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. The documented geometry focus is ship and generic computational geometry, not building floors or structural drawings."
+    },
+    {
+      "id": "B09",
+      "repo": "TensorCAD",
+      "solver": "TensorCAD",
+      "capability": "Building geometry and floor model",
+      "condition": "Storeys, slabs, beams, columns, openings and structural building IDs",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "docs/PROJECT_CHARTER.md",
+          "sha256": "c1046af77f032acabae4d24684e91b787f24dd8c99e515f585b9184c62f947e8",
+          "observation": "The charter defines computational geometry ownership and does not claim a building model."
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "README.md",
+          "sha256": "416fa976b3d26e3a4c211971496f8e1ac9c67fbdb139672d0e5d213c796615d5",
+          "observation": "No production building-floor module was found; floor-related hits are numerical floors or generic mesh quality."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. A building-geometry adapter is required before TensorCAD can serve the L4 chain."
+    },
+    {
+      "id": "B10",
+      "repo": "TensorCAD",
+      "solver": "TensorCAD",
+      "capability": "Construction-drawing production",
+      "condition": "DXF/SVG structural drawing set and drawing index",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/sketch.py",
+          "sha256": "dc4fe927b4aaaf11c4e226e7352c0cd2840be8f3e1ed508fc725fe653f8c1937",
+          "observation": "The sketch module solves 2D constraints; it is not a construction-drawing writer."
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "docs/sketch_constraints.md",
+          "sha256": "0d05dbf45c94b67129acd8dbc4a0b62717bae1c5b81dd3d2c10c4f83ce2a476e",
+          "observation": "The documented sketch deliverables are solver fixtures and plots, not building construction drawings."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Generic mesh export does not satisfy the drawing-directory deliverable."
+    },
+    {
+      "id": "B11",
+      "repo": "TensorArchitect",
+      "solver": "TensorArchitect",
+      "capability": "BIM and building model",
+      "condition": "Remote public repository; building, levels, walls, openings, slabs and exchange",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Source-visible implementation and tests; not executed in this audit"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "README.md",
+          "sha256": "3939699b79c1ad08a748956b44bdb6edc5c1900a82885e50dfac14b5c202d6ae",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/README.md"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. No local clone was available; remote source and tests were inspected but not run. The repository itself keeps engineering approval false."
+    },
+    {
+      "id": "B12",
+      "repo": "TensorArchitect",
+      "solver": "TensorArchitect",
+      "capability": "Whole-building static and modal source modules",
+      "condition": "Remote source modules for whole-building static, modal and review workflows",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Source-visible implementation; no independent building verdict in this audit"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural/whole-building-static.js",
+          "sha256": "43c4b5d49d4cae04d8f05834b22dcdd88c50a1223cf21bf494ab0c2cd008250c",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural/whole-building-static.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural/bim-building-modal.js",
+          "sha256": "a7d49c6803a01fbc5cddf47593eab4cca8001040ff5439001a3d7d43011b1dea",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural/bim-building-modal.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "tests/structural/whole-building-capacity.test.mjs",
+          "sha256": "a8dd606733158d9469bf12471cf423a21f25e9ecd3f5c884372581cdc5a925d8",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/tests/structural/whole-building-capacity.test.mjs"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Tests are repository tests, not an independent model-family verdict for this scenario. No public real-building reference was established by this audit."
+    },
+    {
+      "id": "B13",
+      "repo": "TensorArchitect",
+      "solver": "TensorArchitect",
+      "capability": "RC member checks and reinforcement schedule source modules",
+      "condition": "Remote source modules for frame member checks and slab bar schedules",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Source-visible implementation; not independently verified for this scenario"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural-detailing/rc-frame-member-check.js",
+          "sha256": "9b3b09c8b62bd45dc330e369473040060d17b163a1db29caec2b90037ceffe24",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural-detailing/rc-frame-member-check.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural-detailing/rc-slab-bending-bar-schedule.js",
+          "sha256": "d82f2fb7fc8bbea30594d9d43f204fbd8e8192d32a8a56d6f556edfc641d24f7",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural-detailing/rc-slab-bending-bar-schedule.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "scripts/validate-reinforcement-independent.py",
+          "sha256": "aa6ab51fef09c8abb7fac9540d627ba6b1f947b1204a3483a219d94ea2ce0566",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/scripts/validate-reinforcement-independent.py"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. The independent script scope shown is explicit synthetic straight bars, not complete member-design acceptance. No clause registry was verified in this audit."
+    },
+    {
+      "id": "B14",
+      "repo": "TensorArchitect",
+      "solver": "TensorArchitect",
+      "capability": "Building drawing source module",
+      "condition": "Remote DXF/SVG building drawing set and delivery documentation",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "Source-visible implementation and independent reader documentation; not run in this audit"
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/building-drawings.js",
+          "sha256": "5b7b09824457fdf8ac8b94bc6b72a30b93dcdd72f83c4c6e1d062bb39af30f19",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/building-drawings.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "docs/BUILDING_DRAWINGS.md",
+          "sha256": "a8b9f6ab2acc820869c95d9da0a7bbd6f2fd995b4dce2f93391b56b16258c94d",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/docs/BUILDING_DRAWINGS.md"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. The documented output is a coordination draft and explicitly not engineering approval. No end-to-end TensorFEM-to-drawing run was verified."
+    },
+    {
+      "id": "B15",
+      "repo": "TensorArchitect",
+      "solver": "TensorArchitect",
+      "capability": "Real-building L3 qualification",
+      "condition": "Real complex geometry, project load basis, qualified independent reference and professional review",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "README.md",
+          "sha256": "3939699b79c1ad08a748956b44bdb6edc5c1900a82885e50dfac14b5c202d6ae",
+          "observation": "The repository states that real projects, professional receipt, local codes and construction-drawing review remain to be completed."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. No qualified real-building dataset or independent professional review record was available."
+    },
+    {
+      "id": "B16",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM + TensorCAD + TensorArchitect",
+      "capability": "Integrated geometry-to-construction-directory workflow",
+      "condition": "Geometry, global analysis, member checks, reinforcement and drawings in one reproducible chain",
+      "precision": {
+        "metric": "gap",
+        "criterion": "No quantitative precision claim is registered for this gap entry."
+      },
+      "scenario": "building",
+      "level": null,
+      "previous_level": null,
+      "evidence": [
+        {
+          "type": "cross_repository_audit",
+          "observation": "Primitive capabilities exist in separate repositories, but no common building scenario contract, adapter chain or independent end-to-end verdict was found."
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/building/baseline.json. Source row is a null-level gap, not an executable maturity claim. Repository presence is not system integration. L4 remains unproven."
+    },
+    {
+      "id": "ICE-B01",
+      "repo": "TensorDEM",
+      "solver": "TensorDEM",
+      "capability": "ice.resistance.dem_straight_ahead",
+      "condition": "level ice, full-scale (MT Uikku + ODEN, 12 points)",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "mean |err| vs measured = 10.1% (self-claimed); two thin-ice outliers -40.1% (UIK-05) and -39.6% (ODN-04)"
+      },
+      "scenario": "ice",
+      "level": "L2",
+      "previous_level": null,
+      "evidence": {
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "note": "self-reported WITHHELD->REAL upgrade; NOT an independent verification single"
+      },
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/ice/baseline.json."
+    },
+    {
+      "id": "ICE-B02",
+      "repo": "TensorDEM",
+      "solver": "TensorDEM",
+      "capability": "ice_anisotropy (fabric / yield surface)",
+      "condition": "columnar ice",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "sigma_parallel/sigma_perp = 3.5 (literature band 3-5); 45 deg continuum-vs-slip error 2.67% (<=10% gate)"
+      },
+      "scenario": "ice",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": {
+        "path": "MATURITY_EVIDENCE.md",
+        "sha256": "6d8e9b2eb1386431219ed7e01e8a3420f4586b0ae2f93b9016da0d88bb5be55a",
+        "note": "self-verified against literature band; no independent verification"
+      },
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/ice/baseline.json."
+    },
+    {
+      "id": "ICE-B03",
+      "repo": "TensorIce",
+      "solver": "TensorIce",
+      "capability": "level-ice resistance (Lindqvist empirical)",
+      "condition": "level ice, 10 MT Uikku cases",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "calibration MAE 10.9% (pass <=15%); validation MAE 22.3% (FAIL >15%); test 401 outlier +79%"
+      },
+      "scenario": "ice",
+      "level": "L2",
+      "previous_level": null,
+      "evidence": {
+        "path": "runs/demo1_lindqvist/results.json",
+        "sha256": "a18d1431b66312f69a559b317ba1b572340d134d5821b1a856a7db015f54c6e4",
+        "note": "honest-FAIL recorded on validation set (TensorIce board P1)"
+      },
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/ice/baseline.json."
+    },
+    {
+      "id": "ICE-B04",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM",
+      "capability": "ice-plate flexural (elastic-foundation, Kelvin anchor)",
+      "condition": "plate, radius/length = 0.3",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "centre-moment error vs Kelvin anchor: 40 cells -0.94%, 80 cells -0.068%, 120 cells -0.023%"
+      },
+      "scenario": "ice",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": {
+        "path": "benchmarks/artifacts/ice_plate_flexural_limit/evidence.json",
+        "sha256": "2e8cb2451b51f9687e3c5a9539fe193116e2b495c524f90311162419df529e50",
+        "note": "analytical anchor (closed-form); self-verified"
+      },
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/ice/baseline.json."
+    },
+    {
+      "id": "ICE-B05",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "FSI ice-fluid coupling (DEM<->LBM exchange)",
+      "condition": "dry / intact control, 0.15 s",
+      "precision": {
+        "metric": "scenario baseline precision",
+        "criterion": "peak tool force 6.82 N (dry) vs 13.73 N (intact); broken bonds 29 vs 0; fragment count 12 vs 1"
+      },
+      "scenario": "ice",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": {
+        "path": "docs/assets/ice-coupling/dry.json",
+        "sha256": "344b53d97245e0db1686c6b02773eff410c80de3d36c0843c95bbe4241a6f243",
+        "note": "control-run evidence only; no full-window (>=60 s / >=10 cycles) coupled run"
+      },
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/ice/baseline.json."
+    },
+    {
+      "id": "SUBOFF-B01",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "AFF-1 total resistance",
+      "condition": "Re_L=1.1647e7; wetted-area C_T; main anchor",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-RES-LBM-ANCHOR"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_analysis.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHSP0_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "fb3e8837bf3a16eec8b761cefa2a459082864e8f2c203a66c27fcc0d145fe787"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. No configuration is both stationary and inside the pre-registered gate; nearest archived result is outside the gate."
+    },
+    {
+      "id": "SUBOFF-B02",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "Statistical stationarity",
+      "condition": "Re_L=1.1647e7; main-anchor force time series",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-STAT-STATIONARITY"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a6b851a721f10c25aaed4c0902f0010be4ebe27d3a1e55f953570cb19805ab85"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHSP0_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "fb3e8837bf3a16eec8b761cefa2a459082864e8f2c203a66c27fcc0d145fe787"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Existing short runs do not meet the stationarity bundle; protocol-compliant long runs are not available."
+    },
+    {
+      "id": "SUBOFF-B03",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "Grid and step convergence",
+      "condition": "Re_L=1.1647e7; main anchor",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-CONV-GRID"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_results.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "157b228ea19d2007df617968f247525171f1a4b0193cd7a6f64778a7f31f90d3"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_cell_budget.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "40786c3331f436019febcb459f1ffe6aad53decf69e7434dcc623a83a7f32685"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHH1_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "0ad5b8f1eb3748b604579d7a537e890895a2e907175c20e7c9edf2a520be52d1"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. No valid C_T resolution ladder; the prior eight-level cell-budget route is excluded."
+    },
+    {
+      "id": "SUBOFF-B04",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "Cp 19-tap reporting",
+      "condition": "Re=1.2e7; trip x/D=0.425",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-CP19-REPORT"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "examples/suboff_experimental_resistance.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a949bbb8ddbbb782e2828c32e24da397959ffdf5747fe6318b2150cf1eaeaae5",
+          "literature": "Liu & Huang 1998; SUBOFF bare-hull resistance transcription"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. No Cp tap extraction or Cp19 run was found in the audited capability inventory."
+    },
+    {
+      "id": "SUBOFF-B05",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM",
+      "capability": "Cross-speed generalization",
+      "condition": "5.92, 15.00 and 25.00 kn",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-GENERALIZATION"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "src/tensorlbm/suboff_reference_data.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+          "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+          "note": "Imported by examples/suboff_experimental_resistance.py"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Only main-anchor and diagnostic evidence is available; no three-speed acceptance bundle exists."
+    },
+    {
+      "id": "SUBOFF-B06",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM-native",
+      "capability": "AFF-1 total resistance",
+      "condition": "Re_L=1.3218e7; force; main anchor",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-RES-FVM-NATIVE-ANCHOR"
+      },
+      "scenario": "suboff",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Numerical and cross-solver evidence exists, but no independent physical-validation verdict has been issued."
+    },
+    {
+      "id": "SUBOFF-B07",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM-native",
+      "capability": "Grid convergence",
+      "condition": "Re_L=1.3218e7; four autonomous O-grids",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-CONV-GRID"
+      },
+      "scenario": "suboff",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Total force changes are small, but the finest pressure-drag change remains above the pre-registered component threshold."
+    },
+    {
+      "id": "SUBOFF-B08",
+      "repo": "TensorFVM",
+      "solver": "OpenFOAM-Foundation-12",
+      "capability": "AFF-1 reference band",
+      "condition": "Re_L=1.3218e7; four-grid Cd band",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-RES-OF12-ANCHOR"
+      },
+      "scenario": "suboff",
+      "level": "L2",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Quantitative experimental comparison exists in an independent solver family; independent verification is still pending."
+    },
+    {
+      "id": "SUBOFF-B09",
+      "repo": "TensorFVM",
+      "solver": "OpenFOAM-Foundation-12",
+      "capability": "Grid convergence",
+      "condition": "Re_L=1.3218e7; 382k to 1.38M cells",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-CONV-GRID"
+      },
+      "scenario": "suboff",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Total Cd is monotonic, but pressure drag is not converged under the pre-registered component criterion."
+    },
+    {
+      "id": "SUBOFF-B10",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM-native",
+      "capability": "Cp 19-tap reporting",
+      "condition": "Re=1.2e7; trip x/D=0.425",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-CP19-REPORT"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-suboff-reference/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+          "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. Only a candidate reference table exists; no solver Cp19 result or qualified uncertainty model exists."
+    },
+    {
+      "id": "SUBOFF-B11",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM-native",
+      "capability": "Cross-speed generalization",
+      "condition": "5.92, 15.00 and 25.00 kn",
+      "precision": {
+        "metric": "scenario baseline evidence",
+        "criterion": "Frozen acceptance target SUBOFF-GENERALIZATION"
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Registered from engineering/suboff/baseline.json. No three-speed acceptance bundle exists; current evidence is concentrated at the main anchor."
     }
   ]
 }

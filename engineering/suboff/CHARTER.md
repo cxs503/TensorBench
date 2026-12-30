@@ -61,7 +61,7 @@ Forbidden conclusions include “validation passed”, “basically compliant”
 
 ## 5. Evidence and maturity policy
 
-Evidence is graded REAL, MOCK, STUB, WITHHELD or NOT_SUPPORTED. MOCK or STUB evidence cannot raise maturity. Maturity uses L0–L5 exactly as defined in `baseline.json`; no completion percentage is used. Any entry without an independent verifier is capped at L2, and a claimed level is not a verified level.
+Evidence is graded REAL, MOCK, STUB, WITHHELD or NOT_SUPPORTED. MOCK or STUB evidence cannot raise maturity. Maturity uses L0–L5 exactly as defined in [`../MATURITY.md`](../MATURITY.md); no completion percentage is used. Any entry without an independent verifier is capped at L2, and a claimed level is not a verified level.
 
 The baseline is a snapshot, not a forecast. Pending multi-solver lanes remain pending. REFUTED claims are retained as excluded routes in `defects.json` so that later agents do not repeat them.
 

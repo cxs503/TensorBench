@@ -2,14 +2,6 @@
   "schema_version": "1.0",
   "scenario": "suboff",
   "ledger_role": "scenario-local maturity ledger for engineering/suboff",
-  "level_scale": {
-    "L0": "code runnable; no quantitative accuracy evidence",
-    "L1": "algorithm correct on analytical, conservation or order tests; quantitative engineering validation not independently accepted",
-    "L2": "scientific-computing credibility: standard benchmark with quantitative validation and independent review",
-    "L3": "engineering reproducibility: automated regression, uncertainty budget and cross-condition consistency",
-    "L4": "engineering robustness: boundary, failure-mode and operational envelope evidence",
-    "L5": "engineering acceptance: independent, reproducible closed loop with rollback and audit trail"
-  },
   "policy": {
     "unverified_level_ceiling": "L2",
     "percentages": "Maturity is expressed only as L0-L5; no completion percentage is used.",
@@ -333,5 +325,6 @@
       "verified_at": null,
       "limitations": "No three-speed acceptance bundle exists; current evidence is concentrated at the main anchor."
     }
-  ]
+  ],
+  "maturity_rubric": "MATURITY.md"
 }

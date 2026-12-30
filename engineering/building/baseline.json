@@ -3,15 +3,7 @@
   "scenario": "building",
   "as_of": "2026-12-30",
   "method": "Source, documentation and test-surface audit at immutable commits. No solver repository was modified and no remote test suite was executed for this card.",
-  "maturity_scale": {
-    "L0": "Code runs; installation or execution log exists.",
-    "L1": "Algorithm correctness supported by analytical, conservation or convergence evidence.",
-    "L2": "Quantitative benchmark against a qualified public reference with independent review.",
-    "L3": "Real complex geometry and project conditions meet pre-registered engineering targets with independent PASS.",
-    "L4": "Modeling-to-delivery workflow is reproducible end to end.",
-    "L5": "Industrial stability, generalization, traceability and actual engineering validation."
-  },
-  "rating_rule": "No independent verification record means level L2 at most. A missing executable capability is recorded as a gap with level null, not as L0.",
+  "rating_rule": "The canonical L0-L5 definitions and evidence requirements are in MATURITY.md; this card does not redefine them. No independent verification record means level L2 at most. A missing executable capability is recorded as a gap with level null, not as L0.",
   "safety_statement": "This baseline is not a professional review, code-compliance certificate or construction approval.",
   "repository_snapshots": [
     {
@@ -40,7 +32,11 @@
         {
           "type": "github_api_metadata",
           "url": "https://api.github.com/repos/cxs503/TensorArchitect",
-          "observed": ["exists", "default_branch=main", "latest_commit=5cbacf32923ee90c95f0000d337110a1ff00132f"]
+          "observed": [
+            "exists",
+            "default_branch=main",
+            "latest_commit=5cbacf32923ee90c95f0000d337110a1ff00132f"
+          ]
         }
       ]
     }
@@ -521,5 +517,6 @@
     "No TensorCAD building geometry or construction-drawing module was found.",
     "TensorArchitect exists and has relevant source modules, but no local clone or independent scenario verdict was available.",
     "No real-building L3 evidence was available."
-  ]
+  ],
+  "maturity_rubric": "MATURITY.md"
 }

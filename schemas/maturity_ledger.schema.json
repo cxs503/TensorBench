@@ -9,7 +9,7 @@
     "updated_at": {"type": "string", "format": "date-time"},
     "entries": {
       "type": "array",
-      "items": {"$ref": "#/$defs/entry"}
+      "items": {"anyOf": [{"$ref": "#/$defs/entry"}, {"$ref": "#/$defs/scenario_baseline_entry"}]}
     }
   },
   "$defs": {
@@ -29,6 +29,91 @@
         "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
         "description": {"type": "string"}
       }
+    },
+    "source_evidence": {
+      "type": "object",
+      "anyOf": [
+        {"required": ["sha256", "path"]},
+        {"required": ["sha256", "url"]},
+        {"required": ["observation"]}
+      ],
+      "properties": {
+        "repo": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "kind": {"type": "string"},
+        "commit": {"type": "string"},
+        "description": {"type": "string"},
+        "note": {"type": "string"},
+        "literature": {"type": "string"},
+        "observation": {"type": "string"},
+        "type": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "scenario_baseline_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "repo",
+        "solver",
+        "capability",
+        "condition",
+        "precision",
+        "scenario",
+        "level",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "repo": {"type": "string", "minLength": 1},
+        "solver": {"type": "string", "minLength": 1},
+        "capability": {"type": "string", "minLength": 1},
+        "condition": {"type": "string", "minLength": 1},
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metric", "criterion"],
+          "properties": {
+            "metric": {"type": "string", "minLength": 1},
+            "criterion": {"type": "string", "minLength": 1},
+            "reference": {"type": "string"},
+            "deviation": {"type": "string"},
+            "qualification": {"type": "string"}
+          }
+        },
+        "scenario": {"type": "string", "minLength": 1},
+        "level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
+        "previous_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
+        "evidence": {
+          "oneOf": [
+            {"$ref": "#/$defs/source_evidence"},
+            {"type": "array", "items": {"$ref": "#/$defs/source_evidence"}}
+          ]
+        },
+        "verified_by": {"type": ["string", "null"]},
+        "verified_at": {"type": ["string", "null"], "format": "date-time"},
+        "status": {"enum": ["claimed", "verified"]},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"level": {"enum": ["L3", "L4", "L5"]}}},
+          "then": {"required": ["verified_by"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "verified"}}},
+          "then": {"required": ["verified_by", "verified_at"]}
+        },
+        {
+          "if": {"properties": {"level": {"enum": ["L2", "L3", "L4", "L5"]}}},
+          "then": {"properties": {"evidence": {"not": {"enum": [null, [], {}]}}}}
+        }
+      ]
     },
     "entry": {
       "type": "object",

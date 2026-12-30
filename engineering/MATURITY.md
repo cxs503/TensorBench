@@ -8,53 +8,43 @@ Repository-level completion percentages are prohibited. Counts of tasks, pull re
 
 ## Levels
 
+The six levels below are the canonical rubric for every scenario card and ledger entry. Scenario cards may add evidence requirements, but must not redefine a level.
+
 ### L0 — code runs
 
-**Definition.** The implementation installs, imports, and executes a minimal real invocation.
+**Definition.** The code can run.
 
-**Required evidence.** Installation or import log, a non-mocked execution log, input files, command, version or commit identity, and CI or reproduction record. The evidence must show that the code path actually ran.
-
-**Not sufficient.** A README claim, an empty smoke test, or a mocked solver result.
+**Required evidence.** A real installation or import record and a non-mocked execution record that identify the inputs, command, version or commit, and result.
 
 ### L1 — algorithm is correct
 
-**Definition.** The implementation satisfies analytical, conservation, invariance, or convergence-order checks for the stated capability and condition.
+**Definition.** The algorithm is correct for the stated capability and condition under analytical, conservation, or convergence-order checks.
 
-**Required evidence.** Analytical solution or conserved quantity, error norm definition, mesh or step ladder, observed order with error table, and test logs. The check must be capable of failing for a wrong implementation.
-
-**Not sufficient.** Only unit tests with no numerical error or conservation measurement.
+**Required evidence.** The analytical solution, conserved quantity, or convergence reference; the error norm; the mesh or step ladder; the observed order or error table; and a test record capable of failing a wrong implementation.
 
 ### L2 — scientific computation is trustworthy
 
-**Definition.** The implementation agrees quantitatively with a qualified standard benchmark and has an independent recheck.
+**Definition.** The computation is quantitatively validated against a qualified standard benchmark.
 
-**Required evidence.** Standard benchmark identity and reference qualification, quantitative comparison table, signed deviations with units, mesh and time-step sensitivity, repeatability or uncertainty statement, and independent recheck evidence. The reference must be traceable to a registered file or an explicitly qualified source.
-
-**Not sufficient.** Qualitative contour agreement, an unqualified literature number, or a comparison whose geometry and regime do not match.
+**Required evidence.** The benchmark identity and reference qualification, a quantitative comparison with signed deviations and units, mesh and time-step sensitivity, repeatability or uncertainty, and a traceable reference artifact.
 
 ### L3 — engineering scenario is usable
 
-**Definition.** The solver meets a pre-registered engineering accuracy target on real complex geometry and operating conditions.
+**Definition.** Real geometry and operating conditions meet the pre-registered engineering accuracy target and receive an independent adjudication of `PASS`.
 
-**Required evidence.** All `L2` evidence plus the scenario acceptance file, real geometry and condition definition, engineering metric and tolerance fixed before the run, complete computation record, and an independent blind verdict of `PASS`. The verifier must be from a different model family and must not modify the standard.
-
-**Not sufficient.** A developer self-assessment, a simplified geometry standing in for the registered scenario, or a relaxed target.
+**Required evidence.** All `L2` evidence plus the real geometry and condition definition, the frozen engineering metric and tolerance, the complete computation record, and an independent blind `PASS` verdict that does not modify the standard.
 
 ### L4 — engineering product is usable
 
-**Definition.** A user can reproduce the complete modeling → computation → post-processing → report workflow for the registered scenario.
+**Definition.** The modeling → computation → post-processing → report workflow is reproducible end to end for the registered scenario.
 
-**Required evidence.** All `L3` evidence plus versioned inputs, automated or scripted workflow, post-processing configuration, generated report, clean-environment reproduction, user-facing instructions, and an end-to-end independent walkthrough. Failure paths and input validation must be exercised.
-
-**Not sufficient.** A solver API with manual undocumented post-processing.
+**Required evidence.** All `L3` evidence plus versioned inputs, a scripted workflow, post-processing configuration, the generated report, clean-environment reproduction, user instructions, and an independent end-to-end walkthrough including failure paths.
 
 ### L5 — industrial production is usable
 
-**Definition.** The capability is stable, scalable, traceable, and validated in real engineering use across the declared operating envelope.
+**Definition.** The capability is scalable, stable, traceable, and validated in real engineering use.
 
-**Required evidence.** All `L4` evidence plus multi-geometry and multi-condition robustness, scale and performance records, long-run stability, full evidence lineage, operational monitoring and recovery, real engineering validation, and required professional review or sign-off for safety-related domains.
-
-**Not sufficient.** One favorable production run or an internal demonstration.
+**Required evidence.** All `L4` evidence plus scale and performance records, long-run stability, multi-geometry and multi-condition robustness, full evidence lineage, monitoring and recovery, real engineering validation, and required professional review or sign-off.
 
 ## Rating examples
 

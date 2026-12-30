@@ -8,7 +8,7 @@
 
 ## 1. Rating rule
 
-The baseline uses the six-level scale in the maturation charter. A capability without an independent verification record is capped at L2. A missing executable capability is a gap with `level: null`; it is not mislabeled L0. No repository-wide completion fraction is reported.
+The canonical L0–L5 definitions and evidence requirements are in [`../MATURITY.md`](../MATURITY.md); this card does not redefine them. A capability without an independent verification record is capped at L2. A missing executable capability is a gap with `level: null`; it is not mislabeled L0. Scenario evidence must preserve the observed repository commit, source path or immutable URL, SHA-256, and the audit limitation that remote tests were not executed. No repository-wide completion fraction is reported.
 
 ## 2. Repository facts
 

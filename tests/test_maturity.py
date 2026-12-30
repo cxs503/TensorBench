@@ -1,6 +1,7 @@
 """Tests for the engineering maturity acceptance and productivity tooling."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import sys
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tensorbench.maturity import load_schemas, validate  # noqa: E402
+from tensorbench.maturity import load_schemas, validate, validate_scenario_baselines  # noqa: E402
 from tensorbench.productivity import compute_metrics  # noqa: E402
 
 SCHEMA_DIR = ROOT / "schemas"
@@ -67,6 +68,55 @@ class MaturityValidationTest(unittest.TestCase):
         }
         item.update(updates)
         return item
+
+    def baseline_entry(self, level="L1", evidence=None, **updates):
+        item = {
+            "id": "synthetic-b01",
+            "solver": "SyntheticSolver",
+            "capability": "synthetic invariant",
+            "condition": "unit square, zero loading",
+            "precision": "exact synthetic invariant",
+            "level": level,
+            "status": "claimed",
+            "evidence": copy.deepcopy(evidence if evidence is not None else [self.evidence()]),
+            "verified_by": None,
+            "verified_at": None,
+        }
+        item.update(updates)
+        return item
+
+    def registered_baseline_entry(self, source, **updates):
+        precision = source.get("precision")
+        item = {
+            "id": source["id"],
+            "repo": "SyntheticRepo",
+            "solver": source["solver"],
+            "capability": source["capability"],
+            "condition": source["condition"],
+            "precision": {
+                "metric": "gap" if source.get("level") is None else "invariant residual",
+                "criterion": precision if isinstance(precision, str) else "relative residual <= 1e-12",
+            },
+            "scenario": "synthetic",
+            "level": source.get("level"),
+            "previous_level": None,
+            "evidence": copy.deepcopy(source.get("evidence", [])),
+            "verified_by": None,
+            "verified_at": None,
+            "status": "claimed",
+            "notes": "synthetic scenario baseline fixture",
+        }
+        item.update(updates)
+        return item
+
+    def write_baseline(self, entries, scenario="synthetic", **metadata):
+        scenario_dir = self.engineering / scenario
+        scenario_dir.mkdir(parents=True, exist_ok=True)
+        path = scenario_dir / "baseline.json"
+        payload = {"scenario": scenario, "entries": entries}
+        payload.update(metadata)
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        return path
 
     def write_ledger(self, entries):
         self.ledger_path.write_text(
@@ -227,6 +277,98 @@ class MaturityValidationTest(unittest.TestCase):
             {"rounds_closed": 0, "defects_closed": 0, "independent_pass": 0, "level_ups": 0},
         )
         self.assertTrue(any("all metrics are zero" in note for note in result["notes"]))
+
+    def test_maturity_rubric_matches_canonical_six_levels(self):
+        text = (ROOT / "engineering" / "MATURITY.md").read_text(encoding="utf-8")
+        expected = {
+            "L0": "The code can run.",
+            "L1": "analytical, conservation, or convergence-order checks",
+            "L2": "quantitatively validated against a qualified standard benchmark",
+            "L3": "independent adjudication of `PASS`",
+            "L4": "modeling → computation → post-processing → report",
+            "L5": "scalable, stable, traceable, and validated in real engineering use",
+        }
+        for level, phrase in expected.items():
+            section = text.split(f"### {level} —", 1)[1].split("### ", 1)[0]
+            self.assertIn(phrase, section)
+            self.assertIn("**Required evidence.**", section)
+
+    def test_repository_scenario_cards_use_canonical_rubric_and_registration(self):
+        errors = validate_scenario_baselines(
+            ROOT / "engineering" / "maturity_ledger.json",
+            ROOT / "engineering",
+        )
+        self.assertEqual(errors, [])
+
+    def test_valid_scenario_baseline_registration_passes(self):
+        source = self.baseline_entry()
+        self.write_ledger([self.registered_baseline_entry(source)])
+        self.write_baseline([source])
+        (self.engineering / "synthetic" / "baseline.md").write_text(
+            "Levels are defined in MATURITY.md.\n", encoding="utf-8"
+        )
+        self.assertEqual(self.run_validation(), [])
+
+    def test_missing_scenario_baseline_registration_is_rejected(self):
+        self.write_ledger([])
+        self.write_baseline([self.baseline_entry()])
+        errors = self.run_validation()
+        self.assertTrue(any("missing ledger entry" in error for error in errors), errors)
+
+    def test_duplicate_scenario_baseline_registration_is_rejected(self):
+        source = self.baseline_entry()
+        registered = self.registered_baseline_entry(source)
+        self.write_ledger([registered, copy.deepcopy(registered)])
+        self.write_baseline([source])
+        errors = self.run_validation()
+        self.assertTrue(any("expected exactly one ledger entry" in error for error in errors), errors)
+
+    def test_scenario_baseline_evidence_mismatch_is_rejected(self):
+        source = self.baseline_entry()
+        registered = self.registered_baseline_entry(source)
+        registered["evidence"][0]["note"] = "altered evidence metadata"
+        self.write_ledger([registered])
+        self.write_baseline([source])
+        errors = self.run_validation()
+        self.assertTrue(any("mismatched evidence" in error for error in errors), errors)
+
+    def test_card_local_level_redefinition_is_rejected(self):
+        source = self.baseline_entry()
+        self.write_ledger([self.registered_baseline_entry(source)])
+        self.write_baseline([source])
+        (self.engineering / "synthetic" / "baseline.md").write_text(
+            "- L3 — automated regression and cross-condition consistency.\n", encoding="utf-8"
+        )
+        errors = self.run_validation()
+        self.assertTrue(
+            any("card-local maturity level redefinition" in error and "baseline.md:1:" in error for error in errors),
+            errors,
+        )
+
+    def test_card_local_json_level_redefinition_is_rejected(self):
+        source = self.baseline_entry()
+        self.write_ledger([self.registered_baseline_entry(source)])
+        self.write_baseline([source], level_scale={"L3": "card-local definition"})
+        errors = self.run_validation()
+        self.assertTrue(
+            any("card-local maturity level redefinition" in error and "baseline.json:" in error for error in errors),
+            errors,
+        )
+
+    def test_null_level_gap_registration_passes(self):
+        source = self.baseline_entry(
+            level=None,
+            status="gap",
+            evidence=[{"type": "cross_repository_audit", "observation": "synthetic gap"}],
+        )
+        self.write_ledger([self.registered_baseline_entry(source)])
+        self.write_baseline([source])
+        self.assertEqual(self.run_validation(), [])
+
+    def test_unverified_l4_is_rejected(self):
+        self.write_ledger([self.entry(level="L4")])
+        errors = self.run_validation()
+        self.assertTrue(any("may not exceed L2" in error for error in errors), errors)
 
 
 if __name__ == "__main__":
