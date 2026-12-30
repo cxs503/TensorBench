@@ -56,7 +56,11 @@
       "case": "R1-PORTAL-1S1B"
     }
   ],
-  "dev_repos": ["TensorFEM", "TensorCAD", "TensorArchitect"],
+  "dev_repos": [
+    "TensorFEM",
+    "TensorCAD",
+    "TensorArchitect"
+  ],
   "compute_plan": {
     "jobs": 5,
     "cores_per_job": 2,
@@ -64,19 +68,40 @@
     "total_core_hour_ceiling": 0.25,
     "storage_ceiling_gib": 1,
     "queue_policy": "normal_compute_queue_no_node_pinning",
-    "experiments": ["E1_static", "E2_eigen", "E3_inertia_sweep", "E4_input_mutation", "E5_fail_closed"]
+    "experiments": [
+      "E1_static",
+      "E2_eigen",
+      "E3_inertia_sweep",
+      "E4_input_mutation",
+      "E5_fail_closed"
+    ],
+    "workload": "Five jobs across E1_static, E2_eigen, E3_inertia_sweep, E4_input_mutation, and E5_fail_closed",
+    "core_hours_limit": 0.25
   },
   "verification": {
     "development_model_family": "family_A",
     "verification_model_family": "family_B",
     "families_must_differ": true,
     "blind": true,
-    "allowed_inputs": ["artifacts", "acceptance.json", "references.json", "case_inputs"],
-    "forbidden_inputs_before_verdict": ["development_self_assessment"],
-    "allowed_verdicts": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "allowed_inputs": [
+      "artifacts",
+      "acceptance.json",
+      "references.json",
+      "case_inputs"
+    ],
+    "forbidden_inputs_before_verdict": [
+      "development_self_assessment"
+    ],
+    "allowed_verdicts": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE"
+    ],
     "may_modify_targets": false,
     "may_modify_references": false,
-    "may_modify_solver_code": false
+    "may_modify_solver_code": false,
+    "model_family": "family_B",
+    "standard_ref": "acceptance.json and references.json"
   },
   "stop_rule": [
     "Incomplete reference qualification produces INCONCLUSIVE.",
@@ -86,6 +111,16 @@
     "Budget exhaustion produces BLOCKED and cannot be replaced by a reduced-scope run.",
     "No stop rule permits lowering a pre-registered target."
   ],
-  "required_evidence": ["case.json", "run.py", "results.json", "verdict.json", "idealization_sweep", "mutation_evidence", "fail_closed_evidence", "independent_verification_record"],
-  "safety_statement": "Synthetic safety-related calculation only; not a construction approval or substitute for licensed professional review, signatures or seals."
+  "required_evidence": [
+    "case.json",
+    "run.py",
+    "results.json",
+    "verdict.json",
+    "idealization_sweep",
+    "mutation_evidence",
+    "fail_closed_evidence",
+    "independent_verification_record"
+  ],
+  "safety_statement": "Synthetic safety-related calculation only; not a construction approval or substitute for licensed professional review, signatures or seals.",
+  "created_at": "2026-12-30T00:00:00Z"
 }

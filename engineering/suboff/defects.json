@@ -43,7 +43,8 @@
       "status": "open",
       "notes": [
         "Excluded route: the challenge-predicted SP0 inventory defect was REFUTED; the inventory is correct, but the qualified-config gap remains."
-      ]
+      ],
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D02",
@@ -79,7 +80,8 @@
       "status": "open",
       "notes": [
         "Excluded route: eight total refinement levels at about 1e7 cells was REFUTED under cumulative, finest-only and physical counting; do not repeat it."
-      ]
+      ],
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D03",
@@ -98,7 +100,8 @@
           "sha256": "a6b851a721f10c25aaed4c0902f0010be4ebe27d3a1e55f953570cb19805ab85"
         }
       ],
-      "status": "open"
+      "status": "open",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D04",
@@ -118,7 +121,8 @@
           "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
         }
       ],
-      "status": "open"
+      "status": "open",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D05",
@@ -145,7 +149,8 @@
           "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
         }
       ],
-      "status": "diagnosed"
+      "status": "diagnosed",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D06",
@@ -172,7 +177,8 @@
           "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
         }
       ],
-      "status": "open"
+      "status": "open",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D07",
@@ -207,7 +213,8 @@
           "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
         }
       ],
-      "status": "open"
+      "status": "open",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D08",
@@ -244,7 +251,8 @@
       "notes": [
         "Excluded route: the 19x swing as a statistical artifact was REFUTED.",
         "Excluded route: a 19x tangential-force effect was REFUTED; the recomputed tangential ratio is 1.8756x."
-      ]
+      ],
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D09",
@@ -270,7 +278,8 @@
           "sha256": "fc38f3ebc892fdb6b67f065239a79a5efe5f173b37e516ef9149e18d042904a5"
         }
       ],
-      "status": "open"
+      "status": "open",
+      "scenario": "suboff"
     },
     {
       "id": "SUBOFF-D10",
@@ -300,7 +309,8 @@
       "notes": [
         "Excluded route: five flow-throughs as a sufficient confirmation budget was REFUTED.",
         "Excluded route: small-K delivering at least 5% speedup at both P values was REFUTED."
-      ]
+      ],
+      "scenario": "suboff"
     }
   ]
 }

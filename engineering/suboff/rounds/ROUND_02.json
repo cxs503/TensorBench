@@ -38,7 +38,9 @@
     "per_job_wall_hour_cap": 24,
     "checkpoint_interval_hour_max": 2,
     "budget_stop_fraction": 0.8,
-    "resource_rule": "Submit through the scheduler without naming a node; if admission is closed, record BLOCKED and do not substitute an unqualified run."
+    "resource_rule": "Submit through the scheduler without naming a node; if admission is closed, record BLOCKED and do not substitute an unqualified run.",
+    "workload": "2 window arms at fixed L=180 plus a three-grid ladder at fixed 10-flow-through window; interleave run order and retain raw time series.",
+    "core_hours_limit": 160
   },
   "verification": {
     "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
@@ -59,9 +61,13 @@
       "engineering/suboff/references.json",
       "solver repositories",
       "development tests"
-    ]
+    ],
+    "model_family": "VERIFY_FAMILY_PLACEHOLDER",
+    "blind": true,
+    "standard_ref": "acceptance.json and references.json"
   },
   "stop_rule": "Stop an arm on non-finite state, stationarity failure after the predeclared window, or budget exhaustion. If two consecutive rounds show no improvement, the next diagnosis round must compare at least two attribution hypotheses; never relax a threshold.",
   "status": "planned",
-  "registered_at": "2026-12-30T00:00:00Z"
+  "registered_at": "2026-12-30T00:00:00Z",
+  "created_at": "2026-12-30T00:00:00Z"
 }

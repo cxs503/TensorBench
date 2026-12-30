@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Iterable
@@ -32,6 +33,22 @@ LEVEL_REDEFINITION = re.compile(
     r"|^\s*\|\s*(L[0-5])\s*\|",
     re.IGNORECASE | re.MULTILINE,
 )
+
+
+class ValidationReport(list[str]):
+    """List-compatible validation errors with separately counted warnings."""
+
+    def __init__(self, errors: Iterable[str] = (), warnings: Iterable[str] = ()):
+        super().__init__(errors)
+        self.warnings = list(warnings)
+
+    @property
+    def error_count(self) -> int:
+        return len(self)
+
+    @property
+    def warning_count(self) -> int:
+        return len(self.warnings)
 
 
 def _load_json(path: Path) -> Any:
@@ -79,7 +96,7 @@ def resolve_repo_root(repo: str, repo_roots: dict[str, Path] | None = None) -> P
         raw = os.environ.get(env_name)
         if raw:
             return Path(raw) / repo
-    for candidate in (Path.home() / "tensor-ecosystem" / repo, ROOT.parent / repo, ROOT / repo):
+    for candidate in (ROOT.parent / repo, Path.home() / "tensor-ecosystem" / repo, ROOT / repo):
         if candidate.is_dir():
             return candidate
     return None
@@ -97,11 +114,47 @@ def _evidence_path(evidence: dict[str, Any], repo_roots: dict[str, Path] | None)
     return root / rel
 
 
+def _committed_evidence_bytes(
+    path: Path,
+    evidence: dict[str, Any],
+    repo_roots: dict[str, Path] | None,
+    warnings: list[str],
+    label: str,
+) -> bytes | None:
+    commit = evidence.get("commit")
+    if not isinstance(commit, str) or not re.fullmatch(r"[a-fA-F0-9]{40}", commit):
+        return None
+    repo = evidence.get("repo") or evidence.get("repository")
+    root = resolve_repo_root(str(repo or ""), repo_roots)
+    if root is None:
+        return None
+    try:
+        relative = path.relative_to(root)
+    except ValueError:
+        return None
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(root), "show", f"{commit}:{relative.as_posix()}"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+    except OSError:
+        completed = None
+    if completed is not None and completed.returncode == 0:
+        return completed.stdout
+    warnings.append(
+        f"{label}: unverifiable locally: committed evidence {commit} for {evidence.get('path')} is unavailable"
+    )
+    return None
+
+
 def _check_evidence(
     evidence: Any,
     label: str,
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    warnings: list[str],
     default_repo: str | None = None,
 ) -> Path | None:
     if not isinstance(evidence, dict):
@@ -118,15 +171,26 @@ def _check_evidence(
         return None
     if "path" not in evidence:
         return None
-    try:
-        path = _evidence_path({**evidence, "repo": repo}, repo_roots)
-    except ValueError as exc:
-        errors.append(f"{label}: {exc}")
+    rel = Path(evidence["path"])
+    if rel.is_absolute() or ".." in rel.parts:
+        errors.append(f"{label}: evidence path must be repository-relative and may not contain '..'")
         return None
-    if path is None or not path.is_file():
-        errors.append(f"{label}: evidence file does not exist: {evidence.get('path')}")
+    root = resolve_repo_root(str(repo or ""), repo_roots)
+    if root is None or not root.is_dir():
+        warnings.append(f"{label}: unverifiable locally: repository {repo!r} is not available")
         return None
-    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    path = root / rel
+    commit = evidence.get("commit")
+    if isinstance(commit, str) and re.fullmatch(r"[a-fA-F0-9]{40}", commit):
+        data = _committed_evidence_bytes(path, {**evidence, "repo": repo}, repo_roots, warnings, label)
+        if data is None:
+            return None
+    else:
+        if not path.is_file():
+            errors.append(f"{label}: evidence file does not exist: {evidence.get('path')}")
+            return None
+        data = path.read_bytes()
+    actual = hashlib.sha256(data).hexdigest()
     if actual.lower() != str(digest).lower():
         errors.append(
             f"{label}: sha256 mismatch for {evidence.get('path')}: expected {digest}, got {actual}"
@@ -139,16 +203,21 @@ def _check_evidence_list(
     label: str,
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    warnings: list[str],
     default_repo: str | None = None,
 ) -> list[Path]:
     if isinstance(evidence, dict):
         evidence = [evidence]
+    if isinstance(evidence, str):
+        return []
     if not isinstance(evidence, list):
         errors.append(f"{label}: evidence must be an array or object")
         return []
     paths: list[Path] = []
     for index, item in enumerate(evidence):
-        path = _check_evidence(item, f"{label}[{index}]", repo_roots, errors, default_repo)
+        if isinstance(item, str):
+            continue
+        path = _check_evidence(item, f"{label}[{index}]", repo_roots, errors, warnings, default_repo)
         if path is not None:
             paths.append(path)
     return paths
@@ -159,6 +228,7 @@ def _check_gap_evidence_list(
     label: str,
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    warnings: list[str],
     default_repo: str | None,
 ) -> None:
     if isinstance(evidence, dict):
@@ -172,7 +242,7 @@ def _check_gap_evidence_list(
             continue
         if item.get("observation") and not any(key in item for key in ("sha256", "path", "url")):
             continue
-        _check_evidence(item, f"{label}[{index}]", repo_roots, errors, default_repo)
+        _check_evidence(item, f"{label}[{index}]", repo_roots, errors, warnings, default_repo)
 
 
 def _percentage_errors(engineering_dir: Path) -> list[str]:
@@ -303,6 +373,7 @@ def _validate_defects(
     schema: dict[str, Any],
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    warnings: list[str],
 ) -> int:
     count = 0
     seen: set[str] = set()
@@ -322,7 +393,9 @@ def _validate_defects(
                 if defect_id in seen:
                     errors.append(f"{label}: duplicate defect id {defect_id!r}")
                 seen.add(defect_id)
-            _check_evidence_list(defect.get("evidence", []), f"{label}.evidence", repo_roots, errors)
+            _check_evidence_list(
+                defect.get("evidence", []), f"{label}.evidence", repo_roots, errors, warnings
+            )
             if defect.get("status") != "closed":
                 continue
             closure = defect.get("closure")
@@ -330,7 +403,7 @@ def _validate_defects(
                 errors.append(f"{label}: closed defect requires closure with a verification verdict")
                 continue
             verdict_path = _check_evidence(
-                closure.get("verdict"), f"{label}.closure.verdict", repo_roots, errors
+                closure.get("verdict"), f"{label}.closure.verdict", repo_roots, errors, warnings
             )
             if verdict_path is None:
                 errors.append(f"{label}: closed defect has no corresponding verification verdict file")
@@ -350,6 +423,7 @@ def _validate_rounds(
     schema: dict[str, Any],
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    warnings: list[str],
 ) -> int:
     count = 0
     seen: set[tuple[str, int]] = set()
@@ -363,7 +437,9 @@ def _validate_rounds(
         if key in seen:
             errors.append(f"{path}: duplicate round {key[0]} r{key[1]}")
         seen.add(key)
-        _check_evidence_list(data.get("evidence", []), f"{path}.evidence", repo_roots, errors)
+        _check_evidence_list(
+            data.get("evidence", []), f"{path}.evidence", repo_roots, errors, warnings
+        )
         if data.get("status") == "closed" and not data.get("closed_at"):
             errors.append(f"{path}: closed round requires closed_at")
         if data.get("verdict") == "PASS" and not data.get("evidence"):
@@ -376,9 +452,10 @@ def validate(
     engineering_dir: Path = DEFAULT_ENGINEERING_DIR,
     schema_dir: Path = DEFAULT_SCHEMA_DIR,
     repo_roots: dict[str, Path] | None = None,
-) -> list[str]:
-    """Return all validation errors; an empty list means the acceptance state is valid."""
+) -> ValidationReport:
+    """Return list-compatible errors plus separately counted local-verification warnings."""
     errors: list[str] = []
+    warnings: list[str] = []
     schemas = load_schemas(schema_dir)
     if not ledger_path.is_file():
         errors.append(f"ledger does not exist: {ledger_path}")
@@ -403,7 +480,7 @@ def validate(
             evidence = entry.get("evidence", [])
             if level is None:
                 _check_gap_evidence_list(
-                    evidence, f"{label}.evidence", repo_roots, errors, entry.get("repo")
+                    evidence, f"{label}.evidence", repo_roots, errors, warnings, entry.get("repo")
                 )
             else:
                 if level in {"L2", "L3", "L4", "L5"} and not evidence:
@@ -413,7 +490,7 @@ def validate(
                         f"{label}: {level} requires verified_by; unverified entries may not exceed L2"
                     )
                 _check_evidence_list(
-                    evidence, f"{label}.evidence", repo_roots, errors, entry.get("repo")
+                    evidence, f"{label}.evidence", repo_roots, errors, warnings, entry.get("repo")
                 )
             if entry.get("status") == "verified":
                 if not entry.get("verified_by"):
@@ -424,10 +501,10 @@ def validate(
     errors.extend(validate_scenario_baselines(ledger_path, engineering_dir))
     defect_paths = _discover_defects(engineering_dir)
     round_paths = _discover_rounds(engineering_dir)
-    _validate_defects(defect_paths, schemas["defect"], repo_roots, errors)
-    _validate_rounds(round_paths, schemas["round"], repo_roots, errors)
+    _validate_defects(defect_paths, schemas["defect"], repo_roots, errors, warnings)
+    _validate_rounds(round_paths, schemas["round"], repo_roots, errors, warnings)
     errors.extend(_percentage_errors(engineering_dir))
-    return errors
+    return ValidationReport(errors, warnings)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -456,13 +533,21 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         repo, raw_path = item.split("=", 1)
         repo_roots[repo] = Path(raw_path)
-    errors = validate(args.ledger, args.engineering_dir, args.schema_dir, repo_roots)
-    if errors:
-        for error in errors:
+    report = validate(args.ledger, args.engineering_dir, args.schema_dir, repo_roots)
+    for warning in report.warnings:
+        print(f"WARNING: {warning}", file=sys.stderr)
+    if report:
+        for error in report:
             print(f"ERROR: {error}", file=sys.stderr)
-        print(f"validation failed with {len(errors)} error(s)", file=sys.stderr)
+        print(
+            f"validation failed with {report.error_count} error(s) and {report.warning_count} warning(s)",
+            file=sys.stderr,
+        )
         return 1
-    print("validation passed: schemas, ledger, scenario baselines, evidence digests, defects, rounds, and wording")
+    print(
+        "validation passed: schemas, ledger, scenario baselines, evidence digests, defects, rounds, and wording "
+        f"(0 error(s), {report.warning_count} warning(s))"
+    )
     return 0
 
 

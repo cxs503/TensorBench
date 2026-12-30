@@ -37,7 +37,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "The heave tuple meets the registered project limits, but the evidence is self-reported and has no independent verification single. Pitch is rated separately and does not inherit this level."
+      "notes": "The heave tuple meets the registered project limits, but the evidence is self-reported and has no independent verification single. Pitch is rated separately and does not inherit this level.",
+      "id": "SEAKEEP-B01"
     },
     {
       "solver": "TensorBEM",
@@ -64,7 +65,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "A failed quantitative benchmark blocks L2 for this tuple. The phase pass is retained but does not compensate for the amplitude failure."
+      "notes": "A failed quantitative benchmark blocks L2 for this tuple. The phase pass is retained but does not compensate for the amplitude failure.",
+      "id": "SEAKEEP-B02"
     },
     {
       "solver": "TensorBEM",
@@ -91,7 +93,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "Refinement is stable but the discrepancy remains. Code agreement narrows the investigation; it does not establish the cause or close R5."
+      "notes": "Refinement is stable but the discrepancy remains. Code agreement narrows the investigation; it does not establish the cause or close R5.",
+      "id": "SEAKEEP-B03"
     },
     {
       "solver": "TensorBEM",
@@ -118,7 +121,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "The capability is implemented, contradicting the stale W25 NOT_SUPPORTED note, but it is not quantitatively accepted. Substitution studies point to radiation coefficients as a major error source."
+      "notes": "The capability is implemented, contradicting the stale W25 NOT_SUPPORTED note, but it is not quantitatively accepted. Substitution studies point to radiation coefficients as a major error source.",
+      "id": "SEAKEEP-B04"
     },
     {
       "solver": "TensorBEM",
@@ -145,7 +149,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "Measured pitch peak location is not reproduced at the upper speeds. Replacing all radiation entries with measurements reduces pitch RMS to 0.1683 but still does not meet the 0.10 gate."
+      "notes": "Measured pitch peak location is not reproduced at the upper speeds. Replacing all radiation entries with measurements reduces pitch RMS to 0.1683 but still does not meet the 0.10 gate.",
+      "id": "SEAKEEP-B05"
     },
     {
       "solver": "TensorBEM",
@@ -165,7 +170,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "Symmetry meets Q1 at the finest mesh but fails on coarser meshes. Power balance fails Q3. The residual is derived from committed coefficients and response values, not an independent run."
+      "notes": "Symmetry meets Q1 at the finest mesh but fails on coarser meshes. Power balance fails Q3. The residual is derived from committed coefficients and response values, not an independent run.",
+      "id": "SEAKEEP-B06"
     },
     {
       "solver": "TensorBEM",
@@ -192,7 +198,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "Useful robustness evidence, but it is self-tested and says nothing about physical RAO accuracy."
+      "notes": "Useful robustness evidence, but it is self-tested and says nothing about physical RAO accuracy.",
+      "id": "SEAKEEP-B07"
     },
     {
       "solver": "TensorShip + TensorBEM",
@@ -226,7 +233,8 @@
       ],
       "verified_by": null,
       "verified_at": null,
-      "notes": "Independent-code comparison only; no experiment, no pitch, no forward speed. The TensorBench ledger summary is not a worst-case statement and is tracked as a defect."
+      "notes": "Independent-code comparison only; no experiment, no pitch, no forward speed. The TensorBench ledger summary is not a worst-case statement and is tracked as a defect.",
+      "id": "SEAKEEP-B08"
     }
   ],
   "gaps": [
