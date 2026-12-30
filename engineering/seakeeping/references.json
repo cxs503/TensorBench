@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "seakeeping",
+  "registered_at_utc": "2026-12-30T10:00:00Z",
+  "policy": {
+    "reference_qualification": "Every reference carries a qualification, convention, uncertainty statement and allowed-use list. Experimental transcriptions may gate accuracy; independent-code comparisons and self-audits may support diagnosis but may not be represented as experimental truth.",
+    "no_recalled_literals": "A remembered or unsourced numerical value is not admissible as an acceptance reference.",
+    "gap_handling": "A gap record has value null and may be used only to track missing evidence. A target that depends on an unresolved gap is INCONCLUSIVE, not PASS."
+  },
+  "references": [
+    {
+      "id": "REF-WIGLEY3-GEOM",
+      "quantity": "Journee Wigley III model-III geometry and loading",
+      "value": "L=3.0 m, B=0.3 m, T=0.1875 m, alpha=0.2, Cb=0.4622222222, displaced volume=0.078 m^3, mass=78 kg, pitch radius of gyration=0.75 m, CG z=-0.0175 m",
+      "unit": "m, kg, dimensionless",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/run.py",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "5bc1f6252a85a7bcd6c7c2f2c6d36379913df4332f4602243a0cce8284bdd49b"
+        },
+        "corroborating": [
+          {
+            "kind": "file",
+            "repository": "TensorBEM",
+            "path": "src/tensorbem/wigley3_hull.py",
+            "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+            "sha256": "489e820b4af53bbbe3bf75f871f8fbe5542163050cf22a0657ef525751d30f49"
+          },
+          {
+            "kind": "file",
+            "repository": "TensorBEM",
+            "path": "benchmarks/journee_wigley3_zero_speed/README.md",
+            "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+            "sha256": "337be020f233c621ce5834f45fb354fabe20f6729379dc547c333084e45f3b27"
+          }
+        ],
+        "literature": "Journee (1992), Experiments and Calculations on Four Wigley Hull Forms in Head Waves, DUT report 0909, pp. 2-3 and 13."
+      },
+      "qualification": "experiment-geometry-definition",
+      "convention": "Model scale; bow +x, z up; alpha acts on the longitudinal coordinate; Cb=4/9+4 alpha/45.",
+      "allowed_use": ["G0 geometry identity", "all Wigley III acceptance conditions"],
+      "uncertainty": "Geometry and loading are declared test conditions. The tank table supplies no row-specific uncertainty interval."
+    },
+    {
+      "id": "REF-WIGLEY3-ZS-TANK",
+      "quantity": "Zero-speed head-sea heave and pitch RAO amplitude and phase",
+      "value": "13 Journee Table 10-III trials at 11 wavelengths lambda/L=0.417...2.00; heave and pitch amplitudes are dimensionless and phases are degrees",
+      "unit": "dimensionless, deg",
+      "source": {
+        "primary": {
+          "kind": "dataset",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/table10.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "8f4abf6296cc77e58e3ce5c6d6263892e0d1014697f82884b3d40af087f70600"
+        },
+        "provenance": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/README.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "337be020f233c621ce5834f45fb354fabe20f6729379dc547c333084e45f3b27"
+        },
+        "literature": "Journee (1992) Table 10-III, p. 57. Original PDF SHA-256 a18405ac4b7c18f61bfef63ce2aeb9c5058a397178979f77b05de92d503efd62; original ASCII archive SHA-256 dc930dbd62bfda3f37853f75911be74028b8d8baddbe3963643652fa3b90da59."
+      },
+      "qualification": "experiment",
+      "convention": "Freshwater, zero speed, deep water, unit incident amplitude; heave=|xi3|/a; pitch=|xi5|L/(2 pi a); phase=-arg(xi) modulo 360 deg; all 13 trials retained.",
+      "allowed_use": ["R1", "R2", "R3", "R4", "R5", "C1"],
+      "uncertainty": "No row-specific uncertainty interval is supplied. Repeated amplitudes at lambda/L=1.25 characterize only that condition; no uncertainty-based adjustment or graph digitisation enters the score."
+    },
+    {
+      "id": "REF-WIGLEY3-ZS-LIMITS",
+      "quantity": "Existing project comparison limits for Wigley III motion RAO",
+      "value": "amplitude RMS<=0.10; amplitude max<=0.20; eligible phase RMS<=15 deg; eligible phase max<=30 deg; phase eligibility min(measured,predicted)>=0.10; peak location within one sampled wavelength",
+      "unit": "dimensionless, deg, grid steps",
+      "source": {
+        "kind": "file",
+        "repository": "TensorBEM",
+        "path": "benchmarks/journee_wigley3_zero_speed/limits.json",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "0a34def3cc73e3c8705f9ca21e270727a89018ba487e85d9e501b56d0e70108c"
+      },
+      "qualification": "project-criterion",
+      "convention": "These are engineering screening limits, not experimental uncertainties. They are adopted unchanged as the Round 1 motion gates.",
+      "allowed_use": ["R1", "R2", "R3", "R4", "R5", "GEN1"],
+      "uncertainty": "The limits are policy choices. Their rationale is recorded in acceptance.json and they may not be relaxed after registration."
+    },
+    {
+      "id": "REF-WIGLEY3-ZS-RESULT",
+      "quantity": "TensorBEM and Capytaine zero-speed scores at 760 panels",
+      "value": "TensorBEM heave amplitude RMS/max=0.0432077214/0.1092856681, phase RMS/max=7.13666/18.17327 deg; TensorBEM pitch amplitude RMS/max=0.1106722603/0.3554388358, phase RMS/max=7.15448/15.27079 deg; Capytaine pitch amplitude RMS/max=0.1101509741/0.3538695839",
+      "unit": "dimensionless, deg",
+      "source": {
+        "kind": "file",
+        "repository": "TensorBEM",
+        "path": "benchmarks/journee_wigley3_zero_speed/scores.json",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "5e25480580aa44605d37fe794c6766e80c0ed6ecb347c11a82703da58d9d1f4a"
+      },
+      "qualification": "repository-result",
+      "convention": "Scores are computed from every Table 10-III row by assess.py; phase rows use the declared 0.10 eligibility threshold.",
+      "allowed_use": ["baseline", "defect evidence", "Round 1 hypothesis formation"],
+      "uncertainty": "Self-reported repository result; no independent verification single is registered. The raw CSVs are retained for recomputation."
+    },
+    {
+      "id": "REF-WIGLEY3-SHORTWAVE",
+      "quantity": "Short-wave pitch discrepancy and refinement behaviour",
+      "value": "At lambda/L=0.50, measured pitch=0.51; TensorBEM pitch=0.1545611642 at 760 panels, 0.15477 at 1104 and 0.15493 at 1512; signed amplitude error at 760 panels=-0.3554388358",
+      "unit": "dimensionless",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/errors.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "2dc5c66116509df689379b361fea4311e7e5dcc9c106c1295b81918fc406502a"
+        },
+        "refinement": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/tensorbem_half_length.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "0de7909082a1429803659b7b025e55b53a31a5891ed728eaeb4c51653cbaa7f6"
+        }
+      },
+      "qualification": "experiment-plus-repository-refinement",
+      "convention": "Short-wave band is lambda/L=0.417...0.55. Refinement is diagnostic and does not remove the row from the primary score.",
+      "allowed_use": ["R5", "C1", "defect evidence"],
+      "uncertainty": "The measured value has no row-specific uncertainty interval. Agreement between codes and stability under refinement do not establish the cause of the discrepancy."
+    },
+    {
+      "id": "REF-WIGLEY3-FS-TANK",
+      "quantity": "Forward-speed head-sea Wigley III motion and coefficient measurements",
+      "value": "Fn=0.20, 0.30, 0.40; 64 scored motion runs over 37 distinct wave/speed pairs; native TensorBEM heave amplitude RMS=0.191/0.380/0.467 and pitch RMS=0.165/0.322/0.416 at the three speeds",
+      "unit": "dimensionless, deg",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/README.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0"
+        },
+        "pointwise": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_forward_speed/errors.csv",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "e5fd761a48d52df6f4b26ee8860133927686d82155f577defee96322d744eee7"
+        },
+        "literature": "Journee (1992) Tables 2-III, 3-III, 6-III and 8-III; importer verifies the original archive SHA-256 dc930dbd62bfda3f37853f75911be74028b8d8baddbe3963643652fa3b90da59."
+      },
+      "qualification": "experiment",
+      "convention": "Head seas beta=180 deg; encounter frequency omega_e=omega-kU cos(beta); same amplitude and phase normalisation as the zero-speed table; every measured replicate is scored.",
+      "allowed_use": ["GEN1 head-sea conditions", "C1", "diagnosis"],
+      "uncertainty": "No row-specific uncertainty interval is supplied. The coefficient-substitution subset excludes two cases outside the common forced-oscillation band; those exclusions are explicit and are not used to hide motion failures."
+    },
+    {
+      "id": "REF-CAPYTAINE-ZS-XVAL",
+      "quantity": "Independent same-mesh zero-speed BEM cross-check",
+      "value": "At 760 panels Capytaine heave amplitude RMS/max=0.0431641922/0.1080847838 and pitch amplitude RMS/max=0.1101509741/0.3538695839; both codes fail the pitch amplitude gate",
+      "unit": "dimensionless, deg",
+      "source": {
+        "kind": "file",
+        "repository": "TensorBEM",
+        "path": "benchmarks/journee_wigley3_zero_speed/capytaine.csv",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "445bf847b62f15d4dc446134c097cfa8f6609fce52a6a68b041f17d85696d7fd"
+      },
+      "qualification": "independent-code",
+      "convention": "Capytaine 3.0.0 on identical panels, mass and restoring matrix; independent assembly of radiation, diffraction and Froude-Krylov forces.",
+      "allowed_use": ["diagnostic cross-check", "shared-error hypothesis testing"],
+      "uncertainty": "Same physical model family and similar uniform-flow/free-surface assumptions; code agreement is not experimental validation and cannot by itself close an accuracy gate."
+    },
+    {
+      "id": "REF-CAPYTAINE-SAME-SURFACE",
+      "quantity": "Earlier same-surface TensorBEM/Capytaine hydrodynamic-coefficient comparison",
+      "value": "Recorded verdict FAIL at the 5% diagonal tolerance; worst relative difference 14.4% on the coarse mesh and 9.5% on the fine mesh",
+      "unit": "%",
+      "source": {
+        "kind": "verdict",
+        "repository": "TensorBEM",
+        "path": "benchmarks/verified/capytaine_same_surface_crossval/results.json",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "af6acac6e08d7d9f1bd626da59335e7b28faa4c7b11b5520a61c829e5d3d59fa"
+      },
+      "qualification": "independent-code",
+      "convention": "Same-surface comparison intended to remove tessellation differences; the recorded verdict is a failure of the declared 5% tolerance.",
+      "allowed_use": ["defect evidence", "diagnosis"],
+      "uncertainty": "Not an experimental reference. A failed code-to-code tolerance is evidence of a numerical or modelling discrepancy, not a measured error."
+    },
+    {
+      "id": "REF-ZS-COEFFICIENT-AUDIT",
+      "quantity": "Derived reciprocity and power-balance residuals from the committed zero-speed CSV",
+      "value": "At 760 panels: max |A35-A53|/sqrt(|A33 A55|)=8.763590773e-4; max |B35-B53|/sqrt(|B33 B55|)=3.715977704e-4; max |P_in-P_rad|/max(|P_in|,|P_rad|)=1.746466532e-4",
+      "unit": "dimensionless",
+      "source": {
+        "kind": "file",
+        "repository": "TensorBEM",
+        "path": "benchmarks/journee_wigley3_zero_speed/tensorbem.csv",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "343a85c7273d41b47b83f168da340e094f9f0e37cbcebfcba497f560ce21170c"
+      },
+      "qualification": "derived-self-audit",
+      "convention": "Symmetry is normalised by the geometric mean of the diagonal entries. Power uses v=-i omega xi, P_in=0.5 Re(F^H v), P_rad=0.5 omega^2 xi^H B xi; pitch is converted from the table normalisation to radians per metre.",
+      "allowed_use": ["Q1", "Q2", "baseline", "defect evidence"],
+      "uncertainty": "Derived from committed CSV values, not an independent verification run. The residual is sensitive to coefficient symmetry and to the stated phase/normalisation convention."
+    },
+    {
+      "id": "REF-WIGLEY3-LEGACY-ARTIFACT",
+      "quantity": "Legacy Wigley geometry used by older verification artifacts",
+      "value": "alpha=1.10875, Cb=0.543, displaced volume=0.09163125 m^3; volume is 17.47596% above the Journee model-III value 0.078 m^3",
+      "unit": "m^3, dimensionless, %",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "papers/artifacts/w25/seakeeping-truncation/journee_rao_truncation.json",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "25dd19639d38d216a41ee7162867d20bd7088ecbac6644d5cc3c8bbfd68dc461"
+        },
+        "report": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "SEAKEEPING_VERIFICATION_REPORT.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "982f2b982ccd52dd11a57b2b7af8bdc485ce7bf9345376a30a90b25e28a096fc"
+        }
+      },
+      "qualification": "nonqualifying-repository-artifact",
+      "convention": "This is a different hull from Journee model III. It is retained only to document why older RAO claims cannot be used as tank-data acceptance evidence.",
+      "allowed_use": ["defect evidence", "baseline qualification"],
+      "uncertainty": "The artifact is internally traceable but geometrically mismatched to the registered tank reference."
+    },
+    {
+      "id": "REF-RAO-INPUT-VALIDATION",
+      "quantity": "RAO public-API malformed-input rejection",
+      "value": "13/14 malformed single-frequency cases rejected; 4/5 malformed frequency sweeps rejected; 44 regression tests reported",
+      "unit": "count",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "docs/rao_input_validation/scan.json",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "7459a390875e9552943146c9d86e155e99c69b2ab07d22f1e4430cd6b8fcb968"
+        },
+        "report": {
+          "kind": "file",
+          "repository": "TensorBEM",
+          "path": "docs/rao_input_validation.md",
+          "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+          "sha256": "5bdcdcc5deb50a27d056b5cfb28632ff674e1d8a22e0bbba725fb16d38c2c61e"
+        }
+      },
+      "qualification": "self-test",
+      "convention": "Tests the validating public wrapper against deliberately malformed state, frequency, inertia and damping inputs; valid input must remain bit-identical to raw assembly.",
+      "allowed_use": ["L1 baseline", "input-validation regression context"],
+      "uncertainty": "Self-reported test evidence; no independent verification single. It does not establish physical RAO accuracy."
+    },
+    {
+      "id": "REF-TENSORSHIP-CAT22",
+      "quantity": "22 m catamaran zero-speed heave RAO code-to-code comparison",
+      "value": "Headings 90/135/180 deg, heave only, zero speed; worst absolute same-mesh gap is 39.7072% at period 3.0 s and 960 panels; the TensorBench ledger's 0.233% statement corresponds only to period 6.0 s and 960 panels",
+      "unit": "%",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/ship-tensorbem-capytaine-comparison.json",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "77b55c1f12e59a4e03d7319200605307af3db191f755793b2f6d033594bd66e3"
+        },
+        "readme": {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/README.md",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "f44c9519b385aa60a93a4f413a7b060fbdb64f8a3589b32f0433d75cc243eca3"
+        },
+        "ledger": {
+          "kind": "file",
+          "repository": "TensorBench",
+          "path": "engineering/maturity_ledger.json",
+          "commit": "e6bff39933bf189d04a3955a5577d8851ff83741",
+          "sha256": "cca63cf8315511ac238f917339052510197ccb99e188c8192791f70b81f13550"
+        }
+      },
+      "qualification": "independent-code",
+      "convention": "Capytaine 2.3.1 and TensorBEM on identical reduced meshes; heading is wave propagation relative to the bow; phase convention is exp(-i omega t).",
+      "allowed_use": ["baseline", "defect evidence", "oblique-heading diagnostic context"],
+      "uncertainty": "No experiment or full-scale measurement; heave only; zero speed only. It cannot close GEN1 and the ledger summary is not a worst-case statement."
+    },
+    {
+      "id": "REF-TENSORSHIP-HULL-PLATFORM",
+      "quantity": "TensorShip hull-basis asset and platform analysis scope",
+      "value": "hull_basis.json is a normalised TensorCAD-derived hull basis with no DTMB 5415 identifier; PLATFORM.md lists analysis kinds stability/resistance/propulsion/structure and does not list seakeeping",
+      "unit": "not applicable",
+      "source": {
+        "primary": {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "apps/tensor-ship-design/data/hull_basis.json",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "2ac3cf585da9a573ead6ddd185f9b53d3cea542bda1f953bb16163bfa6b4647e"
+        },
+        "platform": {
+          "kind": "file",
+          "repository": "TensorShip",
+          "path": "apps/tensor-ship-design/docs/PLATFORM.md",
+          "commit": "7a3b8f4182dfdfa77713b6f358a255fe32640517",
+          "sha256": "804c6f12ebdff7037d87779d35ff760c09c4a29642ef5d871c5fa485144183ed"
+        }
+      },
+      "qualification": "repository-artifact",
+      "convention": "The inspected asset is generic and normalised. Absence of a DTMB identifier is treated as a provenance gap, not proof that no DTMB geometry exists anywhere.",
+      "allowed_use": ["G0 gap", "P1 product-closure gap", "baseline"],
+      "uncertainty": "Only the inspected clone and files were assessed; no claim is made about uncloned branches or external datasets."
+    },
+    {
+      "id": "REF-TENSORVIZ-EXISTENCE",
+      "quantity": "TensorViz repository existence",
+      "value": "Remote HEAD 84b71b6db981f8cfa442e4c87fa5bd8f9625db94",
+      "unit": "commit",
+      "source": {
+        "kind": "url",
+        "url": "https://github.com/cxs503/TensorViz.git",
+        "commit": "84b71b6db981f8cfa442e4c87fa5bd8f9625db94",
+        "sha256": "168923dbf9e5a213edeb2817c75623b983bc2cfee03d13bbefc6a2993c7f0040",
+        "digest_scope": "SHA-256 of the git ls-remote stdout line '<commit>\\tHEAD\\n'",
+        "observed_utc": "2026-12-30T10:05:00Z"
+      },
+      "qualification": "existence-only",
+      "convention": "Existence was checked through the Git transport. Repository content and seakeeping features were not assessed.",
+      "allowed_use": ["gap tracking", "baseline existence note"],
+      "uncertainty": "GitHub API requests returned HTTP 504; no clone or capability audit was performed. Seakeeping support is WITHHELD."
+    },
+    {
+      "id": "REF-WIGLEY3-OBLIQUE-GAP",
+      "quantity": "Qualified oblique forward-speed Wigley III reference",
+      "value": null,
+      "unit": "not available",
+      "source": {
+        "kind": "survey",
+        "repository": "TensorBEM",
+        "path": "benchmarks/journee_wigley3_forward_speed/README.md",
+        "commit": "f2c5a2b57f9efcc105aa28620bc835131913ccb7",
+        "sha256": "7f7918178a22676f3e3e656b91a7f1cc82bba2f06f01a36566ca7ad020d767a0",
+        "detail": "The registered forward-speed benchmark covers head seas only. No qualified oblique forward-speed reference was found in the inspected evidence set."
+      },
+      "qualification": "gap",
+      "convention": "No numerical value may be inferred from this record. A qualified experiment or independently verified high-fidelity dataset must be registered before the oblique gate can be judged.",
+      "allowed_use": ["GEN1 pending-reference tracking", "Round 1 first item"],
+      "uncertainty": "The survey is limited to the inspected repositories and files; the gap may be closed by a future qualified dataset."
+    },
+    {
+      "id": "REF-LONGWAVE-HEAVE",
+      "quantity": "Analytical long-wave heave tracking limit",
+      "value": 1.0,
+      "unit": "m/m",
+      "source": {
+        "kind": "literature",
+        "literature": "First-order potential-flow long-wave limit for a freely heaving body in deep water: heave approaches the incident wave amplitude as wavelength tends to infinity."
+      },
+      "qualification": "analytical",
+      "convention": "Limit lambda/L -> infinity at zero forward speed; not a finite-band tank measurement.",
+      "allowed_use": ["Q3 analytical sanity gate"],
+      "uncertainty": "Asymptotic statement only. A finite-wavelength calculation must state its lambda/L and may not be expected to equal the limit exactly."
+    }
+  ]
+}
