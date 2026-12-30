@@ -1,0 +1,248 @@
+{
+  "schema": "tensorbench.engineering.building.references.v1",
+  "scenario": "building",
+  "revision": 1,
+  "pre_registered": true,
+  "safety_statement": "This scenario is safety-related. References and automated calculations do not replace legally required professional review, licensed engineering judgement, signatures or seals.",
+  "references": [
+    {
+      "id": "REF-R1-CASE",
+      "quantity": "synthetic_one_storey_portal_case_definition",
+      "value": {
+        "storeys": 1,
+        "bays": 1,
+        "height_m": 4.0,
+        "bay_width_m": 6.0,
+        "column_section_m": [0.45, 0.45],
+        "column_count": 2,
+        "young_modulus_Pa": 30000000000.0,
+        "seismic_weight_N": 2000000.0,
+        "gravity_m_per_s2": 9.80665,
+        "alpha_1": 0.08,
+        "idealization": "rigid beam, axially inextensible columns, linear elastic, small displacement"
+      },
+      "unit": "mixed",
+      "source": {
+        "type": "project_definition",
+        "locator": "engineering/building/rounds/ROUND_01.md",
+        "version": "revision-1"
+      },
+      "caliber": "Synthetic L1-to-L2 bridge case; not a real building and not a construction model.",
+      "qualification": {
+        "level": "PROJECT_DEFINITION",
+        "source_type": "pre_registered_synthetic_case",
+        "uncertainty": "Input values are exact project selections for the synthetic case.",
+        "independent_review_required": true,
+        "not_proof_of": "real-building accuracy, code compliance or professional approval"
+      },
+      "allowed_use": [
+        "Round 1 algorithm and workflow verification",
+        "Regression fixture after independent verification"
+      ]
+    },
+    {
+      "id": "REF-R1-BASESHEAR",
+      "quantity": "seismic_base_shear",
+      "value": {
+        "nominal": 136000.0,
+        "formula": "F_Ek = alpha_1 * G_eq; G_eq = 0.85 * W",
+        "inputs": {
+          "alpha_1": 0.08,
+          "W_N": 2000000.0,
+          "G_eq_N": 1700000.0
+        }
+      },
+      "unit": "N",
+      "source": {
+        "type": "public_standard_clause",
+        "title": "GB 50011-2010 (2016 edition)",
+        "clause": "5.2.1",
+        "locator": "GB 50011-2010 (2016 edition), 5.2.1"
+      },
+      "caliber": "Bottom-shear method for the synthetic one-storey case with all seismic weight at roof level.",
+      "qualification": {
+        "level": "L2_CODE_FORMULA",
+        "source_type": "public_code_formula",
+        "uncertainty": "Deterministic formula; alpha_1 and W are project-selected inputs, not site-specific design values.",
+        "independent_review_required": true,
+        "not_proof_of": "site-specific seismic compliance or real-building accuracy"
+      },
+      "allowed_use": [
+        "Round 1 base-shear numerical acceptance",
+        "Independent recomputation of the Round 1 reference"
+      ]
+    },
+    {
+      "id": "REF-R1-ROOF-DRIFT",
+      "quantity": "roof_lateral_displacement_under_base_shear",
+      "value": {
+        "nominal": 0.0035376721028298531,
+        "formula": "Delta = V / k; k = n_columns * 12 * E * I / h^3; I = b^4 / 12",
+        "inputs": {
+          "V_N": 136000.0,
+          "n_columns": 2,
+          "E_Pa": 30000000000.0,
+          "b_m": 0.45,
+          "I_m4": 0.0034171875,
+          "h_m": 4.0,
+          "k_N_per_m": 38443359.375
+        }
+      },
+      "unit": "m",
+      "source": {
+        "type": "closed_form_mechanics",
+        "locator": "Euler-Bernoulli cantilever-column stiffness for the rigid-beam portal idealization",
+        "version": "derived-in-reference-card"
+      },
+      "caliber": "Linear static lateral stiffness of two identical fixed-free columns with a rigid roof beam.",
+      "qualification": {
+        "level": "L1_CLOSED_FORM",
+        "source_type": "analytical_mechanics",
+        "uncertainty": "Exact for the stated idealization; excludes axial deformation, beam flexibility, cracking, P-Delta and higher-mode effects.",
+        "independent_review_required": true,
+        "not_proof_of": "real-building response or code compliance"
+      },
+      "allowed_use": [
+        "Round 1 roof-displacement numerical acceptance",
+        "Discriminating the rigid-beam idealization error"
+      ]
+    },
+    {
+      "id": "REF-R1-PERIOD",
+      "quantity": "fundamental_period",
+      "value": {
+        "nominal": 0.45763987957761942,
+        "formula": "T = 2 * pi * sqrt(m / k); m = W / g",
+        "inputs": {
+          "W_N": 2000000.0,
+          "g_m_per_s2": 9.80665,
+          "m_kg": 203943.24259558567,
+          "k_N_per_m": 38443359.375
+        }
+      },
+      "unit": "s",
+      "source": {
+        "type": "closed_form_mechanics",
+        "locator": "Single-degree-of-freedom oscillator formed from the rigid-beam portal stiffness and roof weight",
+        "version": "derived-in-reference-card"
+      },
+      "caliber": "Fundamental lateral period of the synthetic one-storey idealization.",
+      "qualification": {
+        "level": "L1_CLOSED_FORM",
+        "source_type": "analytical_mechanics",
+        "uncertainty": "Exact for the stated SDOF idealization; excludes distributed mass, torsion, soil-structure interaction and higher modes.",
+        "independent_review_required": true,
+        "not_proof_of": "real-building dynamic response"
+      },
+      "allowed_use": [
+        "Round 1 period numerical acceptance",
+        "Modal mass and eigen-solver verification"
+      ]
+    },
+    {
+      "id": "REF-R1-DRIFT-LIMIT",
+      "quantity": "elastic_interstorey_drift_angle_limit",
+      "value": {
+        "nominal": 0.0018181818181818182,
+        "expression": "1/550"
+      },
+      "unit": "rad",
+      "source": {
+        "type": "public_standard_clause",
+        "title": "GB 50011-2010 (2016 edition)",
+        "clause": "Table 5.5.1",
+        "locator": "GB 50011-2010 (2016 edition), Table 5.5.1, reinforced-concrete frame"
+      },
+      "caliber": "Elastic interstorey drift-angle limit for a reinforced-concrete frame.",
+      "qualification": {
+        "level": "L2_CODE_LIMIT",
+        "source_type": "public_code_limit",
+        "uncertainty": "The table value is deterministic; applicability to a real project requires the governing code edition and professional review.",
+        "independent_review_required": true,
+        "not_proof_of": "complete code compliance"
+      },
+      "allowed_use": [
+        "Round 1 drift-angle quality gate",
+        "Later storey-drift screening after clause-registry verification"
+      ]
+    },
+    {
+      "id": "REF-QA-MASS-PARTICIPATION",
+      "quantity": "cumulative_effective_mass_fraction",
+      "value": {
+        "nominal": 0.9,
+        "direction_requirement": "each principal horizontal direction"
+      },
+      "unit": "fraction",
+      "source": {
+        "type": "public_standard_clause",
+        "title": "ASCE 7-10",
+        "clause": "12.9.1",
+        "locator": "ASCE 7-10, Section 12.9.1"
+      },
+      "caliber": "Modal truncation quality anchor requiring sufficient modes to capture at least 90 percent of participating mass in each horizontal direction.",
+      "qualification": {
+        "level": "L2_CODE_ANCHOR",
+        "source_type": "public_code_anchor",
+        "uncertainty": "Used here as a pre-registered project quality gate; it is not presented as a GB 50011 clause.",
+        "independent_review_required": true,
+        "not_proof_of": "GB code compliance or real-building dynamic accuracy"
+      },
+      "allowed_use": [
+        "Overall-analysis modal truncation quality gate",
+        "Round 2 and later independent verification"
+      ]
+    },
+    {
+      "id": "REF-PROJECT-COVERAGE",
+      "quantity": "required_coverage_fraction",
+      "value": {
+        "nominal": 1.0
+      },
+      "unit": "fraction",
+      "source": {
+        "type": "pre_registered_project_requirement",
+        "locator": "engineering/building/acceptance.json",
+        "version": "revision-1"
+      },
+      "caliber": "All required members, checks, clauses and deliverables must be covered; no sampling pass is allowed.",
+      "qualification": {
+        "level": "PROJECT_REQUIREMENT",
+        "source_type": "pre_registered_acceptance_target",
+        "uncertainty": "Not applicable; this is a normative project target.",
+        "independent_review_required": true,
+        "not_proof_of": "external code compliance"
+      },
+      "allowed_use": [
+        "Coverage and traceability gates",
+        "End-to-end reproducibility gates"
+      ]
+    },
+    {
+      "id": "REF-PROJECT-L3",
+      "quantity": "real_building_qualification_requirement",
+      "value": {
+        "nominal": 1.0,
+        "maximum_key_quantity_relative_error": 0.1
+      },
+      "unit": "requirement",
+      "source": {
+        "type": "pre_registered_project_requirement",
+        "locator": "engineering/building/acceptance.json",
+        "version": "revision-1"
+      },
+      "caliber": "L3 requires real complex geometry, real project load cases, a qualified independent reference and professional review; key quantities must be within 10 percent relative error.",
+      "qualification": {
+        "level": "PROJECT_REQUIREMENT",
+        "source_type": "pre_registered_acceptance_target",
+        "uncertainty": "The final project-specific tolerance may be tightened but not relaxed without a new scenario revision.",
+        "independent_review_required": true,
+        "not_proof_of": "current L3 readiness"
+      },
+      "allowed_use": [
+        "Round 3 and later L3 qualification",
+        "Independent verification planning"
+      ]
+    }
+  ]
+}

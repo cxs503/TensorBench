@@ -1,0 +1,265 @@
+{
+  "schema": "tensorbench.engineering.building.acceptance.v1",
+  "scenario": "building",
+  "revision": 1,
+  "pre_registered": true,
+  "registration_date": "2026-12-30",
+  "change_policy": "Targets must not be relaxed after registration. Clarifications may not weaken comparator, condition, scope or reference.",
+  "safety_statement": "This scenario is safety-related. Acceptance does not replace legally required professional review, licensed engineering judgement, signatures or seals and is not a construction approval.",
+  "normative_basis": {
+    "round_1_global_seismic": "GB 50011-2010 (2016 edition), 5.2.1 and Table 5.5.1",
+    "round_2_candidate_member_code": "GB 50010-2010 (2016 edition); clause registry must be independently verified before use",
+    "modal_truncation_quality_anchor": "ASCE 7-10, 12.9.1; adopted as a project quality gate, not as a GB 50011 claim",
+    "real_building_code": "Project-specific governing code and edition, registered before Round 3 computation"
+  },
+  "targets": {
+    "round_1_l1_to_l2": [
+      {
+        "id": "T-R1-BASESHEAR",
+        "metric": "relative_absolute_error",
+        "quantity": "seismic_base_shear",
+        "comparator": "<=",
+        "condition": 0.03,
+        "unit": "relative_absolute_error",
+        "reference": "REF-R1-BASESHEAR",
+        "case": "R1-PORTAL-1S1B",
+        "round": "R1",
+        "basis": "3 percent is the pre-registered numerical bridge tolerance for a deterministic code-formula quantity.",
+        "blocking": true
+      },
+      {
+        "id": "T-R1-ROOF-DRIFT",
+        "metric": "relative_absolute_error",
+        "quantity": "roof_lateral_displacement_under_base_shear",
+        "comparator": "<=",
+        "condition": 0.03,
+        "unit": "relative_absolute_error",
+        "reference": "REF-R1-ROOF-DRIFT",
+        "case": "R1-PORTAL-1S1B",
+        "round": "R1",
+        "basis": "3 percent is the pre-registered numerical bridge tolerance for the closed-form static reference.",
+        "blocking": true
+      },
+      {
+        "id": "T-R1-PERIOD",
+        "metric": "relative_absolute_error",
+        "quantity": "fundamental_period",
+        "comparator": "<=",
+        "condition": 0.03,
+        "unit": "relative_absolute_error",
+        "reference": "REF-R1-PERIOD",
+        "case": "R1-PORTAL-1S1B",
+        "round": "R1",
+        "basis": "3 percent is the pre-registered numerical bridge tolerance for the closed-form SDOF reference.",
+        "blocking": true
+      },
+      {
+        "id": "T-R1-DRIFT-ANGLE",
+        "metric": "observed_value",
+        "quantity": "roof_drift_angle",
+        "comparator": "<=",
+        "condition": 0.0018181818181818182,
+        "unit": "rad",
+        "reference": "REF-R1-DRIFT-LIMIT",
+        "case": "R1-PORTAL-1S1B",
+        "round": "R1",
+        "basis": "The computed drift angle must not exceed the GB 50011-2010 (2016 edition) Table 5.5.1 reinforced-concrete frame limit.",
+        "blocking": true
+      }
+    ],
+    "overall_analysis_quality": [
+      {
+        "id": "T-QA-MASS-PARTICIPATION",
+        "metric": "minimum_over_principal_horizontal_directions",
+        "quantity": "cumulative_effective_mass_fraction",
+        "comparator": ">=",
+        "condition": 0.9,
+        "unit": "fraction",
+        "reference": "REF-QA-MASS-PARTICIPATION",
+        "case": "ALL-QUALIFIED-BUILDINGS",
+        "round": "R2+",
+        "basis": "At least 90 percent participating mass in each principal horizontal direction, anchored to ASCE 7-10 12.9.1 as a project quality gate.",
+        "blocking": true
+      },
+      {
+        "id": "T-QA-DRIFT-LIMIT",
+        "metric": "maximum_over_storeys",
+        "quantity": "elastic_interstorey_drift_angle",
+        "comparator": "<=",
+        "condition": 0.0018181818181818182,
+        "unit": "rad",
+        "reference": "REF-R1-DRIFT-LIMIT",
+        "case": "ALL-QUALIFIED-RC-FRAMES",
+        "round": "R2+",
+        "basis": "Every storey must satisfy the registered reinforced-concrete frame limit; a project-specific stricter limit may be added but not substituted silently.",
+        "blocking": true
+      },
+      {
+        "id": "T-QA-LOAD-CASE-COVERAGE",
+        "metric": "covered_required_load_cases_divided_by_required_load_cases",
+        "quantity": "load_case_coverage",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "ALL-QUALIFIED-BUILDINGS",
+        "round": "R2+",
+        "required_set": [
+          "gravity",
+          "wind",
+          "seismic"
+        ],
+        "basis": "All three required load-case families must be present with explicit combinations and units.",
+        "blocking": true
+      },
+      {
+        "id": "T-QA-CHECK-COVERAGE",
+        "metric": "checked_members_divided_by_required_members",
+        "quantity": "member_check_coverage",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "ALL-QUALIFIED-BUILDINGS",
+        "round": "R2+",
+        "basis": "Every designed member must have a row for every required check; sampling is not acceptance.",
+        "blocking": true
+      },
+      {
+        "id": "T-QA-CLAUSE-TRACEABILITY",
+        "metric": "checks_with_verified_code_edition_and_clause_divided_by_checks",
+        "quantity": "code_clause_traceability",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "ALL-QUALIFIED-BUILDINGS",
+        "round": "R2+",
+        "required_fields": [
+          "code_edition",
+          "clause_number",
+          "equation_id",
+          "units",
+          "input_hashes"
+        ],
+        "basis": "A check without a verified code edition and clause number is incomplete and fails closed.",
+        "blocking": true
+      }
+    ],
+    "reinforcement_traceability": [
+      {
+        "id": "T-REBAR-TRACEABILITY",
+        "metric": "schedule_rows_with_member_action_and_clause_lineage_divided_by_schedule_rows",
+        "quantity": "reinforcement_traceability",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "ALL-QUALIFIED-BUILDINGS",
+        "round": "R2+",
+        "required_lineage": [
+          "member_id",
+          "governing_action_envelope",
+          "code_edition",
+          "clause_number",
+          "bar_schedule",
+          "drawing_reference"
+        ],
+        "basis": "Every reinforcement row must be traceable to member actions and a verified clause; untraceable rows fail closed.",
+        "blocking": true
+      }
+    ],
+    "l4_delivery_closure": [
+      {
+        "id": "T-L4-END-TO-END",
+        "metric": "successful_clean_end_to_end_runs_divided_by_attempted_runs",
+        "quantity": "geometry_to_drawing_directory_reproducibility",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "L4-REFERENCE-PROJECT",
+        "round": "R4",
+        "required_outputs": [
+          "analysis_report",
+          "member_check_table",
+          "reinforcement_schedule",
+          "drawing_directory",
+          "manifest_with_hashes"
+        ],
+        "basis": "A clean checkout and frozen environment must reproduce the complete delivery directory and hash manifest.",
+        "blocking": true
+      },
+      {
+        "id": "T-L4-INPUT-CHANGE",
+        "metric": "declared_input_changes_correctly_propagated_divided_by_declared_input_changes",
+        "quantity": "input_change_rerun_closure",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-COVERAGE",
+        "case": "L4-REFERENCE-PROJECT",
+        "round": "R4",
+        "required_mutations": [
+          "column_section",
+          "roof_mass",
+          "seismic_coefficient",
+          "drawing_scale"
+        ],
+        "basis": "Each declared input mutation must invalidate and regenerate dependent analysis, checks, schedules and drawings with a new audit trail.",
+        "blocking": true
+      }
+    ],
+    "l3_real_building_definition": [
+      {
+        "id": "T-L3-REAL-BUILDING",
+        "metric": "qualified_real_building_evidence_items_divided_by_required_items",
+        "quantity": "real_building_qualification",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-L3",
+        "case": "L3-REAL-BUILDING",
+        "round": "R3+",
+        "required_items": [
+          "authorized_as_built_or_design_geometry",
+          "project_load_basis",
+          "governing_code_edition",
+          "validated_independent_reference",
+          "key_quantity_error_table",
+          "professional_review_record"
+        ],
+        "maximum_key_quantity_relative_error": 0.1,
+        "basis": "L3 requires real complex geometry and real project conditions; key quantities must be within 10 percent relative error of a qualified independent reference.",
+        "blocking": true
+      },
+      {
+        "id": "T-L3-INDEPENDENT-REVIEW",
+        "metric": "required_independent_review_records_present",
+        "quantity": "independent_professional_review",
+        "comparator": "=",
+        "condition": 1.0,
+        "unit": "fraction",
+        "reference": "REF-PROJECT-L3",
+        "case": "L3-REAL-BUILDING",
+        "round": "R3+",
+        "required_items": [
+          "different_model_family_verification",
+          "licensed_professional_review",
+          "signed_disposition"
+        ],
+        "basis": "Safety-related L3 evidence requires both independent model-family verification and legally required professional review.",
+        "blocking": true
+      }
+    ]
+  },
+  "evaluation_rules": {
+    "relative_absolute_error": "abs(observed - reference) / abs(reference)",
+    "zero_reference": "A zero reference requires a pre-registered absolute tolerance; otherwise the result is INCONCLUSIVE.",
+    "missing_metric": "FAIL if blocking; otherwise INCONCLUSIVE.",
+    "nonfinite_value": "FAIL.",
+    "round_pass": "All blocking targets for the round must pass in an independent verification record.",
+    "no_retroactive_relaxation": true,
+    "observed_value": "Compare the observed value directly with the condition using the registered comparator."
+  }
+}
