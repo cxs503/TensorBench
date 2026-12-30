@@ -3,8 +3,10 @@
 > Baseline at registration (2026-12-30), by **solver × capability × condition ×
 > precision** (CHARTER §2, PROTOCOL §3). No entry is `verified` at registration:
 > **no independent verification single exists** for any ice capability in this
-> scenario. Levels are the six-grade scale (L0–L5); `status: claimed` means the
-> evidence is self-reported and awaits an independent verification single.
+> scenario. The canonical L0–L5 definitions and evidence requirements are in
+> [`../MATURITY.md`](../MATURITY.md); this card does not redefine them.
+> `status: claimed` means the evidence is self-reported and awaits an independent
+> verification single.
 > Machine-readable form: `baseline.json`.
 
 ## Baseline table
@@ -20,7 +22,7 @@
 ## Reading rules
 
 1. **L2 (claimed) is the ceiling** for any entry without an independent
-   verification single (CHARTER §2: "无独立验证者 ≤L2"). The TensorDEM
+   verification single, as required by `MATURITY.md`. The TensorDEM
    resistance entry is *claimed* L2 — its `WITHHELD→REAL` upgrade is
    self-reported and **not** an independent verification.
 2. **No percentage** is written as a maturity level; percentages appear only as

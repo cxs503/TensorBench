@@ -4,14 +4,14 @@
 
 ## 1. Grading rules
 
-- L0: code is runnable, but no quantitative accuracy evidence exists for the stated capability and condition.
-- L1: algorithm correctness is supported by analytical, conservation, order or numerical-parity evidence; engineering accuracy is not independently accepted.
-- L2: a standard benchmark has quantitative validation and independent review.
-- L3: automated regression, uncertainty budget and cross-condition consistency are established.
-- L4: boundary, failure-mode and operational-envelope robustness are established.
-- L5: an independent, reproducible closed loop with rollback and audit trail is established.
+The canonical L0–L5 definitions and evidence requirements are in [`../MATURITY.md`](../MATURITY.md). This card does not redefine them.
 
-An entry with `verified_by: null` is capped at L2. All entries below are `claimed`; none is a verification verdict. Maturity is not expressed as a percentage.
+Scenario-specific evidence requirements:
+
+- Every entry must retain its frozen `accuracy_target` link to `acceptance.json`; a target-level result is not a scenario-level verdict.
+- Evidence pointers must remain content-addressed and must preserve the registered repository, path or URL, commit when supplied, and SHA-256.
+- An entry with `verified_by: null` is capped at L2. All entries below are `claimed`; none is a verification verdict.
+- Maturity is not expressed as a percentage.
 
 ## 2. Baseline by solver, capability and condition
 

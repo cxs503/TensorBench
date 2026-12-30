@@ -3,7 +3,7 @@
   "scenario": "ice",
   "registered_at_utc": "2026-12-30T00:00:00Z",
   "registered_by": "engineering-chief",
-  "baseline_note": "Maturity baseline by solver × capability × condition × precision. No entry is 'verified' at registration: no independent verification single exists for any ice capability in this scenario. Levels L0–L5 per CHARTER §2; status claimed|verified per PROTOCOL §3 (only a verification single may set verified).",
+  "baseline_note": "Maturity baseline by solver x capability x condition x precision. No entry is 'verified' at registration: no independent verification single exists for any ice capability in this scenario. The canonical L0-L5 definitions and evidence requirements are in MATURITY.md; this card does not redefine them. Status claimed means self-reported evidence awaiting an independent verification single.",
   "entries": [
     {
       "solver": "TensorDEM",
@@ -18,7 +18,8 @@
         "note": "self-reported WITHHELD->REAL upgrade; NOT an independent verification single"
       },
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "id": "ICE-B01"
     },
     {
       "solver": "TensorDEM",
@@ -33,7 +34,8 @@
         "note": "self-verified against literature band; no independent verification"
       },
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "id": "ICE-B02"
     },
     {
       "solver": "TensorIce",
@@ -48,7 +50,8 @@
         "note": "honest-FAIL recorded on validation set (TensorIce board P1)"
       },
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "id": "ICE-B03"
     },
     {
       "solver": "TensorFEM",
@@ -63,7 +66,8 @@
         "note": "analytical anchor (closed-form); self-verified"
       },
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "id": "ICE-B04"
     },
     {
       "solver": "TensorLBM",
@@ -78,7 +82,8 @@
         "note": "control-run evidence only; no full-window (>=60 s / >=10 cycles) coupled run"
       },
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "id": "ICE-B05"
     }
   ],
   "gaps": [
@@ -100,5 +105,6 @@
       "evidence": null,
       "note": "existing evidence is a 0.15 s control run; conservation/Courant gates (C1/C2) not yet demonstrated"
     }
-  ]
+  ],
+  "maturity_rubric": "MATURITY.md"
 }

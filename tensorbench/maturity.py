@@ -25,6 +25,13 @@ PERCENTAGE_COMPLETION = re.compile(
     r"(?i)(?:完成|完成度|completion|complete|completed)\s*(?:率|比例|百分比)?\s*[:：=]?\s*\d+(?:\.\d+)?\s*%"
     r"|\d+(?:\.\d+)?\s*%\s*(?:完成|complete|completed)"
 )
+LEVEL_REDEFINITION = re.compile(
+    r"(?<![A-Za-z0-9_])[\"']?(L[0-5])[\"']?\s*[:：=]"
+    r"|^\s*(?:#{1,6}\s+|[-*+]\s+)?(L[0-5])\s*(?:—|–|:)"
+    r"|\b(L[0-5])\s+(?:means|is defined as)\b"
+    r"|^\s*\|\s*(L[0-5])\s*\|",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 
 def _load_json(path: Path) -> Any:
@@ -95,11 +102,12 @@ def _check_evidence(
     label: str,
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    default_repo: str | None = None,
 ) -> Path | None:
     if not isinstance(evidence, dict):
         errors.append(f"{label}: evidence must be an object")
         return None
-    repo = evidence.get("repo")
+    repo = evidence.get("repo") or evidence.get("repository") or default_repo
     digest = evidence.get("sha256")
     if not isinstance(repo, str) or not repo:
         errors.append(f"{label}: evidence.repo is required")
@@ -111,7 +119,7 @@ def _check_evidence(
     if "path" not in evidence:
         return None
     try:
-        path = _evidence_path(evidence, repo_roots)
+        path = _evidence_path({**evidence, "repo": repo}, repo_roots)
     except ValueError as exc:
         errors.append(f"{label}: {exc}")
         return None
@@ -131,16 +139,40 @@ def _check_evidence_list(
     label: str,
     repo_roots: dict[str, Path] | None,
     errors: list[str],
+    default_repo: str | None = None,
 ) -> list[Path]:
+    if isinstance(evidence, dict):
+        evidence = [evidence]
     if not isinstance(evidence, list):
-        errors.append(f"{label}: evidence must be an array")
+        errors.append(f"{label}: evidence must be an array or object")
         return []
     paths: list[Path] = []
     for index, item in enumerate(evidence):
-        path = _check_evidence(item, f"{label}[{index}]", repo_roots, errors)
+        path = _check_evidence(item, f"{label}[{index}]", repo_roots, errors, default_repo)
         if path is not None:
             paths.append(path)
     return paths
+
+
+def _check_gap_evidence_list(
+    evidence: Any,
+    label: str,
+    repo_roots: dict[str, Path] | None,
+    errors: list[str],
+    default_repo: str | None,
+) -> None:
+    if isinstance(evidence, dict):
+        evidence = [evidence]
+    if not isinstance(evidence, list):
+        errors.append(f"{label}: gap evidence must be an array or object")
+        return
+    for index, item in enumerate(evidence):
+        if not isinstance(item, dict):
+            errors.append(f"{label}[{index}]: gap evidence must be an object")
+            continue
+        if item.get("observation") and not any(key in item for key in ("sha256", "path", "url")):
+            continue
+        _check_evidence(item, f"{label}[{index}]", repo_roots, errors, default_repo)
 
 
 def _percentage_errors(engineering_dir: Path) -> list[str]:
@@ -165,6 +197,105 @@ def _discover_defects(engineering_dir: Path) -> list[Path]:
 
 def _discover_rounds(engineering_dir: Path) -> list[Path]:
     return sorted(engineering_dir.rglob("ROUND_*.json"))
+
+
+def _discover_baselines(engineering_dir: Path) -> list[Path]:
+    return sorted(engineering_dir.glob("*/baseline.json"))
+
+
+def _level_redefinition_errors(engineering_dir: Path) -> list[str]:
+    errors: list[str] = []
+    if not engineering_dir.is_dir():
+        return errors
+    scenario_dirs = sorted(path for path in engineering_dir.iterdir() if path.is_dir())
+    for scenario_dir in scenario_dirs:
+        for path in sorted(scenario_dir.rglob("*")):
+            if not path.is_file() or path.suffix not in {".md", ".json"}:
+                continue
+            for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+                if LEVEL_REDEFINITION.search(line):
+                    errors.append(
+                        f"{path}:{line_number}: card-local maturity level redefinition; reference MATURITY.md"
+                    )
+    return errors
+
+
+def _baseline_registration_errors(ledger_path: Path, engineering_dir: Path) -> list[str]:
+    errors: list[str] = []
+    try:
+        ledger = _load_json(ledger_path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{ledger_path}: cannot read ledger for scenario baseline registration: {exc}"]
+    entries = ledger.get("entries", []) if isinstance(ledger, dict) else []
+    if not isinstance(entries, list):
+        return [f"{ledger_path}: entries must be an array"]
+
+    by_id: dict[str, list[dict[str, Any]]] = {}
+    for entry in entries:
+        if isinstance(entry, dict) and isinstance(entry.get("id"), str):
+            by_id.setdefault(entry["id"], []).append(entry)
+
+    seen_baseline_ids: set[str] = set()
+    for path in _discover_baselines(engineering_dir):
+        try:
+            baseline = _load_json(path)
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{path}: cannot read scenario baseline: {exc}")
+            continue
+        if not isinstance(baseline, dict):
+            errors.append(f"{path}: scenario baseline must be an object")
+            continue
+        scenario = baseline.get("scenario") or path.parent.name
+        baseline_entries = baseline.get("entries")
+        if not isinstance(baseline_entries, list):
+            errors.append(f"{path}: entries must be an array")
+            continue
+        for index, entry in enumerate(baseline_entries):
+            label = f"{path}:entries[{index}]"
+            if not isinstance(entry, dict):
+                errors.append(f"{label}: baseline entry must be an object")
+                continue
+            entry_id = entry.get("id")
+            if not isinstance(entry_id, str) or not entry_id:
+                errors.append(f"{label}: baseline entry requires a stable id")
+                continue
+            if entry_id in seen_baseline_ids:
+                errors.append(f"{label}: duplicate scenario baseline id {entry_id!r}")
+            seen_baseline_ids.add(entry_id)
+            matches = by_id.get(entry_id, [])
+            if not matches:
+                errors.append(f"{label}: missing ledger entry {entry_id!r}")
+                continue
+            if len(matches) != 1:
+                errors.append(f"{label}: expected exactly one ledger entry {entry_id!r}, found {len(matches)}")
+                continue
+            registered = matches[0]
+            expected = {
+                "scenario": scenario,
+                "solver": entry.get("solver"),
+                "capability": entry.get("capability"),
+                "condition": entry.get("condition"),
+                "level": entry.get("level"),
+                "evidence": entry.get("evidence", []),
+            }
+            for field, value in expected.items():
+                if registered.get(field) != value:
+                    errors.append(f"{label}: ledger entry {entry_id!r} has mismatched {field}")
+            if "verified_by" not in registered or registered["verified_by"] is not None:
+                errors.append(f"{label}: ledger entry {entry_id!r} must have verified_by: null")
+            if registered.get("status") != "claimed":
+                errors.append(f"{label}: ledger entry {entry_id!r} must have status: claimed")
+    return errors
+
+
+def validate_scenario_baselines(
+    ledger_path: Path = DEFAULT_ENGINEERING_DIR / "maturity_ledger.json",
+    engineering_dir: Path = DEFAULT_ENGINEERING_DIR,
+) -> list[str]:
+    """Validate canonical-rubric references and one-to-one baseline registration."""
+    return _level_redefinition_errors(engineering_dir) + _baseline_registration_errors(
+        ledger_path, engineering_dir
+    )
 
 
 def _validate_defects(
@@ -270,17 +401,27 @@ def validate(
                 seen.add(entry_id)
             level = entry.get("level")
             evidence = entry.get("evidence", [])
-            if level in {"L2", "L3", "L4", "L5"} and not evidence:
-                errors.append(f"{label}: {level} requires evidence")
-            if level in {"L3", "L4", "L5"} and not entry.get("verified_by"):
-                errors.append(f"{label}: {level} requires verified_by")
+            if level is None:
+                _check_gap_evidence_list(
+                    evidence, f"{label}.evidence", repo_roots, errors, entry.get("repo")
+                )
+            else:
+                if level in {"L2", "L3", "L4", "L5"} and not evidence:
+                    errors.append(f"{label}: {level} requires evidence")
+                if level in {"L3", "L4", "L5"} and not entry.get("verified_by"):
+                    errors.append(
+                        f"{label}: {level} requires verified_by; unverified entries may not exceed L2"
+                    )
+                _check_evidence_list(
+                    evidence, f"{label}.evidence", repo_roots, errors, entry.get("repo")
+                )
             if entry.get("status") == "verified":
                 if not entry.get("verified_by"):
                     errors.append(f"{label}: verified entry requires verified_by")
                 if not entry.get("verified_at"):
                     errors.append(f"{label}: verified entry requires verified_at")
-            _check_evidence_list(evidence, f"{label}.evidence", repo_roots, errors)
 
+    errors.extend(validate_scenario_baselines(ledger_path, engineering_dir))
     defect_paths = _discover_defects(engineering_dir)
     round_paths = _discover_rounds(engineering_dir)
     _validate_defects(defect_paths, schemas["defect"], repo_roots, errors)
@@ -321,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         print(f"validation failed with {len(errors)} error(s)", file=sys.stderr)
         return 1
-    print("validation passed: schemas, ledger, evidence digests, defects, rounds, and wording")
+    print("validation passed: schemas, ledger, scenario baselines, evidence digests, defects, rounds, and wording")
     return 0
 
 
