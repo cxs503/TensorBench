@@ -1,0 +1,167 @@
+{
+  "schema": "tensorbench.engineering.building.defects.v1",
+  "scenario": "building",
+  "revision": 1,
+  "ordering": "Descending impact on Round 1 targets (a) and overall-analysis quality targets (b).",
+  "safety_statement": "Open defects in this safety-related scenario prohibit construction use and do not replace professional review.",
+  "defects": [
+    {
+      "id": "D01",
+      "rank": 1,
+      "title": "No pre-registered whole-building L2 reference case",
+      "impact": "Blocks T-R1-BASESHEAR, T-R1-ROOF-DRIFT, T-R1-PERIOD and T-R1-DRIFT-ANGLE because no qualified reference identity existed before this card.",
+      "target_ids": ["T-R1-BASESHEAR", "T-R1-ROOF-DRIFT", "T-R1-PERIOD", "T-R1-DRIFT-ANGLE"],
+      "severity": "blocking",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B04",
+        "baseline.json:B15",
+        "Repository search found no whole-building analysis example with a public numerical reference."
+      ],
+      "status": "open",
+      "remediation": "Use the synthetic R1-PORTAL-1S1B case and qualified references in references.json; independently verify before any L2 claim."
+    },
+    {
+      "id": "D02",
+      "rank": 2,
+      "title": "No TensorFEM whole-building load-case orchestrator",
+      "impact": "Blocks the Round 1 bridge and T-QA-LOAD-CASE-COVERAGE; primitive frame and modal kernels do not produce a building analysis report.",
+      "target_ids": ["T-R1-BASESHEAR", "T-R1-ROOF-DRIFT", "T-R1-PERIOD", "T-QA-LOAD-CASE-COVERAGE"],
+      "severity": "blocking",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B01",
+        "baseline.json:B02",
+        "baseline.json:B03",
+        "baseline.json:B04"
+      ],
+      "status": "open",
+      "remediation": "Implement a thin building-scenario adapter that assembles geometry, mass, load cases, solves, post-processes and emits a versioned report without changing pre-registered targets."
+    },
+    {
+      "id": "D03",
+      "rank": 3,
+      "title": "No verified building code-check clause registry",
+      "impact": "Blocks T-QA-CHECK-COVERAGE and T-QA-CLAUSE-TRACEABILITY; a member check without code edition and clause lineage is inadmissible.",
+      "target_ids": ["T-QA-CHECK-COVERAGE", "T-QA-CLAUSE-TRACEABILITY"],
+      "severity": "blocking",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B05",
+        "baseline.json:B13",
+        "No GB 50010 clause registry was found in the audited TensorFEM source; TensorArchitect clause coverage was not independently verified."
+      ],
+      "status": "open",
+      "remediation": "Register code edition, clause, equation, units, limits and qualified reference for every check; fail closed when a clause is missing."
+    },
+    {
+      "id": "D04",
+      "rank": 4,
+      "title": "No independent building-scenario verification record",
+      "impact": "Caps all current building capabilities at L2 claimed and blocks any L2 PASS, L3 or L4 conclusion.",
+      "target_ids": ["T-R1-BASESHEAR", "T-R1-ROOF-DRIFT", "T-R1-PERIOD", "T-QA-MASS-PARTICIPATION", "T-QA-DRIFT-LIMIT", "T-L3-INDEPENDENT-REVIEW"],
+      "severity": "blocking",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B01-B16 all have independent_verification=false",
+        "TensorArchitect repository tests are not an independent model-family verdict for this scenario."
+      ],
+      "status": "open",
+      "remediation": "Issue a blind verification task from a different model family using only artifacts, acceptance.json and qualified references."
+    },
+    {
+      "id": "D05",
+      "rank": 5,
+      "title": "No building-level participating-mass and drift quality gate",
+      "impact": "Blocks T-QA-MASS-PARTICIPATION and T-QA-DRIFT-LIMIT even if individual eigen or static solves are correct.",
+      "target_ids": ["T-QA-MASS-PARTICIPATION", "T-QA-DRIFT-LIMIT"],
+      "severity": "blocking",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B02",
+        "baseline.json:B04",
+        "Modal participation exists as a primitive but is not connected to a building report or storey-drift gate."
+      ],
+      "status": "open",
+      "remediation": "Add report-level cumulative effective mass in each principal direction and per-storey drift checks with explicit code-limit references."
+    },
+    {
+      "id": "D06",
+      "rank": 6,
+      "title": "No qualified real-building L3 evidence package",
+      "impact": "Blocks T-L3-REAL-BUILDING and T-L3-INDEPENDENT-REVIEW; synthetic cases cannot establish engineering-scene usability.",
+      "target_ids": ["T-L3-REAL-BUILDING", "T-L3-INDEPENDENT-REVIEW"],
+      "severity": "blocking_for_l3",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B15",
+        "baseline.json:gaps"
+      ],
+      "status": "open",
+      "remediation": "Defer L3 until authorized real geometry, project load basis, governing code, validated reference and professional review record are available."
+    },
+    {
+      "id": "D07",
+      "rank": 7,
+      "title": "TensorCAD has no building geometry adapter",
+      "impact": "Blocks T-L4-END-TO-END and T-L4-INPUT-CHANGE because the geometry end of the chain cannot produce building structural IDs and floors.",
+      "target_ids": ["T-L4-END-TO-END", "T-L4-INPUT-CHANGE"],
+      "severity": "blocking_for_l4",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B08",
+        "baseline.json:B09"
+      ],
+      "status": "open",
+      "remediation": "Define a versioned building-geometry handoff from TensorArchitect or a new TensorCAD adapter with stable member and storey IDs."
+    },
+    {
+      "id": "D08",
+      "rank": 8,
+      "title": "No reinforcement lineage from member actions to drawings",
+      "impact": "Blocks T-REBAR-TRACEABILITY and the reinforcement-schedule portion of L4.",
+      "target_ids": ["T-REBAR-TRACEABILITY", "T-L4-END-TO-END"],
+      "severity": "blocking_for_l4",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B06",
+        "baseline.json:B13",
+        "TensorArchitect has schedule source modules, but no verified end-to-end lineage to TensorFEM member actions was found."
+      ],
+      "status": "open",
+      "remediation": "Bind each schedule row to member ID, governing action envelope, code clause, bar data and drawing reference with hashes."
+    },
+    {
+      "id": "D09",
+      "rank": 9,
+      "title": "No integrated construction-drawing directory chain",
+      "impact": "Blocks T-L4-END-TO-END and T-L4-INPUT-CHANGE; scientific plots and isolated drawing modules are not a reproducible delivery chain.",
+      "target_ids": ["T-L4-END-TO-END", "T-L4-INPUT-CHANGE"],
+      "severity": "blocking_for_l4",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:B07",
+        "baseline.json:B10",
+        "baseline.json:B14",
+        "baseline.json:B16"
+      ],
+      "status": "open",
+      "remediation": "Build a clean-run manifest that regenerates analysis, checks, schedules, drawings and hashes from one frozen input revision."
+    },
+    {
+      "id": "D10",
+      "rank": 10,
+      "title": "TensorArchitect evidence is remote-only and not independently verified",
+      "impact": "Limits confidence in B11-B14 and blocks promotion of those source-visible capabilities to L2 or above.",
+      "target_ids": ["T-L4-END-TO-END", "T-L3-INDEPENDENT-REVIEW"],
+      "severity": "major",
+      "likelihood": "certain",
+      "evidence": [
+        "baseline.json:repository_snapshots[TensorArchitect]",
+        "baseline.json:B11-B14"
+      ],
+      "status": "open",
+      "remediation": "Run the relevant TensorArchitect tests in a controlled checkout and subject the artifacts to independent model-family verification."
+    }
+  ]
+}

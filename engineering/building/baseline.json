@@ -1,0 +1,525 @@
+{
+  "schema": "tensorbench.engineering.building.baseline.v1",
+  "scenario": "building",
+  "as_of": "2026-12-30",
+  "method": "Source, documentation and test-surface audit at immutable commits. No solver repository was modified and no remote test suite was executed for this card.",
+  "maturity_scale": {
+    "L0": "Code runs; installation or execution log exists.",
+    "L1": "Algorithm correctness supported by analytical, conservation or convergence evidence.",
+    "L2": "Quantitative benchmark against a qualified public reference with independent review.",
+    "L3": "Real complex geometry and project conditions meet pre-registered engineering targets with independent PASS.",
+    "L4": "Modeling-to-delivery workflow is reproducible end to end.",
+    "L5": "Industrial stability, generalization, traceability and actual engineering validation."
+  },
+  "rating_rule": "No independent verification record means level L2 at most. A missing executable capability is recorded as a gap with level null, not as L0.",
+  "safety_statement": "This baseline is not a professional review, code-compliance certificate or construction approval.",
+  "repository_snapshots": [
+    {
+      "repo": "TensorFEM",
+      "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+      "default_branch_observed": "main",
+      "python_file_count": 2577,
+      "evidence_grade": "REAL"
+    },
+    {
+      "repo": "TensorCAD",
+      "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+      "default_branch_observed": "main",
+      "python_file_count": 1652,
+      "evidence_grade": "REAL"
+    },
+    {
+      "repo": "TensorArchitect",
+      "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+      "default_branch": "main",
+      "latest_commit_date": "2026-12-30T01:05:16Z",
+      "exists": true,
+      "local_clone_available": false,
+      "evidence_grade": "REAL",
+      "evidence": [
+        {
+          "type": "github_api_metadata",
+          "url": "https://api.github.com/repos/cxs503/TensorArchitect",
+          "observed": ["exists", "default_branch=main", "latest_commit=5cbacf32923ee90c95f0000d337110a1ff00132f"]
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "B01",
+      "solver": "TensorFEM",
+      "capability": "2D frame static analysis",
+      "condition": "Linear elastic Euler-Bernoulli frame; small displacement; three DOFs per node",
+      "precision": "Cantilever tip and uniform-load references; relative error limit 0.03",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/frame2d.py",
+          "sha256": "7b80a74b7b43ae03854cc12397a6308da0b83ea3971d6fc972570f7f8d1880a9"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/frame_benchmarks.py",
+          "sha256": "06c748cd4ebece0997c69ab028cf4a0a7ee2ecec9781f42a4e5e67ffde04fe00"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/frame-benchmarks.md",
+          "sha256": "ec2ff49a5a8b2d5383ba2542c3772b4e6757d04922f10528b00f55076b8601aa"
+        }
+      ],
+      "limitations": [
+        "No whole-building load-case orchestration is shown.",
+        "No independent building-scenario verification record was found."
+      ]
+    },
+    {
+      "id": "B02",
+      "solver": "TensorFEM",
+      "capability": "Modal and effective-mass primitives",
+      "condition": "Beam and plate modal benchmarks; influence-vector effective mass",
+      "precision": "Closed-form modal roots and mass-participation identities; selected cases within 0.03 relative error",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/modal_participation.py",
+          "sha256": "85e9eac2a759e7feb4493a7f10616311b1d78f472f5d114687343ef90b91ec1f"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/modal-participation-effective-mass.md",
+          "sha256": "a802f3bd54dda32450678196865085c89dff8c2aaac54a60e539199ca948c494"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/verification/STRUCTURAL_LADDER.md",
+          "sha256": "cea497cda59fc9299f9e2306798398cb6f42e84fd1cefa0c50ca318ddb8ca435"
+        }
+      ],
+      "limitations": [
+        "Primitives are not a building-level modal workflow.",
+        "The source report retains failed coarse-mesh and free-free cases; those failures are not converted to passes here."
+      ]
+    },
+    {
+      "id": "B03",
+      "solver": "TensorFEM",
+      "capability": "Generic multistep analysis workflow",
+      "condition": "Versioned model and plan; linear, thermal, modal and sequential thermoelastic steps",
+      "precision": "Deterministic job, checkpoint and ResultDB behavior; no building accuracy reference",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "src/tensorfem/analysis_workflow.py",
+          "sha256": "53d78f678e125a98c5a96affdeaa0c3c6de84eb13b5fd92c58c54582c302b31c"
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405"
+        }
+      ],
+      "limitations": [
+        "The documented stable subset is generic and does not establish gravity-wind-seismic building analysis."
+      ]
+    },
+    {
+      "id": "B04",
+      "solver": "TensorFEM",
+      "capability": "Whole-building global analysis",
+      "condition": "Gravity, wind and seismic; periods, participating mass, storey drift, base shear and member actions",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No whole-building analysis example or production module was found in the audited source, tests, benchmarks and docs."
+        },
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "docs/PROJECT_CHARTER.md",
+          "sha256": "7978e94c852f1a014462378c3767ae5d657168ad68f273e8555f5d12dd2ad299",
+          "observation": "The charter owns finite-element kernels and benchmarks, not a complete building-design product."
+        }
+      ],
+      "limitations": [
+        "Primitive frame and modal kernels do not satisfy the whole-building capability definition."
+      ]
+    },
+    {
+      "id": "B05",
+      "solver": "TensorFEM",
+      "capability": "Building code checks",
+      "condition": "Member checks with code edition, clause number, units and demand-resistance traceability",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No GB 50010 member-check module or clause registry was found."
+        }
+      ],
+      "limitations": [
+        "Ship-rule and fatigue references in the repository are not building code checks."
+      ]
+    },
+    {
+      "id": "B06",
+      "solver": "TensorFEM",
+      "capability": "Reinforcement design and scheduling",
+      "condition": "Member action to bar schedule to drawing lineage",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "No reinforced-concrete bar design or schedule module was found."
+        }
+      ],
+      "limitations": [
+        "Fracture and fatigue modules are not reinforcement design."
+      ]
+    },
+    {
+      "id": "B07",
+      "solver": "TensorFEM",
+      "capability": "Construction-drawing production",
+      "condition": "Structural drawing directory with source revision, units, scales and hashes",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "commit": "1a9914ae9add1de23408d8077d61b61abcefbd14",
+          "path": "README.md",
+          "sha256": "607f954ab2def538426a850246edeb6ac99b82dcb4f58c5db8918be3f6c0c405",
+          "observation": "Plotting and report figures exist, but no construction-drawing production module was found."
+        }
+      ],
+      "limitations": [
+        "Scientific plots are not construction drawings."
+      ]
+    },
+    {
+      "id": "B08",
+      "solver": "TensorCAD",
+      "capability": "Generic geometry, mesh and solver handoff",
+      "condition": "Parametric geometry, mesh validation, STL/STEP facets and FEM handoff",
+      "precision": "Analytic geometry and mesh round-trip checks; no building accuracy reference",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "README.md",
+          "sha256": "416fa976b3d26e3a4c211971496f8e1ac9c67fbdb139672d0e5d213c796615d5"
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/export.py",
+          "sha256": "df926affb327907ba54713c8e81486537092cb56f86ed8888e093d08794b9ae1"
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/exchange.py",
+          "sha256": "c5ff4b2066a4eb564d1093ec79bee8f1331ea44010f4e2354c248fd065f5ebce"
+        }
+      ],
+      "limitations": [
+        "The documented geometry focus is ship and generic computational geometry, not building floors or structural drawings."
+      ]
+    },
+    {
+      "id": "B09",
+      "solver": "TensorCAD",
+      "capability": "Building geometry and floor model",
+      "condition": "Storeys, slabs, beams, columns, openings and structural building IDs",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "docs/PROJECT_CHARTER.md",
+          "sha256": "c1046af77f032acabae4d24684e91b787f24dd8c99e515f585b9184c62f947e8",
+          "observation": "The charter defines computational geometry ownership and does not claim a building model."
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "README.md",
+          "sha256": "416fa976b3d26e3a4c211971496f8e1ac9c67fbdb139672d0e5d213c796615d5",
+          "observation": "No production building-floor module was found; floor-related hits are numerical floors or generic mesh quality."
+        }
+      ],
+      "limitations": [
+        "A building-geometry adapter is required before TensorCAD can serve the L4 chain."
+      ]
+    },
+    {
+      "id": "B10",
+      "solver": "TensorCAD",
+      "capability": "Construction-drawing production",
+      "condition": "DXF/SVG structural drawing set and drawing index",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "tensorcad/sketch.py",
+          "sha256": "dc4fe927b4aaaf11c4e226e7352c0cd2840be8f3e1ed508fc725fe653f8c1937",
+          "observation": "The sketch module solves 2D constraints; it is not a construction-drawing writer."
+        },
+        {
+          "repo": "TensorCAD",
+          "commit": "ffbe1677fc704768317314d7ce5b9470818bae68",
+          "path": "docs/sketch_constraints.md",
+          "sha256": "0d05dbf45c94b67129acd8dbc4a0b62717bae1c5b81dd3d2c10c4f83ce2a476e",
+          "observation": "The documented sketch deliverables are solver fixtures and plots, not building construction drawings."
+        }
+      ],
+      "limitations": [
+        "Generic mesh export does not satisfy the drawing-directory deliverable."
+      ]
+    },
+    {
+      "id": "B11",
+      "solver": "TensorArchitect",
+      "capability": "BIM and building model",
+      "condition": "Remote public repository; building, levels, walls, openings, slabs and exchange",
+      "precision": "Source-visible implementation and tests; not executed in this audit",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "README.md",
+          "sha256": "3939699b79c1ad08a748956b44bdb6edc5c1900a82885e50dfac14b5c202d6ae",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/README.md"
+        }
+      ],
+      "limitations": [
+        "No local clone was available; remote source and tests were inspected but not run.",
+        "The repository itself keeps engineering approval false."
+      ]
+    },
+    {
+      "id": "B12",
+      "solver": "TensorArchitect",
+      "capability": "Whole-building static and modal source modules",
+      "condition": "Remote source modules for whole-building static, modal and review workflows",
+      "precision": "Source-visible implementation; no independent building verdict in this audit",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural/whole-building-static.js",
+          "sha256": "43c4b5d49d4cae04d8f05834b22dcdd88c50a1223cf21bf494ab0c2cd008250c",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural/whole-building-static.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural/bim-building-modal.js",
+          "sha256": "a7d49c6803a01fbc5cddf47593eab4cca8001040ff5439001a3d7d43011b1dea",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural/bim-building-modal.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "tests/structural/whole-building-capacity.test.mjs",
+          "sha256": "a8dd606733158d9469bf12471cf423a21f25e9ecd3f5c884372581cdc5a925d8",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/tests/structural/whole-building-capacity.test.mjs"
+        }
+      ],
+      "limitations": [
+        "Tests are repository tests, not an independent model-family verdict for this scenario.",
+        "No public real-building reference was established by this audit."
+      ]
+    },
+    {
+      "id": "B13",
+      "solver": "TensorArchitect",
+      "capability": "RC member checks and reinforcement schedule source modules",
+      "condition": "Remote source modules for frame member checks and slab bar schedules",
+      "precision": "Source-visible implementation; not independently verified for this scenario",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural-detailing/rc-frame-member-check.js",
+          "sha256": "9b3b09c8b62bd45dc330e369473040060d17b163a1db29caec2b90037ceffe24",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural-detailing/rc-frame-member-check.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/structural-detailing/rc-slab-bending-bar-schedule.js",
+          "sha256": "d82f2fb7fc8bbea30594d9d43f204fbd8e8192d32a8a56d6f556edfc641d24f7",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/structural-detailing/rc-slab-bending-bar-schedule.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "scripts/validate-reinforcement-independent.py",
+          "sha256": "aa6ab51fef09c8abb7fac9540d627ba6b1f947b1204a3483a219d94ea2ce0566",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/scripts/validate-reinforcement-independent.py"
+        }
+      ],
+      "limitations": [
+        "The independent script scope shown is explicit synthetic straight bars, not complete member-design acceptance.",
+        "No clause registry was verified in this audit."
+      ]
+    },
+    {
+      "id": "B14",
+      "solver": "TensorArchitect",
+      "capability": "Building drawing source module",
+      "condition": "Remote DXF/SVG building drawing set and delivery documentation",
+      "precision": "Source-visible implementation and independent reader documentation; not run in this audit",
+      "level": "L1",
+      "evidence_grade": "REAL",
+      "status": "claimed",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "dist/core/building-drawings.js",
+          "sha256": "5b7b09824457fdf8ac8b94bc6b72a30b93dcdd72f83c4c6e1d062bb39af30f19",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/dist/core/building-drawings.js"
+        },
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "docs/BUILDING_DRAWINGS.md",
+          "sha256": "a8b9f6ab2acc820869c95d9da0a7bbd6f2fd995b4dce2f93391b56b16258c94d",
+          "url": "https://github.com/cxs503/TensorArchitect/blob/5cbacf32923ee90c95f0000d337110a1ff00132f/docs/BUILDING_DRAWINGS.md"
+        }
+      ],
+      "limitations": [
+        "The documented output is a coordination draft and explicitly not engineering approval.",
+        "No end-to-end TensorFEM-to-drawing run was verified."
+      ]
+    },
+    {
+      "id": "B15",
+      "solver": "TensorArchitect",
+      "capability": "Real-building L3 qualification",
+      "condition": "Real complex geometry, project load basis, qualified independent reference and professional review",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "WITHHELD",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "repo": "TensorArchitect",
+          "commit": "5cbacf32923ee90c95f0000d337110a1ff00132f",
+          "path": "README.md",
+          "sha256": "3939699b79c1ad08a748956b44bdb6edc5c1900a82885e50dfac14b5c202d6ae",
+          "observation": "The repository states that real projects, professional receipt, local codes and construction-drawing review remain to be completed."
+        }
+      ],
+      "limitations": [
+        "No qualified real-building dataset or independent professional review record was available."
+      ]
+    },
+    {
+      "id": "B16",
+      "solver": "TensorFEM + TensorCAD + TensorArchitect",
+      "capability": "Integrated geometry-to-construction-directory workflow",
+      "condition": "Geometry, global analysis, member checks, reinforcement and drawings in one reproducible chain",
+      "precision": null,
+      "level": null,
+      "evidence_grade": "NOT_SUPPORTED",
+      "status": "gap",
+      "independent_verification": false,
+      "evidence": [
+        {
+          "type": "cross_repository_audit",
+          "observation": "Primitive capabilities exist in separate repositories, but no common building scenario contract, adapter chain or independent end-to-end verdict was found."
+        }
+      ],
+      "limitations": [
+        "Repository presence is not system integration.",
+        "L4 remains unproven."
+      ]
+    }
+  ],
+  "gaps": [
+    "No qualified Round 1 whole-building reference case was pre-registered before this card.",
+    "No TensorFEM whole-building gravity-wind-seismic workflow was found.",
+    "No verified building code-check clause registry was found.",
+    "No independent building-scenario verification record was found.",
+    "No TensorCAD building geometry or construction-drawing module was found.",
+    "TensorArchitect exists and has relevant source modules, but no local clone or independent scenario verdict was available.",
+    "No real-building L3 evidence was available."
+  ]
+}

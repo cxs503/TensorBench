@@ -1,0 +1,91 @@
+{
+  "schema": "tensorbench.engineering.building.round.v1",
+  "round": 1,
+  "task_key": "eng-building-r1-plan",
+  "scenario": "building",
+  "status": "planned",
+  "objective": "Bridge L1 algorithm evidence to L2 scientific-computing evidence on the synthetic R1-PORTAL-1S1B case.",
+  "hypothesis": [
+    {
+      "id": "H1",
+      "statement": "A thin building-scenario adapter around TensorFEM frame and modal primitives can reproduce base shear, roof displacement and fundamental period within 0.03 relative error.",
+      "falsified_if": "Any primary quantity remains outside 0.03 after two implementation iterations."
+    },
+    {
+      "id": "H2",
+      "statement": "Beam flexibility dominates finite-beam roof-displacement error, and increasing beam-to-column inertia ratio from 10 to 100 to 1000 monotonically reduces the error toward the rigid-beam reference.",
+      "falsified_if": "The error is non-monotonic or another parameter sweep has a larger effect."
+    },
+    {
+      "id": "H3",
+      "statement": "A machine-readable case manifest and clause registry can provide complete lineage without changing solver numerics.",
+      "falsified_if": "A mutated input does not invalidate dependent outputs or a missing clause does not fail closed."
+    }
+  ],
+  "targets": [
+    {
+      "id": "T-R1-BASESHEAR",
+      "comparator": "<=",
+      "condition": 0.03,
+      "metric": "relative_absolute_error",
+      "reference": "REF-R1-BASESHEAR",
+      "case": "R1-PORTAL-1S1B"
+    },
+    {
+      "id": "T-R1-ROOF-DRIFT",
+      "comparator": "<=",
+      "condition": 0.03,
+      "metric": "relative_absolute_error",
+      "reference": "REF-R1-ROOF-DRIFT",
+      "case": "R1-PORTAL-1S1B"
+    },
+    {
+      "id": "T-R1-PERIOD",
+      "comparator": "<=",
+      "condition": 0.03,
+      "metric": "relative_absolute_error",
+      "reference": "REF-R1-PERIOD",
+      "case": "R1-PORTAL-1S1B"
+    },
+    {
+      "id": "T-R1-DRIFT-ANGLE",
+      "comparator": "<=",
+      "condition": 0.0018181818181818182,
+      "metric": "absolute_drift_angle",
+      "reference": "REF-R1-DRIFT-LIMIT",
+      "case": "R1-PORTAL-1S1B"
+    }
+  ],
+  "dev_repos": ["TensorFEM", "TensorCAD", "TensorArchitect"],
+  "compute_plan": {
+    "jobs": 5,
+    "cores_per_job": 2,
+    "wall_time_per_job_seconds": 600,
+    "total_core_hour_ceiling": 0.25,
+    "storage_ceiling_gib": 1,
+    "queue_policy": "normal_compute_queue_no_node_pinning",
+    "experiments": ["E1_static", "E2_eigen", "E3_inertia_sweep", "E4_input_mutation", "E5_fail_closed"]
+  },
+  "verification": {
+    "development_model_family": "family_A",
+    "verification_model_family": "family_B",
+    "families_must_differ": true,
+    "blind": true,
+    "allowed_inputs": ["artifacts", "acceptance.json", "references.json", "case_inputs"],
+    "forbidden_inputs_before_verdict": ["development_self_assessment"],
+    "allowed_verdicts": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "may_modify_targets": false,
+    "may_modify_references": false,
+    "may_modify_solver_code": false
+  },
+  "stop_rule": [
+    "Incomplete reference qualification produces INCONCLUSIVE.",
+    "Any blocking target failing after two implementation iterations stops the round and triggers diagnosis.",
+    "Two consecutive rounds without improvement require at least two competing causal hypotheses and a discriminating experiment.",
+    "Non-finite values, missing artifacts or hash mismatches fail closed.",
+    "Budget exhaustion produces BLOCKED and cannot be replaced by a reduced-scope run.",
+    "No stop rule permits lowering a pre-registered target."
+  ],
+  "required_evidence": ["case.json", "run.py", "results.json", "verdict.json", "idealization_sweep", "mutation_evidence", "fail_closed_evidence", "independent_verification_record"],
+  "safety_statement": "Synthetic safety-related calculation only; not a construction approval or substitute for licensed professional review, signatures or seals."
+}
