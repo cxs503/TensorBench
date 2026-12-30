@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "scenario": "suboff",
+  "status": "qualified-table-with-explicit-limits",
+  "policy": {
+    "transcription": "Values are transcribed only from repository files identified by path, commit and sha256.",
+    "normalization": "C_T uses wetted area; C_d uses frontal area. They are not interchangeable.",
+    "reynolds_number": "Different Re points are reported side by side and are never subtracted as if they were a convergence sequence.",
+    "conclusion": "Every deviation must be reported together with the reference qualification; no overall validation-passed claim is permitted.",
+    "cp19": "The Cp candidate is report-only until its reference uncertainty and covariance are established."
+  },
+  "references": [
+    {
+      "id": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "quantity": "C_T",
+      "value": 0.003142,
+      "unit": "1",
+      "source": {
+        "primary": {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        },
+        "transcription_entrypoint": {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "examples/suboff_experimental_resistance.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a949bbb8ddbbb782e2828c32e24da397959ffdf5747fe6318b2150cf1eaeaae5",
+          "literature": "Liu & Huang 1998; SUBOFF bare-hull resistance transcription"
+        }
+      },
+      "basis": "wetted_surface",
+      "Re_L": 11647000,
+      "qualification": "experimental-uncertainty-unquantified; frozen repository transcription of Liu & Huang 1998; literature band 0.0030-0.0032 is not a confidence interval",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "wetted_area_m2": 5.991554684,
+      "audit_unrounded_value": 0.0031420662705313055
+    },
+    {
+      "id": "SUBOFF-AFF1-WETTED-AREA",
+      "quantity": "S_wet",
+      "value": 5.991554684,
+      "unit": "m^2",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+      },
+      "basis": "wetted_surface",
+      "Re_L": 11647000,
+      "qualification": "analytic mother-body quadrature independently recomputed; case WSA differs by +0.108%; not an experimental uncertainty",
+      "allowed_use": [
+        "acceptance_gate",
+        "normalization"
+      ]
+    },
+    {
+      "id": "SUBOFF-AFF1-FRONTAL-AREA-LBM",
+      "quantity": "A_front",
+      "value": 0.0832565,
+      "unit": "m^2",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+      },
+      "basis": "frontal_area",
+      "Re_L": 11647000,
+      "qualification": "repository analytic area; must not be combined with wetted-area C_T",
+      "allowed_use": [
+        "normalization",
+        "reporting"
+      ]
+    },
+    {
+      "id": "SUBOFF-AFF1-FRONTAL-AREA-FVM",
+      "quantity": "A_front",
+      "value": 0.2026829916389991,
+      "unit": "m^2",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "benchmarks/suboff_aff1_validation.json",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+        "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "Oxford replication parameter; original experimental density/viscosity not independently verified",
+      "allowed_use": [
+        "normalization",
+        "reporting"
+      ]
+    },
+    {
+      "id": "SUBOFF-FORCE-5.92KN",
+      "quantity": "total_resistance_force",
+      "value": 87.4,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": 11647000,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; main-anchor Re is separately frozen",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 5.92,
+      "re_status": "frozen_main_anchor"
+    },
+    {
+      "id": "SUBOFF-FORCE-10.00KN",
+      "quantity": "total_resistance_force",
+      "value": 242.2,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": null,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; Re not transcribed in the source table and must not be inferred across points",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 10.0,
+      "re_status": "not_transcribed"
+    },
+    {
+      "id": "SUBOFF-FORCE-15.00KN",
+      "quantity": "total_resistance_force",
+      "value": 459.8,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": null,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; Re not transcribed in the source table and must not be inferred across points",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 15.0,
+      "re_status": "not_transcribed"
+    },
+    {
+      "id": "SUBOFF-FORCE-18.00KN",
+      "quantity": "total_resistance_force",
+      "value": 679.3,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": null,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; Re not transcribed in the source table and must not be inferred across points",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 18.0,
+      "re_status": "not_transcribed"
+    },
+    {
+      "id": "SUBOFF-FORCE-20.00KN",
+      "quantity": "total_resistance_force",
+      "value": 829.5,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": null,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; Re not transcribed in the source table and must not be inferred across points",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 20.0,
+      "re_status": "not_transcribed"
+    },
+    {
+      "id": "SUBOFF-FORCE-25.00KN",
+      "quantity": "total_resistance_force",
+      "value": 1236.2,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorLBM",
+        "path": "src/tensorlbm/suboff_reference_data.py",
+        "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+        "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+        "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+        "note": "Imported by examples/suboff_experimental_resistance.py"
+      },
+      "basis": "force",
+      "Re_L": null,
+      "qualification": "experimental-uncertainty-unquantified; Table 14 bare-hull force transcription; Re not transcribed in the source table and must not be inferred across points",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_knots": 25.0,
+      "re_status": "not_transcribed"
+    },
+    {
+      "id": "SUBOFF-FVM-AFF1-FORCE-EXP",
+      "quantity": "total_resistance_force",
+      "value": 87.4,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "benchmarks/suboff_aff1_validation.json",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+        "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+      },
+      "basis": "force",
+      "Re_L": 13218000,
+      "qualification": "experimental-uncertainty-unquantified; Liu & Huang 1998 Table 14 independently reproduced by the Oxford replication; original density/viscosity unverified",
+      "allowed_use": [
+        "acceptance_gate",
+        "reporting"
+      ],
+      "speed_mps": 3.046
+    },
+    {
+      "id": "SUBOFF-FVM-AFF1-CD-REF",
+      "quantity": "C_d",
+      "value": 0.09312081297064881,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "benchmarks/suboff_aff1_validation.json",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+        "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "derived from 87.40 N using Oxford replication density, speed and frontal area; not the wetted-area C_T reference",
+      "allowed_use": [
+        "baseline_only",
+        "reporting"
+      ]
+    },
+    {
+      "id": "SUBOFF-OF12-CD-382k",
+      "quantity": "C_d",
+      "value": 0.091811496,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; OpenFOAM Foundation 12 four-grid study; experimental uncertainty not established; pressure component not converged",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "382k",
+      "cell_count": 382279
+    },
+    {
+      "id": "SUBOFF-OF12-CD-404k",
+      "quantity": "C_d",
+      "value": 0.091734124,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; OpenFOAM Foundation 12 four-grid study; experimental uncertainty not established; pressure component not converged",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "404k",
+      "cell_count": 404467
+    },
+    {
+      "id": "SUBOFF-OF12-CD-836k",
+      "quantity": "C_d",
+      "value": 0.091320777,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; OpenFOAM Foundation 12 four-grid study; experimental uncertainty not established; pressure component not converged",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "836k",
+      "cell_count": 835814
+    },
+    {
+      "id": "SUBOFF-OF12-CD-1.38M",
+      "quantity": "C_d",
+      "value": 0.091206551,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+        "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+      },
+      "basis": "frontal_area",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; OpenFOAM Foundation 12 four-grid study; experimental uncertainty not established; pressure component not converged",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "1.38M",
+      "cell_count": 1379617
+    },
+    {
+      "id": "SUBOFF-NATIVE-FVM-FORCE-64k",
+      "quantity": "total_resistance_force",
+      "value": 88.042,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/standalone.md",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+      },
+      "basis": "force",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; independent C++ SST solver on autonomous O-grids; no independent physical-validation verdict",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "64k"
+    },
+    {
+      "id": "SUBOFF-NATIVE-FVM-FORCE-96k",
+      "quantity": "total_resistance_force",
+      "value": 87.434,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/standalone.md",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+      },
+      "basis": "force",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; independent C++ SST solver on autonomous O-grids; no independent physical-validation verdict",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "96k"
+    },
+    {
+      "id": "SUBOFF-NATIVE-FVM-FORCE-128k",
+      "quantity": "total_resistance_force",
+      "value": 86.826,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/standalone.md",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+      },
+      "basis": "force",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; independent C++ SST solver on autonomous O-grids; no independent physical-validation verdict",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "128k"
+    },
+    {
+      "id": "SUBOFF-NATIVE-FVM-FORCE-192k",
+      "quantity": "total_resistance_force",
+      "value": 86.262,
+      "unit": "N",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-openfoam-suboff/standalone.md",
+        "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+        "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+        "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+      },
+      "basis": "force",
+      "Re_L": 13218000,
+      "qualification": "CFD baseline only; independent C++ SST solver on autonomous O-grids; no independent physical-validation verdict",
+      "allowed_use": [
+        "baseline_only"
+      ],
+      "cell_count_label": "192k"
+    },
+    {
+      "id": "SUBOFF-CP19-CANDIDATE",
+      "quantity": "C_p",
+      "value": [
+        {
+          "x_L": 0.035,
+          "Cp_corrected": -0.14174
+        },
+        {
+          "x_L": 0.07,
+          "Cp_corrected": -0.09714
+        },
+        {
+          "x_L": 0.105,
+          "Cp_corrected": -0.08057
+        },
+        {
+          "x_L": 0.181,
+          "Cp_corrected": -0.12132
+        },
+        {
+          "x_L": 0.239,
+          "Cp_corrected": -0.06684
+        },
+        {
+          "x_L": 0.402,
+          "Cp_corrected": -0.03877
+        },
+        {
+          "x_L": 0.501,
+          "Cp_corrected": -0.03447
+        },
+        {
+          "x_L": 0.601,
+          "Cp_corrected": -0.04121
+        },
+        {
+          "x_L": 0.7,
+          "Cp_corrected": -0.06112
+        },
+        {
+          "x_L": 0.741,
+          "Cp_corrected": -0.11951
+        },
+        {
+          "x_L": 0.781,
+          "Cp_corrected": -0.24002
+        },
+        {
+          "x_L": 0.805,
+          "Cp_corrected": -0.22225
+        },
+        {
+          "x_L": 0.84,
+          "Cp_corrected": -0.06297
+        },
+        {
+          "x_L": 0.857,
+          "Cp_corrected": -0.01354
+        },
+        {
+          "x_L": 0.875,
+          "Cp_corrected": 0.07866
+        },
+        {
+          "x_L": 0.904,
+          "Cp_corrected": 0.15458
+        },
+        {
+          "x_L": 0.927,
+          "Cp_corrected": 0.17862
+        },
+        {
+          "x_L": 0.956,
+          "Cp_corrected": 0.17574
+        },
+        {
+          "x_L": 0.978,
+          "Cp_corrected": 0.13043
+        }
+      ],
+      "unit": "1",
+      "source": {
+        "primary": {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        "qualification_audit": {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-suboff-reference/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+          "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+        }
+      },
+      "basis": "pressure_coefficient",
+      "Re_L": 12000000,
+      "qualification": "secondary_candidate_with_known_correction_discrepancies; primary full table not verified; 19 upper-meridian taps exclude nose and are not an entire-surface norm; covariance unknown",
+      "allowed_use": [
+        "report_only"
+      ],
+      "tap_count": 19,
+      "trip_x_over_D": 0.425,
+      "required_reporting_metrics": [
+        "relative_L2_norm",
+        "rmse",
+        "max_abs"
+      ]
+    },
+    {
+      "id": "SUBOFF-CP19-CANDIDATE-NORM",
+      "quantity": "candidate_Cp_L2_norm",
+      "value": 0.546488,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-suboff-reference/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+        "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+      },
+      "basis": "pressure_coefficient",
+      "Re_L": 12000000,
+      "qualification": "norm of the candidate corrected tap vector; not an experimental uncertainty",
+      "allowed_use": [
+        "report_only"
+      ]
+    },
+    {
+      "id": "SUBOFF-CP19-UNCERTAINTY-BOUND",
+      "quantity": "relative_L2_uncertainty_bound",
+      "value": 0.119643,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-suboff-reference/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+        "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+      },
+      "basis": "pressure_coefficient",
+      "Re_L": 12000000,
+      "qualification": "11.9643% bound from absolute Cp uncertainty 0.015 divided by candidate norm 0.546488; covariance unknown; not a validated confidence interval",
+      "allowed_use": [
+        "report_only"
+      ]
+    },
+    {
+      "id": "SUBOFF-CP19-ABS-UNCERTAINTY95",
+      "quantity": "absolute_Cp_uncertainty_95",
+      "value": 0.015,
+      "unit": "1",
+      "source": {
+        "kind": "repository_transcription",
+        "repository": "TensorFVM",
+        "path": "docs/verification-suboff-reference/README.md",
+        "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+        "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+        "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+      },
+      "basis": "pressure_coefficient",
+      "Re_L": 12000000,
+      "qualification": "secondary citation to P.B. Bull 1997; covariance unknown; must be reported as an absolute Cp uncertainty, not a relative percent",
+      "allowed_use": [
+        "report_only"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "scenario": "suboff",
+  "status": "preregistered",
+  "preregistered_at": "2026-12-30",
+  "immutability": "Thresholds and comparators are frozen. Any change requires a new version and a documented reason before new results are inspected; thresholds must never be relaxed to pass.",
+  "model_family_policy": {
+    "binding": "Opaque task-system binding; actual model-family identifiers are intentionally absent from this repository.",
+    "rule": "verification_model_family must differ from dev_model_family for every target.",
+    "placeholders": {
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER"
+    }
+  },
+  "targets": [
+    {
+      "id": "SUBOFF-RES-LBM-ANCHOR",
+      "kind": "gate",
+      "metric": "relative_absolute_error",
+      "comparator": "<=",
+      "threshold": 0.05,
+      "unit": "fraction",
+      "condition": {
+        "solver": "TensorLBM",
+        "geometry": "SUBOFF bare hull AFF-1",
+        "L_m": 4.356,
+        "Re_L": 11647000,
+        "speed_mps": 3.04550848,
+        "quantity": "C_T",
+        "normalization": "wetted_surface",
+        "S_m2": 5.991554684,
+        "stationarity_required": true
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Frozen 5% engineering gate: experimental uncertainty is unquantified; the OpenFOAM band is +1.41% to +2.06% and the native FVM band is -1.30% to +0.73%, so 5% is achievable but not trivial. A 3% band is reporting-only, not a relaxed gate.",
+      "reporting_band": 0.03,
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-RES-FVM-NATIVE-ANCHOR",
+      "kind": "gate",
+      "metric": "relative_absolute_error",
+      "comparator": "<=",
+      "threshold": 0.05,
+      "unit": "fraction",
+      "condition": {
+        "solver": "TensorFVM-native",
+        "geometry": "SUBOFF bare hull AFF-1",
+        "L_m": 4.356,
+        "Re_L": 13218000,
+        "speed_mps": 3.046,
+        "quantity": "total_resistance_force",
+        "normalization": "force",
+        "stationarity_required": true
+      },
+      "reference": "SUBOFF-FVM-AFF1-FORCE-EXP",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Same 5% gate as the LBM anchor, applied to the independently specified FVM replication condition. Existing native forces are within 3% but lack an independent physical-validation verdict.",
+      "reporting_band": 0.03,
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-RES-OF12-ANCHOR",
+      "kind": "gate",
+      "metric": "relative_absolute_error",
+      "comparator": "<=",
+      "threshold": 0.05,
+      "unit": "fraction",
+      "condition": {
+        "solver": "OpenFOAM-Foundation-12",
+        "geometry": "SUBOFF bare hull AFF-1",
+        "L_m": 4.356,
+        "Re_L": 13218000,
+        "speed_mps": 3.046,
+        "quantity": "total_resistance_force",
+        "normalization": "force",
+        "stationarity_required": true
+      },
+      "reference": "SUBOFF-FVM-AFF1-FORCE-EXP",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Reference-band gate for the independent OpenFOAM family. The existing four-grid band is +1.41% to +2.06%; 5% preserves margin for unquantified experimental uncertainty while remaining below the platform 15% unacceptable-error ceiling.",
+      "reporting_band": 0.03,
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-CONV-GRID",
+      "kind": "gate",
+      "metric": "grid_convergence_bundle",
+      "comparator": "gci_or_monotonic",
+      "threshold": {
+        "levels_min": 3,
+        "refinement_ratio_min": 1.2,
+        "total_gci_fine_max": 0.01,
+        "total_monotonic_finest_adjacent_max": 0.005,
+        "pressure_gci_fine_max": 0.05,
+        "pressure_monotonic_finest_adjacent_max": 0.05,
+        "viscous_finest_adjacent_max": 0.02
+      },
+      "unit": "mixed",
+      "condition": {
+        "solvers": [
+          "TensorLBM",
+          "TensorFVM-native",
+          "OpenFOAM-Foundation-12"
+        ],
+        "geometry": "SUBOFF bare hull AFF-1",
+        "Re_L": "solver-specific frozen anchor",
+        "quantities": [
+          "total_drag",
+          "pressure_drag",
+          "viscous_drag"
+        ],
+        "requirement": "At least three systematically refined levels; total drag must satisfy GCI <=1% or a monotonic sequence with finest adjacent change <=0.5%; pressure and viscous components must also converge."
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Total-grid uncertainty is kept below the 1% statistical target. Pressure is allowed 5% because the current OpenFOAM medium-to-fine pressure change is 9.43%, so this threshold explicitly fails the present cancellation case; viscous 2% is near the observed 1.20% OpenFOAM change.",
+      "additional_references": [
+        "SUBOFF-FVM-AFF1-FORCE-EXP"
+      ],
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-CONV-STEP",
+      "kind": "gate",
+      "metric": "step_or_window_convergence_bundle",
+      "comparator": "all_constraints",
+      "threshold": {
+        "levels_min": 3,
+        "refinement_ratio_min": 1.5,
+        "finest_adjacent_total_change_max": 0.005,
+        "ci95_relative_max": 0.01
+      },
+      "unit": "mixed",
+      "condition": {
+        "solvers": [
+          "TensorLBM",
+          "TensorFVM-native"
+        ],
+        "geometry": "SUBOFF bare hull AFF-1",
+        "Re_L": "solver-specific frozen anchor",
+        "quantity": "total_drag",
+        "requirement": "Three time-step or sampling-window levels; for steady calculations the window refinement must include at least two warm-up flow-throughs and eight post-warm-up flow-through blocks."
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Finest adjacent change <=0.5% is half the main-gate reporting band and prevents step/window error from dominating the 5% acceptance gate; CI95 <=1% matches the frozen stationarity target.",
+      "additional_references": [
+        "SUBOFF-FVM-AFF1-FORCE-EXP"
+      ],
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-GENERALIZATION",
+      "kind": "gate",
+      "metric": "max_relative_absolute_error_across_speeds",
+      "comparator": "<=",
+      "threshold": 0.05,
+      "unit": "fraction",
+      "condition": {
+        "solvers": [
+          "TensorLBM",
+          "TensorFVM-native"
+        ],
+        "geometry": "SUBOFF bare hull AFF-1",
+        "speed_knots": [
+          5.92,
+          15.0,
+          25.0
+        ],
+        "quantity": "total_resistance_force",
+        "requirement": "Each speed uses its own experimental force and reported Re; no cross-Re subtraction or pooled coefficient."
+      },
+      "reference": "SUBOFF-FORCE-5.92KN",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Three predeclared low/mid/high speeds span the six-point table without selecting points after results. The same 5% gate is applied independently at each speed.",
+      "additional_references": [
+        "SUBOFF-FORCE-15.00KN",
+        "SUBOFF-FORCE-25.00KN"
+      ],
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-CP19-REPORT",
+      "kind": "reporting",
+      "metric": "significant_digits",
+      "comparator": ">=",
+      "threshold": 6,
+      "unit": "significant_digits",
+      "condition": {
+        "solvers": [
+          "TensorLBM",
+          "TensorFVM-native"
+        ],
+        "geometry": "SUBOFF bare hull AFF-1",
+        "Re_L": 12000000,
+        "trip_x_over_D": 0.425,
+        "tap_count": 19,
+        "required_metrics": [
+          "relative_L2_norm",
+          "rmse",
+          "max_abs"
+        ],
+        "requirement": "Report all 19 candidate-tap deviations and the deviation norm; do not issue an accuracy PASS/FAIL before reference uncertainty and covariance are established."
+      },
+      "reference": "SUBOFF-CP19-CANDIDATE",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Report-only item: the candidate table has known correction discrepancies and an 11.9643% norm uncertainty bound with unknown covariance; a <3% accuracy gate would be unsupported.",
+      "additional_references": [
+        "SUBOFF-CP19-UNCERTAINTY-BOUND",
+        "SUBOFF-CP19-ABS-UNCERTAINTY95"
+      ],
+      "pass_fail": false,
+      "accuracy_gate_permitted": false
+    },
+    {
+      "id": "SUBOFF-STAT-STATIONARITY",
+      "kind": "gate",
+      "metric": "stationarity_bundle",
+      "comparator": "all_constraints",
+      "threshold": {
+        "warmup_flow_through_min": 2,
+        "sample_fraction_min": 0.2,
+        "split_half_relative_difference_max": 0.02,
+        "trend_slope_times_window_max": 0.01,
+        "ci95_relative_max": 0.01,
+        "blocks_min": 8
+      },
+      "unit": "mixed",
+      "condition": {
+        "solvers": [
+          "TensorLBM",
+          "TensorFVM-native"
+        ],
+        "geometry": "SUBOFF bare hull AFF-1",
+        "Re_L": "solver-specific frozen anchor",
+        "quantity": "total_drag",
+        "requirement": "Use flow-through blocks, not arbitrary equal-length blocks; report warm-up, sampled steps, block count and raw time series."
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Frozen stationarity rule: >=2 flow-through warm-up, >=20% of steps sampled, split-half <=2%, trend <=1%, CI95 <=1%, >=8 post-warm-up flow-through blocks.",
+      "additional_references": [
+        "SUBOFF-FVM-AFF1-FORCE-EXP"
+      ],
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-CONV-RESIDUAL",
+      "kind": "gate",
+      "metric": "residual_bundle",
+      "comparator": "all_constraints",
+      "threshold": {
+        "initial_residual_max": 1e-05,
+        "local_continuity_max": 1e-07,
+        "global_continuity_abs_max": 1e-09,
+        "nonfinite_count": 0
+      },
+      "unit": "mixed",
+      "condition": {
+        "solver": "OpenFOAM-Foundation-12",
+        "geometry": "SUBOFF bare hull AFF-1",
+        "Re_L": 13218000,
+        "fields": [
+          "Ux",
+          "Uy",
+          "Uz",
+          "p",
+          "k",
+          "omega"
+        ],
+        "requirement": "Use the first pressure-solve initial residual per outer iteration; report the final 20 iterations and local/global continuity."
+      },
+      "reference": "SUBOFF-FVM-AFF1-FORCE-EXP",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Thresholds are transcribed from the existing OpenFOAM four-grid convergence protocol and are not relaxed for this card.",
+      "pass_fail": true
+    },
+    {
+      "id": "SUBOFF-REPORT-SIGNIFICANT",
+      "kind": "reporting",
+      "metric": "significant_digits",
+      "comparator": ">=",
+      "threshold": 6,
+      "unit": "significant_digits",
+      "condition": {
+        "scope": "all reported scalar and vector results",
+        "requirement": "Report at least six significant digits, raw-data location, configuration identity and reference qualification."
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Six significant digits preserve auditability without implying that all digits are physically accurate; uncertainty and qualification remain separate fields.",
+      "pass_fail": false
+    },
+    {
+      "id": "SUBOFF-EVIDENCE-INDEPENDENCE",
+      "kind": "gate",
+      "metric": "independent_verdict_present",
+      "comparator": "==",
+      "threshold": 1,
+      "unit": "count",
+      "condition": {
+        "scope": "every pass_fail target",
+        "requirement": "A verifier from a different model family must issue PASS, FAIL or INCONCLUSIVE from raw artifacts; development self-evaluation is not acceptance."
+      },
+      "reference": "SUBOFF-AFF1-CT-EXP-RE1.1647E7",
+      "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+      "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+      "basis": "Enforces the charter independence boundary and prevents development agents from self-certifying maturity.",
+      "pass_fail": true
+    }
+  ]
+}

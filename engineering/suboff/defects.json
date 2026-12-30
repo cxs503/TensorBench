@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "scenario": "suboff",
+  "ordering": "Descending impact on the pre-registered main-anchor resistance and convergence targets.",
+  "status_values": [
+    "open",
+    "diagnosed",
+    "fixed-pending-verification",
+    "closed"
+  ],
+  "defects": [
+    {
+      "id": "SUBOFF-D01",
+      "title": "No qualified stationary LBM main-anchor resistance result",
+      "impact": "SUBOFF-RES-LBM-ANCHOR: nearest archived C_T=0.087989930 versus 0.003142, relative deviation +2700.384%; CI95=32.600%; not stationary.",
+      "target_ids": [
+        "SUBOFF-RES-LBM-ANCHOR",
+        "SUBOFF-STAT-STATIONARITY"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_analysis.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHSP0_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "fb3e8837bf3a16eec8b761cefa2a459082864e8f2c203a66c27fcc0d145fe787"
+        }
+      ],
+      "status": "open",
+      "notes": [
+        "Excluded route: the challenge-predicted SP0 inventory defect was REFUTED; the inventory is correct, but the qualified-config gap remains."
+      ]
+    },
+    {
+      "id": "SUBOFF-D02",
+      "title": "LBM grid-convergence evidence absent; prior cell-budget route excluded",
+      "impact": "SUBOFF-CONV-GRID: no valid C_T(depth) ladder; the eight-level about-1e7-cell claim is falsified, and L=120 depth 8 requires 454,719,741,504 allocated cells.",
+      "target_ids": [
+        "SUBOFF-CONV-GRID",
+        "SUBOFF-RES-LBM-ANCHOR"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_results.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "157b228ea19d2007df617968f247525171f1a4b0193cd7a6f64778a7f31f90d3"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_cell_budget.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "40786c3331f436019febcb459f1ffe6aad53decf69e7434dcc623a83a7f32685"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHH1_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "0ad5b8f1eb3748b604579d7a537e890895a2e907175c20e7c9edf2a520be52d1"
+        }
+      ],
+      "status": "open",
+      "notes": [
+        "Excluded route: eight total refinement levels at about 1e7 cells was REFUTED under cumulative, finest-only and physical counting; do not repeat it."
+      ]
+    },
+    {
+      "id": "SUBOFF-D03",
+      "title": "Statistical convergence not demonstrated and long runs blocked",
+      "impact": "SUBOFF-STAT-STATIONARITY: existing 1200-step runs have CI95 from 30.51% to 143.47%; no protocol-compliant long-run result is available.",
+      "target_ids": [
+        "SUBOFF-STAT-STATIONARITY",
+        "SUBOFF-CONV-STEP"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a6b851a721f10c25aaed4c0902f0010be4ebe27d3a1e55f953570cb19805ab85"
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "SUBOFF-D04",
+      "title": "Native FVM main-anchor result lacks independent physical verification",
+      "impact": "SUBOFF-RES-FVM-NATIVE-ANCHOR: forces 88.042 to 86.262 N correspond to +0.734% to -1.303% versus 87.40 N, but no independent verdict or mesh-family transfer proof exists.",
+      "target_ids": [
+        "SUBOFF-RES-FVM-NATIVE-ANCHOR",
+        "SUBOFF-EVIDENCE-INDEPENDENCE"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "SUBOFF-D05",
+      "title": "Pressure-drag component not converged; total-drag cancellation risk",
+      "impact": "SUBOFF-CONV-GRID: OpenFOAM medium-to-fine pressure Cd changes -9.4346% while viscous Cd changes +1.2018% and total Cd changes only -0.1251%; native fine-to-extra-fine pressure force changes -4.009% while total force changes -0.367%.",
+      "target_ids": [
+        "SUBOFF-CONV-GRID"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "status": "diagnosed"
+    },
+    {
+      "id": "SUBOFF-D06",
+      "title": "Cp19 reference not qualified and no Cp19 computation exists",
+      "impact": "SUBOFF-CP19-REPORT: candidate norm 0.546488, absolute Cp uncertainty 0.015 and relative-L2 bound 11.9643% with unknown covariance; no solver Cp19 run exists.",
+      "target_ids": [
+        "SUBOFF-CP19-REPORT"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-suboff-reference/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+          "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "SUBOFF-D07",
+      "title": "Cross-speed generalization absent",
+      "impact": "SUBOFF-GENERALIZATION: none of the three predeclared speed points has a complete independent acceptance bundle; evidence is concentrated at the main anchor.",
+      "target_ids": [
+        "SUBOFF-GENERALIZATION"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "src/tensorlbm/suboff_reference_data.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+          "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+          "note": "Imported by examples/suboff_experimental_resistance.py"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "SUBOFF-D08",
+      "title": "Wall-model and viscosity-floor coupling unresolved in LBM",
+      "impact": "SUBOFF-RES-LBM-ANCHOR: archived runs show an 18.6x total-C_T swing; the 19x comparison is not a statistical artifact, and the production ladder remains blocked.",
+      "target_ids": [
+        "SUBOFF-RES-LBM-ANCHOR",
+        "SUBOFF-STAT-STATIONARITY"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H2_archived_reanalysis.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "1db513fc77811ac3c29357c08a4877c132794dea1a4b5f41a1bbfc83702e8be7"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H2_wall_nu_floor.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "d35cce74a836f9cb74ec866ec0f69c28a65893d351209a72f7a02b346102a146"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHH2_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "3696a1ea3c188086aa0967007b29b7d890f97cf3a16a4d0ce4420fa5d7c18893"
+        }
+      ],
+      "status": "diagnosed",
+      "notes": [
+        "Excluded route: the 19x swing as a statistical artifact was REFUTED.",
+        "Excluded route: a 19x tangential-force effect was REFUTED; the recomputed tangential ratio is 1.8756x."
+      ]
+    },
+    {
+      "id": "SUBOFF-D09",
+      "title": "Operator and closure comparison not testable on the unstable setup",
+      "impact": "SUBOFF-RES-LBM-ANCHOR: no run reaches stationary C_T; divergence occurs before the two-flow-through warm-up and eight-block window, so the operator-spread hypothesis remains untested.",
+      "target_ids": [
+        "SUBOFF-RES-LBM-ANCHOR",
+        "SUBOFF-STAT-STATIONARITY"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H7_collision_closure.md",
+          "commit": "a316f10b28531238a65e76db16965710bd00ca8a",
+          "sha256": "73f441327133abf6d247d3e9e2031eef0a7c713aea57db48d92c29f6879cce53"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H7_collision_closure_results.json",
+          "commit": "a316f10b28531238a65e76db16965710bd00ca8a",
+          "sha256": "fc38f3ebc892fdb6b67f065239a79a5efe5f173b37e516ef9149e18d042904a5"
+        }
+      ],
+      "status": "open"
+    },
+    {
+      "id": "SUBOFF-D10",
+      "title": "Throughput budget cannot support protocol-compliant confirmation runs",
+      "impact": "SUBOFF-CONV-STEP: five flow-throughs at L=240 P=16 slow path require 41.0146 node-hours, while the protocol minimum is ten flow-throughs; the fast premise is grade C and the small-K speedup claim is not supported at both P values.",
+      "target_ids": [
+        "SUBOFF-CONV-STEP",
+        "SUBOFF-STAT-STATIONARITY"
+      ],
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H8_throughput_budget.md",
+          "commit": "c8cb9336abdc421f053528220ad4f1679d1d5380",
+          "sha256": "4cc11676988dba10fae1aa0131e00a54dde71998d5b6daa4dc7b1cd7ea10081e"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHH8_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "5f2f1aea772e65c9dac2d2a1cfc0f4c5ab885da816e63c8612a4c3244a75f876"
+        }
+      ],
+      "status": "diagnosed",
+      "notes": [
+        "Excluded route: five flow-throughs as a sufficient confirmation budget was REFUTED.",
+        "Excluded route: small-K delivering at least 5% speedup at both P values was REFUTED."
+      ]
+    }
+  ]
+}
