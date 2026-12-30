@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0",
+  "scenario": "suboff",
+  "ledger_role": "scenario-local maturity ledger for engineering/suboff",
+  "level_scale": {
+    "L0": "code runnable; no quantitative accuracy evidence",
+    "L1": "algorithm correct on analytical, conservation or order tests; quantitative engineering validation not independently accepted",
+    "L2": "scientific-computing credibility: standard benchmark with quantitative validation and independent review",
+    "L3": "engineering reproducibility: automated regression, uncertainty budget and cross-condition consistency",
+    "L4": "engineering robustness: boundary, failure-mode and operational envelope evidence",
+    "L5": "engineering acceptance: independent, reproducible closed loop with rollback and audit trail"
+  },
+  "policy": {
+    "unverified_level_ceiling": "L2",
+    "percentages": "Maturity is expressed only as L0-L5; no completion percentage is used.",
+    "status_values": [
+      "claimed",
+      "verified",
+      "regressed"
+    ]
+  },
+  "entries": [
+    {
+      "id": "SUBOFF-B01",
+      "solver": "TensorLBM",
+      "capability": "AFF-1 total resistance",
+      "condition": "Re_L=1.1647e7; wetted-area C_T; main anchor",
+      "accuracy_target": "SUBOFF-RES-LBM-ANCHOR",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_analysis.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "b6fdaa167fe9c47e6dd3a8ce70bf65da1c9170ed5359a09218fb6fb1dd3f7723"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHSP0_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "fb3e8837bf3a16eec8b761cefa2a459082864e8f2c203a66c27fcc0d145fe787"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "No configuration is both stationary and inside the pre-registered gate; nearest archived result is outside the gate."
+    },
+    {
+      "id": "SUBOFF-B02",
+      "solver": "TensorLBM",
+      "capability": "Statistical stationarity",
+      "condition": "Re_L=1.1647e7; main-anchor force time series",
+      "accuracy_target": "SUBOFF-STAT-STATIONARITY",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H6_statistical_convergence.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a6b851a721f10c25aaed4c0902f0010be4ebe27d3a1e55f953570cb19805ab85"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHSP0_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "fb3e8837bf3a16eec8b761cefa2a459082864e8f2c203a66c27fcc0d145fe787"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Existing short runs do not meet the stationarity bundle; protocol-compliant long runs are not available."
+    },
+    {
+      "id": "SUBOFF-B03",
+      "solver": "TensorLBM",
+      "capability": "Grid and step convergence",
+      "condition": "Re_L=1.1647e7; main anchor",
+      "accuracy_target": "SUBOFF-CONV-GRID",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_results.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "157b228ea19d2007df617968f247525171f1a4b0193cd7a6f64778a7f31f90d3"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/H1_cell_budget.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "40786c3331f436019febcb459f1ffe6aad53decf69e7434dcc623a83a7f32685"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/CHH1_claims.json",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "0ad5b8f1eb3748b604579d7a537e890895a2e907175c20e7c9edf2a520be52d1"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "No valid C_T resolution ladder; the prior eight-level cell-budget route is excluded."
+    },
+    {
+      "id": "SUBOFF-B04",
+      "solver": "TensorLBM",
+      "capability": "Cp 19-tap reporting",
+      "condition": "Re=1.2e7; trip x/D=0.425",
+      "accuracy_target": "SUBOFF-CP19-REPORT",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "examples/suboff_experimental_resistance.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "a949bbb8ddbbb782e2828c32e24da397959ffdf5747fe6318b2150cf1eaeaae5",
+          "literature": "Liu & Huang 1998; SUBOFF bare-hull resistance transcription"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "No Cp tap extraction or Cp19 run was found in the audited capability inventory."
+    },
+    {
+      "id": "SUBOFF-B05",
+      "solver": "TensorLBM",
+      "capability": "Cross-speed generalization",
+      "condition": "5.92, 15.00 and 25.00 kn",
+      "accuracy_target": "SUBOFF-GENERALIZATION",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "src/tensorlbm/suboff_reference_data.py",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "dc0c55111a34ce66ec43dbd29a01864011fdebd3ab36308df9bbaed5297fd314",
+          "literature": "Liu & Huang 1998 Table 14; six-speed bare-hull resistance table",
+          "note": "Imported by examples/suboff_experimental_resistance.py"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorLBM",
+          "path": "docs/suboff_accuracy/SP0_state_of_the_art.md",
+          "commit": "9d455549f7f53b682e8f4df5e2bea7c9006fa0d8",
+          "sha256": "09356d6bfdab47a8aa6ccfbc4b142ff64fd934008293980a4e17272d0908305a"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Only main-anchor and diagnostic evidence is available; no three-speed acceptance bundle exists."
+    },
+    {
+      "id": "SUBOFF-B06",
+      "solver": "TensorFVM-native",
+      "capability": "AFF-1 total resistance",
+      "condition": "Re_L=1.3218e7; force; main anchor",
+      "accuracy_target": "SUBOFF-RES-FVM-NATIVE-ANCHOR",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Numerical and cross-solver evidence exists, but no independent physical-validation verdict has been issued."
+    },
+    {
+      "id": "SUBOFF-B07",
+      "solver": "TensorFVM-native",
+      "capability": "Grid convergence",
+      "condition": "Re_L=1.3218e7; four autonomous O-grids",
+      "accuracy_target": "SUBOFF-CONV-GRID",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/standalone.md",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "0238fc5b46cce063578f20a7a22c1bd482fcc09284b391a4c413f2d37167fbb4",
+          "literature": "Independent C++ SST finite-volume solver, autonomous O-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Total force changes are small, but the finest pressure-drag change remains above the pre-registered component threshold."
+    },
+    {
+      "id": "SUBOFF-B08",
+      "solver": "OpenFOAM-Foundation-12",
+      "capability": "AFF-1 reference band",
+      "condition": "Re_L=1.3218e7; four-grid Cd band",
+      "accuracy_target": "SUBOFF-RES-OF12-ANCHOR",
+      "level": "L2",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Quantitative experimental comparison exists in an independent solver family; independent verification is still pending."
+    },
+    {
+      "id": "SUBOFF-B09",
+      "solver": "OpenFOAM-Foundation-12",
+      "capability": "Grid convergence",
+      "condition": "Re_L=1.3218e7; 382k to 1.38M cells",
+      "accuracy_target": "SUBOFF-CONV-GRID",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Total Cd is monotonic, but pressure drag is not converged under the pre-registered component criterion."
+    },
+    {
+      "id": "SUBOFF-B10",
+      "solver": "TensorFVM-native",
+      "capability": "Cp 19-tap reporting",
+      "condition": "Re=1.2e7; trip x/D=0.425",
+      "accuracy_target": "SUBOFF-CP19-REPORT",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-suboff-reference/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "d201219a91f8cd956be82d4c4d187a9ab02af9048b44ef6e75af9c44220f4cfa",
+          "literature": "Huang 1992 Table 1 candidate transcription audit; P.B. Bull 1997 uncertainty citation"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "Only a candidate reference table exists; no solver Cp19 result or qualified uncertainty model exists."
+    },
+    {
+      "id": "SUBOFF-B11",
+      "solver": "TensorFVM-native",
+      "capability": "Cross-speed generalization",
+      "condition": "5.92, 15.00 and 25.00 kn",
+      "accuracy_target": "SUBOFF-GENERALIZATION",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": [
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "benchmarks/suboff_aff1_validation.json",
+          "commit": "5510419edd1ed1f34614f67dc00c6537f143c6a7",
+          "sha256": "3f63d306faaf48abf405ee7d4f87407dfaea1b6953d3133556be648330b62ed1",
+          "literature": "Liu & Huang 1998 Table 14; Oxford replication parameters"
+        },
+        {
+          "kind": "repository_transcription",
+          "repository": "TensorFVM",
+          "path": "docs/verification-openfoam-suboff/grid-study/README.md",
+          "commit": "3d6a356d034d8309a8b7b97252614186273a27b6",
+          "sha256": "3717a9f7e78ef3f1835a246f37aa65e6c06159b0297cb74f63ae3ad18da06801",
+          "literature": "OpenFOAM Foundation 12 SUBOFF AFF-1 four-grid study"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "limitations": "No three-speed acceptance bundle exists; current evidence is concentrated at the main anchor."
+    }
+  ]
+}

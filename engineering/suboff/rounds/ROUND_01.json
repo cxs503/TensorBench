@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "round": "suboff-r1",
+  "scenario": "suboff",
+  "hypothesis": "Parallel LBM diagnostic lanes plus FVM and OpenFOAM reference bands can localize the SUBOFF AFF-1 resistance error without pre-judging pending lanes.",
+  "targets": [
+    "SUBOFF-RES-LBM-ANCHOR",
+    "SUBOFF-RES-FVM-NATIVE-ANCHOR",
+    "SUBOFF-RES-OF12-ANCHOR",
+    "SUBOFF-CONV-GRID",
+    "SUBOFF-CONV-STEP",
+    "SUBOFF-GENERALIZATION",
+    "SUBOFF-CP19-REPORT",
+    "SUBOFF-STAT-STATIONARITY",
+    "SUBOFF-CONV-RESIDUAL",
+    "SUBOFF-REPORT-SIGNIFICANT",
+    "SUBOFF-EVIDENCE-INDEPENDENCE"
+  ],
+  "dev_repos": [
+    "TensorLBM",
+    "TensorFVM"
+  ],
+  "compute_plan": {
+    "status": "in_progress",
+    "wave_a": [
+      "SP0",
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "H7",
+      "H8"
+    ],
+    "wave_b": [
+      "CH-SP0",
+      "CH-H1",
+      "CH-H2",
+      "CH-H8"
+    ],
+    "multisolver_six": [
+      "hub-table",
+      "OF12-sensitivity-matrix",
+      "production-mesh-reference-field",
+      "Cp19-four-transition-strategies",
+      "O-grid-459k-737k",
+      "LBM-reference-band-conversion"
+    ],
+    "pending_rule": "Pending lanes are recorded as pending; no result is predicted."
+  },
+  "verification": {
+    "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+    "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+    "blind_to_dev_self_evaluation": true,
+    "allowed_writes": [
+      "engineering/suboff/verdicts/",
+      "engineering/suboff/baseline.json",
+      "engineering/suboff/defects.json"
+    ],
+    "forbidden_writes": [
+      "engineering/suboff/acceptance.json",
+      "engineering/suboff/references.json",
+      "solver repositories",
+      "development tests"
+    ]
+  },
+  "stop_rule": "A lane closes only with raw artifacts plus an independent PASS, FAIL or INCONCLUSIVE verdict; pending or blocked lanes remain pending and cannot be counted as mature.",
+  "status": "in_progress",
+  "registered_at": "2026-12-30T00:00:00Z"
+}

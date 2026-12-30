@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "round": "suboff-r2",
+  "scenario": "suboff",
+  "hypothesis": "Two competing attributions for the top LBM defects can be distinguished by a controlled window-by-grid experiment: statistical-window error versus grid-discretization error.",
+  "targets": [
+    "SUBOFF-RES-LBM-ANCHOR",
+    "SUBOFF-CONV-GRID",
+    "SUBOFF-CONV-STEP",
+    "SUBOFF-STAT-STATIONARITY"
+  ],
+  "dev_repos": [
+    "TensorLBM"
+  ],
+  "hypotheses": [
+    {
+      "id": "SUBOFF-R2-H1",
+      "defect_ids": [
+        "SUBOFF-D01",
+        "SUBOFF-D03"
+      ],
+      "statement": "At fixed grid, extending the stationary sample from 10 to 20 flow-throughs will reduce CI95 to <=1% and the main-anchor C_T deviation to <=5%.",
+      "falsified_if": "CI95 remains >1% or the absolute relative deviation remains >5% after the 20-flow-through arm."
+    },
+    {
+      "id": "SUBOFF-R2-H2",
+      "defect_ids": [
+        "SUBOFF-D02"
+      ],
+      "statement": "A three-level L=120/180/240 ladder at a protocol-compliant 10-flow-through window will satisfy the pre-registered grid-convergence bundle and bring the main-anchor C_T deviation to <=5%.",
+      "falsified_if": "No GCI/monotonic path is obtained, a component fails its threshold, or the finest-grid deviation remains >5%."
+    }
+  ],
+  "compute_plan": {
+    "status": "planned",
+    "design": "2 window arms at fixed L=180 plus a three-grid ladder at fixed 10-flow-through window; interleave run order and retain raw time series.",
+    "core_hour_cap": 160,
+    "per_job_wall_hour_cap": 24,
+    "checkpoint_interval_hour_max": 2,
+    "budget_stop_fraction": 0.8,
+    "resource_rule": "Submit through the scheduler without naming a node; if admission is closed, record BLOCKED and do not substitute an unqualified run."
+  },
+  "verification": {
+    "dev_model_family": "DEV_FAMILY_PLACEHOLDER",
+    "verification_model_family": "VERIFY_FAMILY_PLACEHOLDER",
+    "blind_to_dev_self_evaluation": true,
+    "inputs": [
+      "raw artifacts",
+      "acceptance.json",
+      "references.json"
+    ],
+    "allowed_writes": [
+      "engineering/suboff/verdicts/",
+      "engineering/suboff/baseline.json",
+      "engineering/suboff/defects.json"
+    ],
+    "forbidden_writes": [
+      "engineering/suboff/acceptance.json",
+      "engineering/suboff/references.json",
+      "solver repositories",
+      "development tests"
+    ]
+  },
+  "stop_rule": "Stop an arm on non-finite state, stationarity failure after the predeclared window, or budget exhaustion. If two consecutive rounds show no improvement, the next diagnosis round must compare at least two attribution hypotheses; never relax a threshold.",
+  "status": "planned",
+  "registered_at": "2026-12-30T00:00:00Z"
+}
