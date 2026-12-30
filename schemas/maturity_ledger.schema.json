@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TensorBench Engineering Maturity Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "entries": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "sha256"],
+      "anyOf": [
+        {"required": ["path"]},
+        {"required": ["url"]}
+      ],
+      "properties": {
+        "repo": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
+        "description": {"type": "string"}
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "repo",
+        "solver",
+        "capability",
+        "condition",
+        "precision",
+        "scenario",
+        "level",
+        "evidence",
+        "status"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+        "repo": {"type": "string", "minLength": 1},
+        "solver": {"type": "string", "minLength": 1},
+        "capability": {"type": "string", "minLength": 1},
+        "condition": {"type": "string", "minLength": 1},
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["metric", "criterion"],
+          "properties": {
+            "metric": {"type": "string", "minLength": 1},
+            "criterion": {"type": "string", "minLength": 1},
+            "reference": {"type": "string"},
+            "deviation": {"type": "string"},
+            "qualification": {"type": "string"}
+          }
+        },
+        "scenario": {"type": ["string", "null"]},
+        "level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5"]},
+        "previous_level": {"enum": ["L0", "L1", "L2", "L3", "L4", "L5", null]},
+        "evidence": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/evidence"}
+        },
+        "verified_by": {"type": ["string", "null"]},
+        "verified_at": {"type": ["string", "null"], "format": "date-time"},
+        "status": {"enum": ["claimed", "verified"]},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"level": {"enum": ["L3", "L4", "L5"]}}},
+          "then": {"required": ["verified_by"]}
+        },
+        {
+          "if": {"properties": {"status": {"const": "verified"}}},
+          "then": {"required": ["verified_by", "verified_at"]}
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {"enum": ["L2", "L3", "L4", "L5"]}
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {"minItems": 1}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "level": {"enum": ["L0", "L1"]},
+              "evidence": {"maxItems": 0}
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {"const": "claimed"}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

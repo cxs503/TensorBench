@@ -1,0 +1,591 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-30T01:44:41.027720Z",
+  "entries": [
+    {
+      "id": "tensorlbm-cylinder-re20-drag",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM D2Q9 BGK",
+      "capability": "circular-cylinder drag coefficient",
+      "condition": "2D circular cylinder, Re=20, D=40 primary grid, half-way bounce-back, domain blockage D/H=1/12",
+      "precision": {
+        "metric": "Cd",
+        "criterion": "relative deviation <= 8%",
+        "reference": "Norberg (1993) Table 1 circular-cylinder Cd=2.05 at Re=20",
+        "deviation": "+8.87% at D=40; D=60 not completed",
+        "qualification": "Experimental reference for an unbounded cylinder; the registered finite-domain case has 8.33% blockage."
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-2D-CYL-RE20/case.json",
+          "sha256": "1e63687014f2c6faff2913a778e9a16d936a35906a58f925308566a01bbed474",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-2D-CYL-RE20/verdict.json",
+          "sha256": "c64fd076b1ea115eb505a4048847be17a713fe388b31f45145bc5d27c3d0b3e9",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The real run executes but the benchmark gate fails. Domain-blockage mismatch is recorded; this is not an L2 result."
+    },
+    {
+      "id": "tensorlbm-d2q9-acoustic-speed",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM D2Q9 BGK",
+      "capability": "linear acoustic phase speed",
+      "condition": "2D periodic D2Q9, tau=5, L=256, longest-wavelength plane wave, linear amplitude about 1e-4",
+      "precision": {
+        "metric": "c_phase",
+        "criterion": "relative deviation <= 1%",
+        "reference": "Exact lattice speed c_s=1/sqrt(3)=0.5773502692 cell/step",
+        "deviation": "+0.2047%",
+        "qualification": "Analytical lattice-BGK eigenvalue reference; finite-pulse diagnostics are explicitly excluded from the gate."
+      },
+      "scenario": null,
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/case.json",
+          "sha256": "19787125d13f39e32637902fd4184de47119ee50ff42a62c269ce8bb31ae89ee",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/verdict.json",
+          "sha256": "baaf58fa9be36174424b04eebbd3438d09cc927d8cbd078e888d966831fd0ce1",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-ACOUSTIC-SPEED-OF-SOUND/audit.json",
+          "sha256": "c208992f66660c7d911755203bd4e2337225cfc7ae202844c7e22e7b97662c5e",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The archived analytical comparison meets its registered tolerance. No independent engineering-scenario verdict is registered, so the entry remains claimed."
+    },
+    {
+      "id": "tensorlbm-cylinder-re8-added-mass",
+      "repo": "TensorLBM",
+      "solver": "TensorLBM D2Q9 BGK",
+      "capability": "oscillating-cylinder added-mass coefficient",
+      "condition": "2D circular cylinder R=8 in a doubly periodic 128x128 box, harmonic body force, KC=1, 5000 steps",
+      "precision": {
+        "metric": "C_a",
+        "criterion": "relative deviation <= 15%",
+        "reference": "Unbounded inviscid potential-flow C_a=1 (Lamb art. 92)",
+        "deviation": "+27.8% for the E2 half-way momentum estimate; +42.54% for the area variant",
+        "qualification": "Analytical unbounded potential-flow reference; the finite periodic box and force estimator are material confounders."
+      },
+      "scenario": null,
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/case.json",
+          "sha256": "b2956cbe88db2a1c45dd64fcabd6cc34835451d0242bd6d2192fafe3a7f21e38",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorLBM",
+          "path": "benchmarks/LBM-ADDED-MASS-PBOX-R8/verdict.json",
+          "sha256": "4d7d73d985a468465da053b9a83362346114a32e695ce50db851e28d3980ff3d",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The benchmark fails. The entry records the executed capability without promoting it to algorithm-correct or scientifically trustworthy."
+    },
+    {
+      "id": "tensorfvm-naca0012-viscous-drag",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM RANS with Spalart-Allmaras",
+      "capability": "NACA0012 lift and drag prediction",
+      "condition": "2D NACA0012, Re=6e6, alpha=10 deg, 128x64 stretched C-grid, SA model, y+=48-342",
+      "precision": {
+        "metric": "Cl and Cd",
+        "criterion": "relative deviation <= 5% after convergence",
+        "reference": "A2FD NACA0012 benchmark: Cl=1.08, Cd=0.0065",
+        "deviation": "No valid solution deviation; the run did not converge and its iterate errors are not physically meaningful",
+        "qualification": "Public 2D RANS benchmark; wall resolution and outer-iteration convergence were not achieved."
+      },
+      "scenario": "suboff",
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFVM",
+          "path": "benchmarks/FVM-NACA0012-VISC/case.json",
+          "sha256": "5f578217f3cc9a56cbc22e8bda28e028fe7dd7db314e31e65d17873fc8ddf251",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorFVM",
+          "path": "benchmarks/FVM-NACA0012-VISC/verdict.json",
+          "sha256": "1891f85fb506b24021c809415e8b51154fb4137e8c970b7f4adcaf36d990d8b1",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Honest failed baseline. The recorded gap is segregated-SIMPLE robustness on highly stretched high-Re grids, not a validated coefficient error."
+    },
+    {
+      "id": "tensorfvm-richtmyer-meshkov-growth",
+      "repo": "TensorFVM",
+      "solver": "TensorFVM compressible FVM",
+      "capability": "Richtmyer-Meshkov instability growth",
+      "condition": "Mach 1.5 shock accelerating an air/SF6 interface, 800x1 grid, second order, MC limiter, t_end=0.0005 s",
+      "precision": {
+        "metric": "post-shock amplitude and linear growth rate",
+        "criterion": "relative deviation <= 15%",
+        "reference": "Registered case reference: amplitude=0.0082, Atwood=0.685, growth rate=0.0015",
+        "deviation": "amplitude +607.43%; Atwood +14.02%; growth rate +1,793,355.44%",
+        "qualification": "Case-registered reference values; the failed run is retained as a defect baseline."
+      },
+      "scenario": null,
+      "level": "L0",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFVM",
+          "path": "benchmarks/FVM-RM-INSTABILITY/case.json",
+          "sha256": "909e572d0633ba4a41cc120c950c95c7ec3cee4acec4d8c4cb2fe63890d24659",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorFVM",
+          "path": "benchmarks/FVM-RM-INSTABILITY/verdict.json",
+          "sha256": "5b39f65d809f8067130b0dccd129ad4967f84eebdea0004da5b6a254cefae843",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The real computation fails the registered gate. No accuracy claim is made."
+    },
+    {
+      "id": "tensorfem-bar-transient-conduction",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM LINE2 transient heat",
+      "capability": "one-dimensional transient temperature",
+      "condition": "1 m bar, T(0,t)=100 K, T(L,t)=0, zero initial temperature, alpha=0.01 m2/s, probe x=0.5 m at t=10 s, 200 LINE2 elements",
+      "precision": {
+        "metric": "T_mid",
+        "criterion": "relative deviation <= 2%",
+        "reference": "Carslaw-Jaeger Fourier-series solution T=26.275627 K",
+        "deviation": "-0.0397%",
+        "qualification": "Analytical transient-conduction solution with matching boundary and initial conditions."
+      },
+      "scenario": null,
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-HEAT-TRANSIENT-1D/case.json",
+          "sha256": "89b9a9d9d926a5d2ffe008673ee65c09436e67a2a213b3b962d8a54283cd819d",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-HEAT-TRANSIENT-1D/verdict.json",
+          "sha256": "ed44d999d30b26f5051641e9d0197f2b4cb5a8fee031edb0d2fb2a343edac16f",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-HEAT-TRANSIENT-1D/audit.json",
+          "sha256": "7efd3f55cd656de34215d1c28e27265e6f0fad6698aa291220702b066826a0fc",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The archived analytical comparison meets its registered tolerance; no L3 engineering-scenario verdict is registered."
+    },
+    {
+      "id": "tensorfem-ice-plate-flexural-crack",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM plate flexure",
+      "capability": "first-crack load of a floating ice plate",
+      "condition": "Floating ice plate under transverse load, a=0.5l, 160 cells, centre moment per unit load mhat=0.137859",
+      "precision": {
+        "metric": "first-crack load P_f",
+        "criterion": "relative deviation <= 5%",
+        "reference": "Nevel/Westergaard closed form P_f=66458.9877 N",
+        "deviation": "+1.7679% at 160 cells; mesh ladder 20/40/80/160 retained",
+        "qualification": "Closed-form ice-plate flexure reference; this is not a full broken-ice or continuous-navigation scenario."
+      },
+      "scenario": "ice",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-ICE-PLATE-FLEXURAL/verdict.json",
+          "sha256": "d6d409e565f21d7936b22eb4f0f01b8f0a2f6981da95399261af1a72e6c6f790",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-ICE-PLATE-FLEXURAL/results.json",
+          "sha256": "cc16c3a75b86d2086c57e0e14b5ad3de3bd56fdce8a41237624697ac39657cf6",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-ICE-PLATE-FLEXURAL/audit.json",
+          "sha256": "9c2c9c3710ce0ae713e4a169c4fbe4ab56bf438cceab813acf5b1a22820f7615",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Analytical and mesh-sensitivity evidence supports L1 only; ice-structure interaction and independent scenario acceptance remain open."
+    },
+    {
+      "id": "tensorfem-clamped-plate-buckling",
+      "repo": "TensorFEM",
+      "solver": "TensorFEM BFS C1 Hermite plate",
+      "capability": "clamped square-plate buckling coefficient",
+      "condition": "1 m x 1 m clamped plate, h=0.01 m, E=210 GPa, nu=0.3, uniform uniaxial edge compression",
+      "precision": {
+        "metric": "k_buckling",
+        "criterion": "relative deviation <= 5%",
+        "reference": "Independent converged Rayleigh-Ritz k=10.0742; P_cr=1.912084e6 N/m",
+        "deviation": "+2.0383% for k and P_cr",
+        "qualification": "Independent numerical Rayleigh-Ritz reference validated on an analytical simply supported case; not a building code acceptance case."
+      },
+      "scenario": "building",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-PLATE-BUCKLE-CLAMPED/case.json",
+          "sha256": "a9ce7e98668c69f0a433c52b21ba8bb4f4ec6414b495526886e6ad851a2f9a2f",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-PLATE-BUCKLE-CLAMPED/verdict.json",
+          "sha256": "b654fad41504b372add9a38437d0d0d22da82710ed3baa5e33bbf2d653dc68cf",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorFEM",
+          "path": "benchmarks/FEM-PLATE-BUCKLE-CLAMPED/audit.json",
+          "sha256": "2e92c83e4a31fc6374eb72365d66d6774786d3526f3175c5a18d125b5d45a661",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The corrected reference and independent Ritz check are retained. Whole-building modeling and code checks are not evidenced."
+    },
+    {
+      "id": "tensorcad-bonjean-volume-conservation",
+      "repo": "TensorCAD",
+      "solver": "TensorCAD hydrostatics",
+      "capability": "Bonjean displacement integration",
+      "condition": "Parametric hull L=10 m, B=2 m, T=0.8 m; nx=11/21/41/81, nz=41; Simpson and surface-flux routes",
+      "precision": {
+        "metric": "displacement volume",
+        "criterion": "finest Simpson relative deviation <= 2%; trapezoid/flux identity at round-off",
+        "reference": "Analytic displacement 7.512698221 m3",
+        "deviation": "-0.1328% for Simpson at nx=81; trapezoid/flux identity 0 at nx=81",
+        "qualification": "Closed-form parametric-hull volume independently re-derived by quadrature."
+      },
+      "scenario": "suboff",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "path": "benchmarks/CAD-BONJEAN-CONSERVATION/case.json",
+          "sha256": "862952f50b1f6e33165215ba040b40f20f8e9ffef1812a3a8d518fb858396a7f",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorCAD",
+          "path": "benchmarks/CAD-BONJEAN-CONSERVATION/verdict.json",
+          "sha256": "02aeef787d2621e6c6498f8cb8010413f3105269c6606cdd82d23dd375360f5d",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorCAD",
+          "path": "benchmarks/CAD-BONJEAN-CONSERVATION/audit.json",
+          "sha256": "d2d7e97e07d89b994259109b76d4d227f70b35007244a54e57bab1e6809fb88f",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The archived analytical and conservation checks meet their registered tolerances. No full-hull engineering scenario has an independent verdict."
+    },
+    {
+      "id": "tensorcad-box-gz-all-regimes",
+      "repo": "TensorCAD",
+      "solver": "TensorCAD mesh GZ integrator",
+      "capability": "rectangular-barge righting-arm curve",
+      "condition": "Box B=2 m, T=0.8 m, D=2.4 m, KG=0.6 m; wall-sided, bilge-emerged, and bilge-and-deck-emerged regimes; 9 heel angles",
+      "precision": {
+        "metric": "GZ heel curve",
+        "criterion": "maximum relative deviation <= 2% excluding GZ(0)=0",
+        "reference": "Exact multi-regime rectangular-barge GZ curve",
+        "deviation": "0.0% at all scored heel angles",
+        "qualification": "Exact hydrostatic reference for the stated box geometry; not experimental or full-ship stability evidence."
+      },
+      "scenario": null,
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorCAD",
+          "path": "benchmarks/CAD-BOXGZ-ALLREGIMES/verdict.json",
+          "sha256": "c5ddcf19b9d2db6a669448b0f789b0a29c508ea60ffb66a5199ca49b7c82fcda",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorCAD",
+          "path": "benchmarks/CAD-BOXGZ-ALLREGIMES/audit.json",
+          "sha256": "f8ccb8a718e01f10b35bda8eb9ddfe369afcceaf80c7b1bf5cdd54835866e656",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The archived exact-geometry comparison meets its registered tolerance. Intact-stability criteria and damaged-stability engineering acceptance are outside this entry."
+    },
+    {
+      "id": "tensordem-hertz-contact-duration",
+      "repo": "TensorDEM",
+      "solver": "TensorDEM Hertz normal contact",
+      "capability": "elastic-sphere contact duration",
+      "condition": "Sphere R=5 mm, rho=2500 kg/m3, E=70 GPa, nu=0.23, impact v0=0.1 m/s; velocity-Verlet; dt scan N=500/1000/2000/4000",
+      "precision": {
+        "metric": "contact duration",
+        "criterion": "relative deviation <= 10%",
+        "reference": "Hertz/Johnson closed form T=4.756314606e-5 s",
+        "deviation": "+0.01274%; maximum-overlap relative deviation 9.29e-8%",
+        "qualification": "Closed-form Hertz contact mechanics; the original design-spec value was rejected as inconsistent with the closed form."
+      },
+      "scenario": null,
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-HERTZ-CONTACT-DURATION/case.json",
+          "sha256": "2c1b7948d0b0807a671e06516cee1f373df4f5827c7184acbf3eeca4f3a2a3df",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-HERTZ-CONTACT-DURATION/verdict.json",
+          "sha256": "aeb7cf50e9d560531502fb1858d977fed5e25406d25a2d9fee6c7837463ec49b",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-HERTZ-CONTACT-DURATION/audit.json",
+          "sha256": "f96760645dab05c456094a8da0683f39433eed75de0e1cf456d6b5b347f56b8b",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Analytical and time-step-sensitivity evidence supports L1. Granular-flow validation is a separate capability and condition."
+    },
+    {
+      "id": "tensordem-ice-floe-draft-invariance",
+      "repo": "TensorDEM",
+      "solver": "TensorDEM rigid-body floe hydrostatics",
+      "capability": "floating ice-floe submerged-volume fraction",
+      "condition": "Cube, vertical cylinder, and sphere; rho_ice=900 kg/m3, rho_water=1025 kg/m3; orientations 0/15/30/45 deg; damped 10 s settle",
+      "precision": {
+        "metric": "draft fraction",
+        "criterion": "relative deviation <= 5%; orientation spread <= 1%; settle residual < 1e-3",
+        "reference": "Archimedes fraction rho_ice/rho_water=0.878",
+        "deviation": "+0.00556% for the mean submerged-volume fraction",
+        "qualification": "Exact Archimedes invariant; depth-based draft is reported separately because it is shape-dependent."
+      },
+      "scenario": "ice",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-ICE-FLOE-DRAFT-INVARIANCE/case.json",
+          "sha256": "b3a0594188dfe64138db183e24bdf31c29074a215df1a678627480c7fcc2aca2",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-ICE-FLOE-DRAFT-INVARIANCE/verdict.json",
+          "sha256": "ec2841be24c09fb6369a0fa67a8cc404e58f45cb4a20741e235ffb12efeb2bd0",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorDEM",
+          "path": "benchmarks/CASE-DEM-ICE-FLOE-DRAFT-INVARIANCE/audit.json",
+          "sha256": "f73b3db2ae43ddba222404bf11f88b29c5e5429f00eea18bee402889d61f3b5d",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "Hydrostatic invariance passes. Ice fracture, ship-ice interaction, and continuous navigation are not demonstrated."
+    },
+    {
+      "id": "tensorbem-piston-wavemaker-transfer",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM linear wave maker",
+      "capability": "piston-wavemaker transfer function",
+      "condition": "Constant-depth flume, depth=1 m, kh=0.5, piston, 8 panels; Kochin far-field route with panel Gauss quadrature",
+      "precision": {
+        "metric": "H/S",
+        "criterion": "relative deviation <= 1%",
+        "reference": "Biesel-Havelock closed form H/S=0.4993383016",
+        "deviation": "relative deviation 3.89e-15 (machine precision)",
+        "qualification": "Closed-form wavemaker theory cross-checked by four independent routes in the archived verdict."
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/BEM-WAVE-FLUME/case.json",
+          "sha256": "def967540176388306e100022f21e00eb78df33c260bfa2eeada03577d62b423",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/BEM-WAVE-FLUME/verdict.json",
+          "sha256": "3bf6f3de900cf11c452a801ea560aea9ea36dfb76b07210a43f8a81f4c824d8d",
+          "kind": "verdict"
+        },
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/BEM-WAVE-FLUME/audit.json",
+          "sha256": "0cbf9d84df0b829d69c56f89687d0974f910d7a825bea74f50aee3a396c20682",
+          "kind": "verdict"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The archived analytical comparison meets its registered tolerance. This wave-generation capability is not a full-ship motion acceptance result."
+    },
+    {
+      "id": "tensorbem-wigley-zero-speed-heave-rao",
+      "repo": "TensorBEM",
+      "solver": "TensorBEM linear seakeeping",
+      "capability": "Wigley III zero-speed heave RAO",
+      "condition": "Wigley III model in head waves, zero speed, freshwater, 78 kg, coupled heave/pitch, 760 panels, lambda/L band 0.5-2.0",
+      "precision": {
+        "metric": "heave amplitude RMS/max and phase RMS/max",
+        "criterion": "amplitude RMS <= 0.10 and max <= 0.20; eligible phase RMS <= 15 deg and max <= 30 deg",
+        "reference": "Journee (1992) Table 10-III experimental zero-speed responses",
+        "deviation": "760-panel heave amplitude RMS=0.04321, max=0.10929; phase RMS=7.14 deg, max=18.17 deg",
+        "qualification": "Experimental table with archived source digest; no row-specific uncertainty interval is supplied."
+      },
+      "scenario": "seakeeping",
+      "level": "L2",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/README.md",
+          "sha256": "337be020f233c621ce5834f45fb354fabe20f6729379dc547c333084e45f3b27",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/scores.json",
+          "sha256": "5e25480580aa44605d37fe794c6766e80c0ed6ecb347c11a82703da58d9d1f4a",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/errors.csv",
+          "sha256": "2dc5c66116509df689379b361fea4311e7e5dcc9c106c1295b81918fc406502a",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorBEM",
+          "path": "benchmarks/journee_wigley3_zero_speed/table10.csv",
+          "sha256": "8f4abf6296cc77e58e3ce5c6d6263892e0d1014697f82884b3d40af087f70600",
+          "kind": "file"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The heave tuple meets the registered experimental-comparison limits. Pitch amplitude fails and is not covered by this L2 entry. No L3 independent verdict is registered."
+    },
+    {
+      "id": "tensorship-cat22-zero-speed-heave-rao",
+      "repo": "TensorShip",
+      "solver": "TensorShip with TensorBEM",
+      "capability": "22 m catamaran zero-speed heave RAO",
+      "condition": "22 m catamaran, zero speed, 6 s period, headings 90/135/180 deg, identical 960-panel mesh, mass and restoring from the original model",
+      "precision": {
+        "metric": "heave RAO percent gap",
+        "criterion": "report signed percent gap; no engineering acceptance threshold is declared",
+        "reference": "Capytaine 2.3.1 on the identical mesh",
+        "deviation": "worst absolute heading gap 0.233% at 960 panels",
+        "qualification": "Independent code-to-code comparison only; the case has no experimental or full-scale measurement."
+      },
+      "scenario": "seakeeping",
+      "level": "L1",
+      "previous_level": null,
+      "evidence": [
+        {
+          "repo": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/README.md",
+          "sha256": "f44c9519b385aa60a93a4f413a7b060fbdb64f8a3589b32f0433d75cc243eca3",
+          "kind": "file"
+        },
+        {
+          "repo": "TensorShip",
+          "path": "benchmarks/cases/cat22_wake/ship-tensorbem-capytaine-comparison.json",
+          "sha256": "77b55c1f12e59a4e03d7319200605307af3db191f755793b2f6d033594bd66e3",
+          "kind": "file"
+        }
+      ],
+      "verified_by": null,
+      "verified_at": null,
+      "status": "claimed",
+      "notes": "The same-mesh cross-check is useful numerical evidence but is not a qualified experimental benchmark, so it is not promoted to L2."
+    }
+  ]
+}

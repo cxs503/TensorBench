@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TensorBench Engineering Round Registration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "round",
+    "scenario",
+    "hypothesis",
+    "targets",
+    "dev_repos",
+    "compute_plan",
+    "verification",
+    "stop_rule",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "round": {"type": "integer", "minimum": 1},
+    "scenario": {"type": "string", "minLength": 1},
+    "hypothesis": {"type": "string", "minLength": 1},
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["metric", "comparator", "value", "condition", "acceptance_ref"],
+        "properties": {
+          "metric": {"type": "string", "minLength": 1},
+          "comparator": {"enum": ["<", "<=", ">", ">=", "=="]},
+          "value": {"type": "number"},
+          "condition": {"type": "string", "minLength": 1},
+          "acceptance_ref": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "dev_repos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "compute_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workload", "core_hours_limit"],
+      "properties": {
+        "workload": {"type": "string", "minLength": 1},
+        "core_hours_limit": {"type": "number", "exclusiveMinimum": 0},
+        "mesh_or_step_ladder": {"type": "array", "items": {"type": "string"}},
+        "resource_description": {"type": "string"}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_family", "blind", "standard_ref"],
+      "properties": {
+        "model_family": {"type": "string", "minLength": 1},
+        "blind": {"const": true},
+        "standard_ref": {"type": "string", "minLength": 1},
+        "reviewer": {"type": "string"}
+      }
+    },
+    "stop_rule": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": ["planned", "running", "verification", "closed", "failed", "inconclusive"]
+    },
+    "created_at": {"type": "string", "format": "date-time"},
+    "closed_at": {"type": ["string", "null"], "format": "date-time"},
+    "verified_at": {"type": ["string", "null"], "format": "date-time"},
+    "verdict": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", null]},
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "defect_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "ledger_entry_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "sha256"],
+      "anyOf": [
+        {"required": ["path"]},
+        {"required": ["url"]}
+      ],
+      "properties": {
+        "repo": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "kind": {"enum": ["file", "dataset", "ci", "verdict", "url"]},
+        "description": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "closed"}}},
+      "then": {
+        "required": ["closed_at", "verdict"],
+        "properties": {"evidence": {"minItems": 1}}
+      }
+    },
+    {
+      "if": {"properties": {"verdict": {"const": "PASS"}}},
+      "then": {
+        "properties": {"evidence": {"minItems": 1}}
+      }
+    }
+  ]
+}
