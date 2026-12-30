@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "ice",
+  "registered_at_utc": "2026-12-30T00:00:00Z",
+  "registered_by": "engineering-chief",
+  "baseline_note": "Maturity baseline by solver × capability × condition × precision. No entry is 'verified' at registration: no independent verification single exists for any ice capability in this scenario. Levels L0–L5 per CHARTER §2; status claimed|verified per PROTOCOL §3 (only a verification single may set verified).",
+  "entries": [
+    {
+      "solver": "TensorDEM",
+      "capability": "ice.resistance.dem_straight_ahead",
+      "condition": "level ice, full-scale (MT Uikku + ODEN, 12 points)",
+      "precision": "mean |err| vs measured = 10.1% (self-claimed); two thin-ice outliers -40.1% (UIK-05) and -39.6% (ODN-04)",
+      "level": "L2",
+      "status": "claimed",
+      "evidence": {
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "note": "self-reported WITHHELD->REAL upgrade; NOT an independent verification single"
+      },
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "solver": "TensorDEM",
+      "capability": "ice_anisotropy (fabric / yield surface)",
+      "condition": "columnar ice",
+      "precision": "sigma_parallel/sigma_perp = 3.5 (literature band 3-5); 45 deg continuum-vs-slip error 2.67% (<=10% gate)",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": {
+        "path": "MATURITY_EVIDENCE.md",
+        "sha256": "6d8e9b2eb1386431219ed7e01e8a3420f4586b0ae2f93b9016da0d88bb5be55a",
+        "note": "self-verified against literature band; no independent verification"
+      },
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "solver": "TensorIce",
+      "capability": "level-ice resistance (Lindqvist empirical)",
+      "condition": "level ice, 10 MT Uikku cases",
+      "precision": "calibration MAE 10.9% (pass <=15%); validation MAE 22.3% (FAIL >15%); test 401 outlier +79%",
+      "level": "L2",
+      "status": "claimed",
+      "evidence": {
+        "path": "runs/demo1_lindqvist/results.json",
+        "sha256": "a18d1431b66312f69a559b317ba1b572340d134d5821b1a856a7db015f54c6e4",
+        "note": "honest-FAIL recorded on validation set (TensorIce board P1)"
+      },
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "solver": "TensorFEM",
+      "capability": "ice-plate flexural (elastic-foundation, Kelvin anchor)",
+      "condition": "plate, radius/length = 0.3",
+      "precision": "centre-moment error vs Kelvin anchor: 40 cells -0.94%, 80 cells -0.068%, 120 cells -0.023%",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": {
+        "path": "benchmarks/artifacts/ice_plate_flexural_limit/evidence.json",
+        "sha256": "2e8cb2451b51f9687e3c5a9539fe193116e2b495c524f90311162419df529e50",
+        "note": "analytical anchor (closed-form); self-verified"
+      },
+      "verified_by": null,
+      "verified_at": null
+    },
+    {
+      "solver": "TensorLBM",
+      "capability": "FSI ice-fluid coupling (DEM<->LBM exchange)",
+      "condition": "dry / intact control, 0.15 s",
+      "precision": "peak tool force 6.82 N (dry) vs 13.73 N (intact); broken bonds 29 vs 0; fragment count 12 vs 1",
+      "level": "L1",
+      "status": "claimed",
+      "evidence": {
+        "path": "docs/assets/ice-coupling/dry.json",
+        "sha256": "344b53d97245e0db1686c6b02773eff410c80de3d36c0843c95bbe4241a6f243",
+        "note": "control-run evidence only; no full-window (>=60 s / >=10 cycles) coupled run"
+      },
+      "verified_by": null,
+      "verified_at": null
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-MORPHOLOGY",
+      "capability": "ice failure morphology (broken length / fracture angle / accumulation)",
+      "condition": "level ice",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": null,
+      "note": "no solver has a verified morphology capability; no qualified reference in-repo (acceptance M1/M2 pending-reference)"
+    },
+    {
+      "id": "GAP-FSI-FULLWINDOW",
+      "capability": "FSI coupling full-window stability",
+      "condition": "coupled run >= 60 s / >= 10 cycles",
+      "level": "L0",
+      "status": "claimed",
+      "evidence": null,
+      "note": "existing evidence is a 0.15 s control run; conservation/Courant gates (C1/C2) not yet demonstrated"
+    }
+  ]
+}

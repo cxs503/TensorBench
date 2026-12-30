@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "ice",
+  "registered_at_utc": "2026-12-30T00:00:00Z",
+  "registered_by": "engineering-chief",
+  "defects_note": "Defects are ranked by impact on acceptance target (b) = continuous icebreaking resistance (R1/R2). Status per PROTOCOL §3: open|diagnosed|fixed-pending-verification|closed — only a verification single may set fixed-pending-verification to closed.",
+  "defects": [
+    {
+      "id": "D1",
+      "title": "Thin-ice / low-speed regime under-prediction (elastic buckling not modelled)",
+      "impact": {
+        "target": "R1",
+        "magnitude": "2 of 12 full-scale cases exceed the 40% per-case cap: UIK-05 (h=0.6 m, V=2 m/s) -40.1%, ODN-04 (h=0.5 m, V=2 m/s) -39.6%; both are the thin-ice corner",
+        "severity": "high"
+      },
+      "evidence": {
+        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "detail": "three-way comparison UIK-05/ODN-04: R_DEM 143.9/84.6 kN vs R_measured 240/140 kN; the source paper (Hu & Zhou 2016) notes thin-ice/low-speed may involve elastic buckling rather than the assumed bending failure"
+      },
+      "status": "open",
+      "hypothesis": "The DEM bond-failure model assumes bending-failure-only; adding a buckling-aware failure criterion should recover the thin-ice corner without disturbing the thick-ice agreement (see ROUND_01 H1)"
+    },
+    {
+      "id": "D2",
+      "title": "No independent verification of the DEM resistance claim",
+      "impact": {
+        "target": "R1",
+        "magnitude": "the L2 (claimed) status of ice.resistance.dem_straight_ahead rests on a self-reported WITHHELD->REAL upgrade; no verification single from a different model family exists — the claim cannot be accepted as verified",
+        "severity": "high"
+      },
+      "evidence": {
+        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "detail": "self-claimed status upgrade; verified_by = null in baseline.json"
+      },
+      "status": "open",
+      "hypothesis": "An independent verification (analytical plate + empirical Lindqvist family, blind to the DEM run) will either confirm or refute the L2 claim"
+    },
+    {
+      "id": "D3",
+      "title": "TensorIce Lindqvist empirical path fails validation set (MAE 22.3% > 15%)",
+      "impact": {
+        "target": "R1",
+        "magnitude": "validation-set MAE 22.3% exceeds the 15% line; test 401 (h=0.63 m, sigma_c=4040 kPa) is a +79% outlier — the empirical path cannot serve as a reliable L2 cross-check for the thin/high-strength corner",
+        "severity": "medium"
+      },
+      "evidence": {
+        "path": "TensorIce/runs/demo1_lindqvist/results.json",
+        "sha256": "a18d1431b66312f69a559b317ba1b572340d134d5821b1a856a7db015f54c6e4",
+        "detail": "honest-FAIL recorded on validation set (TensorIce board P1); calibration MAE 10.9% vs validation MAE 22.3%"
+      },
+      "status": "open",
+      "hypothesis": "The empirical formula's coefficient set is over-fit to the calibration sheets; re-scoping the calibration/validation split or adding a strength-regime term should close the validation gap"
+    },
+    {
+      "id": "D4",
+      "title": "No qualified reference for failure morphology (broken length / fracture angle)",
+      "impact": {
+        "target": "M1",
+        "magnitude": "the scenario's morphology targets (T3/T4) cannot be gated at all — no experimental fragment-size or crack-angle reference exists in-repo; the gates are PENDING and the first Round-1 item is reference establishment",
+        "severity": "high"
+      },
+      "evidence": {
+        "path": "engineering/ice/acceptance.json",
+        "sha256": "7f25870529b29aa90df022d4ddfab765049cd1e3d1089cfcbfea7be6f6743257",
+        "detail": "M1/M2 declared 'none (gap declared)' — no qualified reference in-repo"
+      },
+      "status": "open",
+      "hypothesis": "A published model-test fragment-size statistic (or in-repo imagery) can be transcribed into a qualified reference with stated uncertainty"
+    },
+    {
+      "id": "D5",
+      "title": "FSI coupling demonstrated only on 0.15 s control runs, not full-window",
+      "impact": {
+        "target": "C1",
+        "magnitude": "the coupling-stability gates cannot be assessed: existing evidence (dry/intact control) is a 0.15 s, 300-step run; no full-window (>= 60 s / >= 10 cycles) coupled run with conservation audit exists",
+        "severity": "medium"
+      },
+      "evidence": {
+        "path": "TensorLBM/docs/assets/ice-coupling/dry.json",
+        "sha256": "344b53d97245e0db1686c6b02773eff410c80de3d36c0843c95bbe4241a6f243",
+        "detail": "duration_s = 0.15, steps = 300, dem_substeps = 1 — control-run scale only"
+      },
+      "status": "open",
+      "hypothesis": "A full-window coupled run will either pass the conservation gates or expose a coupling-instability defect (mass/momentum drift or NaN)"
+    },
+    {
+      "id": "D6",
+      "title": "No convergence study (time-step / particle resolution) for continuous navigation",
+      "impact": {
+        "target": "A2",
+        "magnitude": "the A2 gate (mean resistance change < 5% on time-step halving / resolution doubling) has never been run for the continuous-navigation configuration; without it, the R1 agreement could be a discretisation artefact",
+        "severity": "medium"
+      },
+      "evidence": {
+        "path": "TensorDEM/benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "detail": "no convergence section in the self-claimed study; the MT Uikku validation protocol explicitly requires 'repeat the baseline at two finer time steps and at least two particle resolutions'"
+      },
+      "status": "open",
+      "hypothesis": "The current particle spacing is converged for the mean resistance (change < 5% on refinement); if not, the R1 gate is not yet meaningful"
+    }
+  ]
+}

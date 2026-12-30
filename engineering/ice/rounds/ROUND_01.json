@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "round": "ice-r1",
+  "scenario": "ice",
+  "registered_at_utc": "2026-12-30T00:00:00Z",
+  "registered_by": "engineering-chief",
+  "task_key_family": "eng-ice-r1-<plan|dev|run|verify|diag>",
+  "dev_repos": [
+    "TensorDEM",
+    "TensorIce",
+    "TensorLBM",
+    "TensorFEM"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "The two thin-ice/low-speed outliers (UIK-05 -40.1%, ODN-04 -39.6%, both h <= 0.6 m, V = 2 m/s) are caused by the DEM bond-failure model assuming bending-failure-only; the thin-ice corner may involve elastic buckling instead.",
+      "falsifiable_prediction": "Adding a buckling-aware failure criterion recovers the thin-ice corner: per-case signed error for UIK-05/ODN-04 improves by >= 10 percentage points (to |err| < 40%), and the thick-ice cases (h >= 0.8 m) do not regress by more than 5 percentage points (per-case |err| stays < 25%).",
+      "if_falsified": "The outliers are not a failure-mode defect but a reference/geometry/scale-conversion error -> re-attributed to experiment-reference or geometry.",
+      "discriminating_experiment": "E1",
+      "targets": [
+        "R1",
+        "GEN1"
+      ]
+    },
+    {
+      "id": "H2",
+      "statement": "The current particle spacing and time step are converged for the continuous-navigation mean resistance.",
+      "falsifiable_prediction": "On test 302 (h = 1.04 m, sigma_f = 669 kPa, V = 0.5 m/s), two finer time steps and two particle resolutions all give |Delta_R_mean| < 5% vs the baseline (acceptance A2).",
+      "if_falsified": "The R1 agreement (10.1% self-claimed) is a discretisation artefact; R1 is declared not-yet-meaningful and the round is INCONCLUSIVE until the discretisation is resolved.",
+      "discriminating_experiment": "E2",
+      "targets": [
+        "A2"
+      ]
+    },
+    {
+      "id": "H3",
+      "statement": "The TensorDEM ice.resistance.dem_straight_ahead L2 (claimed) status is not an artefact of self-reporting.",
+      "falsifiable_prediction": "An independent verification (analytical plate + empirical formula family, blind to the DEM run) predicts the 10 MT Uikku level-ice cases with MAPE <= 25% (acceptance R1), and the DEM prediction lies inside the independent family's uncertainty band.",
+      "if_falsified": "The L2 claim is refuted -> downgraded to L1; the next round is a diagnosis round (not a re-run).",
+      "discriminating_experiment": "E3",
+      "targets": [
+        "A1",
+        "R1"
+      ]
+    },
+    {
+      "id": "H4",
+      "statement": "A full-window (>= 60 s / >= 10 breaking cycles) coupled DEM-LBM run conserves mass and momentum with no NaN.",
+      "falsifiable_prediction": "The full-window run passes both conservation gates: relative mass residual <= 1e-3, relative momentum residual <= 1e-2, NaN count = 0 over 100% of steps (acceptance C1), with CFL <= 0.5 and DEM dt <= 0.1 x contact duration (acceptance C2).",
+      "if_falsified": "The coupling is unstable (mass/momentum drift or NaN) -> defect D5 confirmed, diagnosis category coupling.",
+      "discriminating_experiment": "E4",
+      "targets": [
+        "C1",
+        "C2"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "name": "10-case DEM resistance sweep + thin-ice re-run with buckling-aware criterion",
+      "discriminates": "H1 (buckling) vs reference/geometry error",
+      "targets": [
+        "R1",
+        "GEN1"
+      ],
+      "job_scale": "128 cores, ~2 h/run",
+      "est_core_hours": 2560,
+      "artifact": "per-case signed error table, kN"
+    },
+    {
+      "id": "E2",
+      "name": "Convergence sweep on test 302: 2 finer time steps x 2 particle resolutions",
+      "discriminates": "H2 (converged) vs discretisation artefact",
+      "targets": [
+        "A2"
+      ],
+      "job_scale": "128 cores, ~2 h/run",
+      "est_core_hours": 1024,
+      "artifact": "convergence table (separate from experimental error)"
+    },
+    {
+      "id": "E3",
+      "name": "Independent verification: analytical plate (Kelvin anchor) + Lindqvist/Riska/Jeong/Keinonen family, blind to DEM",
+      "discriminates": "H3 (L2 claim valid) vs self-claim",
+      "targets": [
+        "A1",
+        "R1"
+      ],
+      "job_scale": "8 cores, <= 1 h",
+      "est_core_hours": 64,
+      "artifact": "verification single verdicts/r1_*.md"
+    },
+    {
+      "id": "E4",
+      "name": "Full-window coupled DEM-LBM run (>= 60 s / >= 10 cycles) with conservation audit",
+      "discriminates": "H4 (stable) vs coupling instability",
+      "targets": [
+        "C1",
+        "C2"
+      ],
+      "job_scale": "128 cores, ~8 h",
+      "est_core_hours": 1024,
+      "artifact": "conservation audit + run record"
+    }
+  ],
+  "compute_plan": {
+    "total_est_core_hours": 5000,
+    "hard_cap_core_hours": 5000,
+    "note": "All heavy computation submitted to the cluster queue (no node pinning; scheduler dispatch, queue-wait is normal). No mock / shrunken runs; every experiment archives its run record and, on failure, its status:failed artifact.",
+    "stop_rule_on_budget": "If the 5000 core-hour cap is reached without closing a gate, the round stops and the engineering chief re-plans."
+  },
+  "verification": {
+    "development_model_family": "discrete-element / particle (bonded DEM, particle-fluid exchange)",
+    "development_repos": [
+      "TensorDEM",
+      "TensorLBM"
+    ],
+    "verification_model_family": "analytical + empirical (elastic-foundation plate / Kelvin anchor; Lindqvist-Riska-Jeong-Keinonen formula family; experimental MT Uikku table)",
+    "verification_repos": [
+      "TensorFEM",
+      "TensorIce",
+      "TensorBench"
+    ],
+    "blind_review_rule": "Verification single receives only the pre-registered acceptance.json, the qualified reference data, and the DEM run artifacts - blind to the developer's self-assessment and the developer's test suite.",
+    "independence_check": "A verification run that reuses the developer's DEM model is not independent and is rejected at the gate."
+  },
+  "stop_rules": [
+    "Two-round no-improvement: if R1 MAPE does not improve across two consecutive rounds, the next round is a diagnosis round comparing >= 2 competing attribution hypotheses.",
+    "Verification FAIL: if E3 returns FAIL, the L2 (claimed) entry is downgraded to L1 and the next round is a diagnosis round - not a re-run of the same model.",
+    "Convergence FAIL: if E2 shows |Delta_R_mean| >= 5% on refinement, R1 is declared not-yet-meaningful and the round is INCONCLUSIVE until the discretisation is resolved.",
+    "Budget exhaustion: 5000 core-hour cap -> stop and re-plan.",
+    "Reference-gap: if no qualified morphology reference can be established in Round 1, M1/M2 remain pre-registered-pending-reference and are reported, not gated."
+  ],
+  "round_first_item": "Establish / import a qualified reference dataset for (1) failure morphology (broken length / fracture angle) and (2) full-window FSI - per CHARTER section 3, where no qualified reference exists in-repo."
+}

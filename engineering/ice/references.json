@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "ice",
+  "registered_at_utc": "2026-12-30T00:00:00Z",
+  "registered_by": "engineering-chief",
+  "note": "Reference registry for the icebreaker continuous-navigation scenario. Qualification: experiment = model-test/full-scale measurement (highest); empirical-formula = L2-only; literature-unquantified = citation without uncertainty statement (report-only, never a gate). No value in this file may be used as an acceptance gate unless its qualification is experiment or a pre-registered analytical benchmark.",
+  "references": [
+    {
+      "id": "REF-UIK-LEVEL",
+      "quantity": "continuous icebreaking resistance (mean/std/max/min), level ice",
+      "value": "10 level-ice cases: mean resistance 150–830 kN (full-scale); e.g. test 103 = 480 kN (Table 3) / 470 kN (Table 8); test 303 = 781 kN (Table 8)",
+      "unit": "kN",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "benchmarks/dem3d/ship_ice_validation/mt_uikku_level_ice.csv",
+        "sha256": "9dc1d14de895b3b734874c5c7aa154c99259b0fbd5ac2320447cc13e3e6208b0",
+        "literature": "Hu & Zhou (2016), Int. J. Naval Archit. Ocean Eng. 8(2):169–176, DOI 10.1016/j.ijnaoe.2016.01.004; ice-basin model tests, model scale 1:31.56, full-scale resistance in kN"
+      },
+      "qualification": "experiment",
+      "convention": "model-test ice-basin, full-scale conversion; Table 3 vs Table 8 differ by rounding (e.g. test 103: 480 vs 470 kN) — treat as documented source-table discrepancy, do not silently reconcile",
+      "allowed_use": "primary resistance gate (mean); fluctuation gate (std/max/min); per-case signed error, MAE, RMSE, MAPE, bias",
+      "uncertainty": "source-table transcription; no raw time series; no complete ice-sheet geometry file in-repo"
+    },
+    {
+      "id": "REF-UIK-CHANNEL",
+      "quantity": "broken-ice channel resistance (mean/std/max/min)",
+      "value": "6 channel trials: mean 69–220 kN (full-scale); e.g. test 304 = 220 kN, test 406 = 69 kN",
+      "unit": "kN",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "benchmarks/dem3d/ship_ice_validation/mt_uikku_channel.csv",
+        "sha256": "7a96d9532922d2319bde2adff455678cbd3197ae9aaec94efbde928d1195b98f",
+        "literature": "Hu & Zhou (2016), same paper, Table 2/4; concentration approximate for 5 tests, lower bound for 306"
+      },
+      "qualification": "experiment",
+      "convention": "channel trials must NOT be mixed into the level-ice dataset (tests 304–306/404–406 are separate)",
+      "allowed_use": "secondary resistance gate for brash/channel mode; must be reported separately from level ice",
+      "uncertainty": "no precise concentration, no measured force waveform, no channel ice thickness"
+    },
+    {
+      "id": "REF-LINDQVIST",
+      "quantity": "level-ice resistance, empirical three-component formula",
+      "value": "published Lindqvist predictions for the 10 MT Uikku cases: 320–572 kN (e.g. test 103 = 320 kN, test 303 = 572 kN)",
+      "unit": "kN",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "benchmarks/dem3d/ship_ice_validation/mt_uikku_level_ice.csv",
+        "sha256": "9dc1d14de895b3b734874c5c7aa154c99259b0fbd5ac2320447cc13e3e6208b0",
+        "literature": "Lindqvist (1989), as published in Hu & Zhou (2016) Table 8; also TensorFEM benchmarks/anchors/lindqvist-riska-ice-resistance.json (dimensional audit)"
+      },
+      "qualification": "empirical-formula",
+      "convention": "L2-only reference; baseline model comparison, NOT experimental ground truth; different formulas have materially different errors",
+      "allowed_use": "L2 cross-check of DEM/empirical models; context column, never a fit target",
+      "uncertainty": "formula-family scatter; thin-ice/low-speed cases may involve elastic buckling not captured by bending-failure assumption"
+    },
+    {
+      "id": "REF-RISKA",
+      "quantity": "level-ice resistance, empirical (Riska) formula",
+      "value": "published Riska predictions for the 10 MT Uikku cases: 473–1025 kN (e.g. test 103 = 610 kN, test 303 = 1025 kN)",
+      "unit": "kN",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "benchmarks/dem3d/ship_ice_validation/mt_uikku_level_ice.csv",
+        "sha256": "9dc1d14de895b3b734874c5c7aa154c99259b0fbd5ac2320447cc13e3e6208b0",
+        "literature": "Riska (1997), as published in Hu & Zhou (2016) Table 8"
+      },
+      "qualification": "empirical-formula",
+      "convention": "L2-only reference; published baseline model comparison",
+      "allowed_use": "L2 cross-check; context column",
+      "uncertainty": "formula-family scatter"
+    },
+    {
+      "id": "REF-PLATE-KELVIN",
+      "quantity": "elastic-foundation ice plate bending — centre moment under central load (analytical anchor)",
+      "value": "Kelvin anchor centre moment = 2.2190702718580377 (dimensionless, radius/length = 0.3); FEM centre-moment error vs anchor: 40 cells −0.94%, 80 cells −0.068%, 120 cells −0.023%",
+      "unit": "dimensionless",
+      "source": {
+        "repo": "TensorFEM",
+        "path": "benchmarks/artifacts/ice_plate_flexural_limit/evidence.json",
+        "sha256": "2e8cb2451b51f9687e3c5a9539fe193116e2b495c524f90311162419df529e50",
+        "literature": "elastic-foundation (Winkler) plate solution, Kelvin function; first-crack bottom-surface tensile criterion"
+      },
+      "qualification": "experiment",
+      "convention": "analytical benchmark (closed-form), not a measurement; used as the L1→L2 bending-failure reference",
+      "allowed_use": "Round 1 L1→L2 gate for ice-plate bending failure (deviation gate ≤1% at ≥80 cells)",
+      "uncertainty": "analytical solution exact to machine precision; FEM discretisation error is the measured quantity"
+    },
+    {
+      "id": "REF-ICE-ANISO",
+      "quantity": "columnar ice anisotropy — uniaxial strength ratio σ∥/σ⊥",
+      "value": "σ∥/σ⊥ = 3.5 (literature band 3–5); 45° direction continuum-vs-slip-system relative error 2.67% (≤10% gate)",
+      "unit": "dimensionless",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "MATURITY_EVIDENCE.md",
+        "sha256": "6d8e9b2eb1386431219ed7e01e8a3420f4586b0ae2f93b9016da0d88bb5be55a",
+        "literature": "columnar ice strength anisotropy band (3–5), as cited in TensorDEM ice_anisotropy verification"
+      },
+      "qualification": "literature-unquantified",
+      "convention": "literature band, not a measurement; supports material-model sanity, not a resistance gate",
+      "allowed_use": "material calibration sanity check (report item)",
+      "uncertainty": "band is a literature range; no experimental uncertainty statement"
+    },
+    {
+      "id": "REF-DEM-BRASH-FULLSCALE",
+      "quantity": "DEM straight-ahead resistance vs measured (self-claimed full-scale study)",
+      "value": "12-point three-way comparison (MT Uikku + ODEN): mean |err| vs measured = 10.1% (gate 20%); two thin-ice outliers −40.1% (UIK-05, h=0.6 m) and −39.6% (ODN-04, h=0.5 m)",
+      "unit": "kN / %",
+      "source": {
+        "repo": "TensorDEM",
+        "path": "benchmarks/verified/dem_brash_ice_fullscale/results.json",
+        "sha256": "5888d97b860ac2a1afc7691ad8efc982bf890f58049236b5ef02a82c2f95045c",
+        "literature": "self-claimed status upgrade (WITHHELD→REAL) for ice.resistance.dem_straight_ahead; NOT an independent verification"
+      },
+      "qualification": "literature-unquantified",
+      "convention": "self-claimed evidence, no independent verification single; the two 40% outliers are the thin-ice buckling-regime defect (D1)",
+      "allowed_use": "baseline evidence for defect D1 and for the 'no independent verification' gap; NOT an acceptance reference",
+      "uncertainty": "no independent verification; no convergence study; no geometry verification statement"
+    },
+    {
+      "id": "REF-TICE-LINDQVIST-RUN",
+      "quantity": "TensorIce Lindqvist implementation vs MT Uikku (empirical path)",
+      "value": "calibration set MAE 10.9% (pass ≤15%); validation set MAE 22.3% (fail >15%); test 401 outlier +79%",
+      "unit": "%",
+      "source": {
+        "repo": "TensorIce",
+        "path": "runs/demo1_lindqvist/results.json",
+        "sha256": "a18d1431b66312f69a559b317ba1b572340d134d5821b1a856a7db015f54c6e4",
+        "literature": "Lindqvist formula implementation; honest-FAIL recorded on validation set (board P1)"
+      },
+      "qualification": "empirical-formula",
+      "convention": "L2-only; the honest FAIL is the defect D3 evidence",
+      "allowed_use": "defect D3 evidence; L2 cross-check context",
+      "uncertainty": "empirical formula family; calibration/validation split documented"
+    }
+  ]
+}
